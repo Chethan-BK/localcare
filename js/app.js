@@ -807,13 +807,7 @@
     DOM.categoryGrid.querySelectorAll('.category-card').forEach(card => {
       card.addEventListener('click', () => {
         const catId = card.getAttribute('data-category');
-        if (state.selectedCategory === catId) {
-          state.selectedCategory = 'all';
-        } else {
-          state.selectedCategory = catId;
-        }
-        updateCategoryActiveStates();
-        renderListings();
+        openCategoryHub(catId);
       });
     });
 
@@ -932,6 +926,114 @@
       const catTitle = catObj ? catObj.title : catId.toUpperCase();
       window.UserHistory.recordActivity('category', `Browsed Category: ${catTitle}`, { categoryId: catId, categoryTitle: catTitle });
     }
+  }
+
+  function openCategoryHub(catId) {
+    if (!catId) return;
+    const cat = CATEGORIES.find(c => c.id === catId);
+    if (!cat) return;
+
+    // Ensure explore view is active
+    showView('explore');
+
+    // Update filters and listings
+    state.selectedCategory = catId;
+    updateCategoryActiveStates();
+    updateCategoryBanner();
+    renderStickyChips();
+    renderListings();
+
+    if (window.UserHistory && catId !== 'all') {
+      window.UserHistory.recordActivity('category', `Browsed Category: ${cat.title}`, { categoryId: catId, categoryTitle: cat.title });
+    }
+
+    let dialog = document.getElementById('categoryHubDialog');
+    if (!dialog) {
+      dialog = document.createElement('dialog');
+      dialog.id = 'categoryHubDialog';
+      dialog.className = 'app-dialog category-hub-dialog';
+      document.body.appendChild(dialog);
+    }
+
+    const allInCat = getAllBusinesses().filter(b => b.category === catId);
+    const count = allInCat.length;
+
+    dialog.innerHTML = `
+      <div class="dialog-content-wrapper cat-hub-modal-wrapper">
+        <div class="dialog-header cat-hub-header">
+          <div style="display: flex; align-items: center; gap: 0.75rem;">
+            <div class="cat-hub-icon-pill ${cat.badgeClass}">
+              ${window.ReactIcons ? window.ReactIcons.getCategoryIcon(cat.id, { size: 30 }) : (cat.icon || '📌')}
+            </div>
+            <div>
+              <h3 class="dialog-title" style="margin: 0; font-size: 1.25rem;">${cat.title}</h3>
+              <small style="color: var(--text-secondary);">${count > 0 ? `${count} Verified Businesses in ${state.selectedCity || 'Your City'}` : `${cat.count}`}</small>
+            </div>
+          </div>
+          <button class="dialog-close-btn" onclick="document.getElementById('categoryHubDialog').close()">✕</button>
+        </div>
+
+        <div class="dialog-body cat-hub-body">
+          <div class="cat-hub-quick-stats">
+            <div class="stat-pill">
+              <span class="stat-num">${count}</span>
+              <span class="stat-lbl">Active Pros</span>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-num">100%</span>
+              <span class="stat-lbl">GST & Police Verified</span>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-num">₹10K</span>
+              <span class="stat-lbl">Shield Cover</span>
+            </div>
+          </div>
+
+          <h4 style="font-size: 0.95rem; margin: 1.1rem 0 0.5rem 0; color: var(--text-primary); font-weight: 700;">
+            Choose a Sub-Service in ${cat.title}:
+          </h4>
+          <div class="cat-hub-subcategories-grid">
+            ${(cat.subcategories || []).map(sub => `
+              <button type="button" class="cat-sub-chip" onclick="window.LocalCare.filterFromCatHub('${sub.replace(/'/g, "\\'")}', '${cat.id}')">
+                <span class="chip-arrow">➔</span> ${sub}
+              </button>
+            `).join('')}
+          </div>
+
+          ${count > 0 ? `
+            <div class="cat-hub-pros-preview">
+              <div style="font-size: 0.8rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; margin-bottom: 0.6rem; letter-spacing: 0.05em;">
+                Top Verified in ${state.selectedCity || 'Your City'}
+              </div>
+              <div class="cat-hub-pros-list">
+                ${allInCat.slice(0, 3).map(b => `
+                  <div class="cat-pro-mini-card" onclick="document.getElementById('categoryHubDialog').close(); window.LocalCare.openDetailModalById('${b.id}')">
+                    <img src="${b.image}" alt="${b.name}" class="cat-pro-mini-thumb" />
+                    <div style="flex: 1; min-width: 0;">
+                      <div class="cat-pro-mini-name">${b.name}</div>
+                      <div class="cat-pro-mini-meta">⭐ ${b.rating} (${b.reviewsCount || 42}) • ${b.locality || b.city}</div>
+                    </div>
+                    <span class="cat-pro-view-btn">View ➔</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+        </div>
+
+        <div class="dialog-footer cat-hub-footer">
+          <button class="action-btn action-btn-secondary" onclick="document.getElementById('categoryHubDialog').close(); window.QuoteArena ? window.QuoteArena.openArena() : window.JDFeatures.openBestDealModal()">
+            <span>🔥</span> Get Quotes from 5 Pros
+          </button>
+          <button class="action-btn action-btn-primary" onclick="document.getElementById('categoryHubDialog').close(); document.getElementById('listingsSection')?.scrollIntoView({ behavior: 'smooth' });">
+            <span>⚡</span> Explore All ${count} Pros ➔
+          </button>
+        </div>
+      </div>
+    `;
+
+    dialog.showModal();
+    if (window.SoundFX) window.SoundFX.playClick();
   }
 
   /* ==========================================================================
@@ -4396,6 +4498,13 @@
     celebrate: (msg) => (window.CelebrationEngine ? window.CelebrationEngine.celebrate(msg) : null),
     setLanguage: (lang) => (window.I18nEngine ? window.I18nEngine.setLanguage(lang) : null),
     toggleLangMenu: (e) => (window.I18nEngine ? window.I18nEngine.toggleMenu(e) : null),
+    openCategoryHub,
+    filterFromCatHub: (subcat, catId) => {
+      const dialog = document.getElementById('categoryHubDialog');
+      if (dialog) dialog.close();
+      filterBySubcategory(subcat);
+      document.getElementById('listingsSection')?.scrollIntoView({ behavior: 'smooth' });
+    },
     openTrackingLive: () => (window.DoorstepRadar ? window.DoorstepRadar.openTracking() : (window.TrackingEngine ? window.TrackingEngine.openTrackingModal() : null)),
     openFlashDispatch: (serviceId) => (window.FlashDispatch ? window.FlashDispatch.openModal(serviceId) : null),
     openDiagnosticScanner: (presetKey) => (window.CareAISuite ? window.CareAISuite.openDiagnosticScanner(presetKey) : null),
