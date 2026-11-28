@@ -1009,6 +1009,39 @@
       "is_verified": false,
       "created_at": "2026-11-28T11:19:16.065Z",
       "updated_at": "2026-11-28T11:19:16.065Z"
+    },
+    {
+      "id": "usr_81ae9dea-e00a-488a-9b36-822ce8d70282",
+      "email": "test_1795867263926@localcare.in",
+      "password_hash": "0a741e47c85bd4632c61a362feffa113b30798426c47c0bb58392170db2edafe2259b546f750a61edd664db38e235f7c1fecc5fa7bfc6d4f4252951687c33601",
+      "salt": "bbb019bdca3d220a9b74ea3e19f19574",
+      "role": "customer",
+      "phone": "+91 9718860611",
+      "is_verified": false,
+      "created_at": "2026-11-28T12:01:03.954Z",
+      "updated_at": "2026-11-28T12:01:03.954Z"
+    },
+    {
+      "id": "usr_8e891517-1c9a-4d9f-a005-7917b565c956",
+      "email": "chethan_1795867264228@localcare.in",
+      "password_hash": "8aec0fd232b2e4745d5d6c2d3d44b83ac1a6e86a1761502480aaad85ac7f4df47f4706982a367138cdea5bc848fec2db8f7e6c6af5c7775820a65f6077a841fb",
+      "salt": "8d9475a05d126c2aabf9d1c74243ce9b",
+      "role": "customer",
+      "phone": "+91 9116924495",
+      "is_verified": false,
+      "created_at": "2026-11-28T12:01:04.255Z",
+      "updated_at": "2026-11-28T12:01:04.315Z"
+    },
+    {
+      "id": "usr_79e2d1e9-fbaf-455b-ada9-ad35070647ee",
+      "email": "other_1795867264228@localcare.in",
+      "password_hash": "920daf2dcbcd6c96a58a8023b9c28134be97212c1c42fc084949fe3a546151974c5009d75afc70aa82aff7156908d470076eacf68fb9614f0c9dbacf6affb775",
+      "salt": "da70173f80e484d9f1625760a494c049",
+      "role": "customer",
+      "phone": "+91 9631935567",
+      "is_verified": false,
+      "created_at": "2026-11-28T12:01:04.414Z",
+      "updated_at": "2026-11-28T12:01:04.414Z"
     }
   ],
   "customer_profiles": [
@@ -1021,10 +1054,10 @@
       "locality": "Koramangala 4th Block",
       "address": "House #42, 7th Cross, Koramangala 4th Block, Bengaluru",
       "account_status": "Active (VIP)",
-      "ltv_spend": 82403,
-      "bookings_count": 151,
+      "ltv_spend": 83501,
+      "bookings_count": 153,
       "created_at": "2026-11-01T10:53:03.259Z",
-      "updated_at": "2026-11-27T16:38:22.373Z",
+      "updated_at": "2026-11-28T12:01:04.057Z",
       "state": "Karnataka",
       "district": "Bengaluru Urban",
       "pincode": "560034"
@@ -2777,6 +2810,60 @@
       "bookings_count": 0,
       "created_at": "2026-11-28T11:19:16.066Z",
       "updated_at": "2026-11-28T11:19:16.066Z"
+    },
+    {
+      "id": "CUST-3412",
+      "user_id": "usr_81ae9dea-e00a-488a-9b36-822ce8d70282",
+      "full_name": "Rohan Sharma",
+      "mobile": "+91 9718860611",
+      "address": "Indiranagar",
+      "state": "",
+      "district": "",
+      "city": "Bengaluru",
+      "locality": "Indiranagar",
+      "pincode": "",
+      "avatar_url": "",
+      "account_status": "Active",
+      "ltv_spend": 0,
+      "bookings_count": 0,
+      "created_at": "2026-11-28T12:01:03.954Z",
+      "updated_at": "2026-11-28T12:01:03.954Z"
+    },
+    {
+      "id": "CUST-9623",
+      "user_id": "usr_8e891517-1c9a-4d9f-a005-7917b565c956",
+      "full_name": "Chethan B.K.",
+      "mobile": "+91 9116924495",
+      "address": "Near Sahyadri Campus, Adyar",
+      "state": "Karnataka",
+      "district": "Dakshina Kannada",
+      "city": "Valachil (Olachi Village)",
+      "locality": "",
+      "pincode": "575028",
+      "avatar_url": "https://images.unsplash.com/photo-1534528741775-53994a69daeb",
+      "account_status": "Active",
+      "ltv_spend": 0,
+      "bookings_count": 0,
+      "created_at": "2026-11-28T12:01:04.257Z",
+      "updated_at": "2026-11-28T12:01:04.323Z"
+    },
+    {
+      "id": "CUST-6920",
+      "user_id": "usr_79e2d1e9-fbaf-455b-ada9-ad35070647ee",
+      "full_name": "Other User",
+      "mobile": "+91 9631935567",
+      "address": "MG Road",
+      "state": "Karnataka",
+      "district": "Bengaluru Urban",
+      "city": "Bengaluru",
+      "locality": "",
+      "pincode": "560001",
+      "avatar_url": "",
+      "account_status": "Active",
+      "ltv_spend": 0,
+      "bookings_count": 0,
+      "created_at": "2026-11-28T12:01:04.414Z",
+      "updated_at": "2026-11-28T12:01:04.414Z"
     }
   ],
   "business_owners": [
@@ -31324,25 +31411,6 @@
       "updated_at": "2026-11-22T05:13:45.206Z"
     },
     {
-      "id": "LC-BK-7100",
-      "customer_id": "CUST-1001",
-      "business_id": "b-101",
-      "service_id": null,
-      "scheduled_date": "2026-12-11",
-      "time_slot": "11:00 AM - 12:00 PM",
-      "status": "Confirmed",
-      "amount": 599,
-      "otp": "2466",
-      "technician_name": "Suresh Gowda",
-      "technician_phone": "+91 98450 11223",
-      "technician_vehicle": "KA-01-EA-4921 (Hero Splendor)",
-      "address": "Koramangala 4th Block, Bengaluru",
-      "notes": "",
-      "payment_method": "UPI",
-      "created_at": "2026-11-22T05:23:14.427Z",
-      "updated_at": "2026-11-22T05:23:14.488Z"
-    },
-    {
       "id": "LC-BK-713068",
       "quoteId": "LC-QT-8870",
       "customer_id": "CUST-1001",
@@ -31955,6 +32023,44 @@
       "payment_method": "UPI",
       "created_at": "2026-11-27T16:38:22.373Z",
       "updated_at": "2026-11-27T16:38:22.373Z"
+    },
+    {
+      "id": "LC-BK-1821",
+      "customer_id": "CUST-1001",
+      "business_id": "b-101",
+      "service_id": null,
+      "scheduled_date": "2026-12-11",
+      "time_slot": "11:00 AM - 12:00 PM",
+      "status": "Confirmed",
+      "amount": 599,
+      "otp": "8728",
+      "technician_name": "Suresh Gowda",
+      "technician_phone": "+91 98450 11223",
+      "technician_vehicle": "KA-01-EA-4921 (Hero Splendor)",
+      "address": "Koramangala 4th Block, Bengaluru",
+      "notes": "",
+      "payment_method": "UPI",
+      "created_at": "2026-11-28T12:01:04.020Z",
+      "updated_at": "2026-11-28T12:01:04.099Z"
+    },
+    {
+      "id": "LC-BK-4311",
+      "customer_id": "CUST-1001",
+      "business_id": "b-101",
+      "service_id": null,
+      "scheduled_date": "2026-12-11",
+      "time_slot": "11:00 AM - 12:00 PM",
+      "status": "Confirmed",
+      "amount": 499,
+      "otp": "9578",
+      "technician_name": "Suresh Gowda",
+      "technician_phone": "+91 98450 11223",
+      "technician_vehicle": "KA-01-EA-4921 (Hero Splendor)",
+      "address": "Koramangala 4th Block, Bengaluru",
+      "notes": "",
+      "payment_method": "UPI",
+      "created_at": "2026-11-28T12:01:04.057Z",
+      "updated_at": "2026-11-28T12:01:04.057Z"
     }
   ],
   "payments": [
@@ -34207,6 +34313,36 @@
       "merchant_vpa": "localcare.merchant@icici",
       "created_at": "2026-11-27T16:38:22.406Z",
       "updated_at": "2026-11-27T16:38:22.414Z"
+    },
+    {
+      "id": "pay_982e9320-11a2-43f1-b30c-9a2116a4f6e9",
+      "booking_id": "LC-BK-1821",
+      "customer_id": "CUST-1001",
+      "amount": 599,
+      "gst_amount": 28.52,
+      "currency": "INR",
+      "payment_gateway": "Razorpay",
+      "gateway_order_id": "order_83a37398307f48",
+      "gateway_payment_id": null,
+      "status": "Created",
+      "merchant_vpa": "localcare.merchant@icici",
+      "created_at": "2026-11-28T12:01:04.029Z",
+      "updated_at": "2026-11-28T12:01:04.029Z"
+    },
+    {
+      "id": "pay_3f072b06-96e5-4f60-99af-7f2feafc392c",
+      "booking_id": "LC-BK-1821",
+      "customer_id": "CUST-1001",
+      "amount": 1050,
+      "gst_amount": 50,
+      "currency": "INR",
+      "payment_gateway": "Razorpay",
+      "gateway_order_id": "order_ba06bb40c4cb4d",
+      "gateway_payment_id": "pay_real_txn_999",
+      "status": "Captured",
+      "merchant_vpa": "localcare.merchant@icici",
+      "created_at": "2026-11-28T12:01:04.090Z",
+      "updated_at": "2026-11-28T12:01:04.099Z"
     }
   ],
   "reviews": [
@@ -39300,6 +39436,51 @@
       "type": "booking",
       "created_at": "2026-11-27T16:38:22.397Z",
       "updated_at": "2026-11-27T16:38:22.397Z"
+    },
+    {
+      "id": "notif_eadc7824-2c50-4d70-bbe4-0947fbacf206",
+      "user_id": "usr_cust_1",
+      "title": "Booking Confirmed",
+      "message": "Your service booking LC-BK-1821 with Apollo Dental & Laser Clinic is confirmed for 2026-12-11 (11:00 AM - 12:00 PM). OTP: 8728.",
+      "type": "booking",
+      "created_at": "2026-11-28T12:01:04.020Z",
+      "updated_at": "2026-11-28T12:01:04.020Z"
+    },
+    {
+      "id": "notif_4c527073-30ef-405f-bf8f-14f89ba5494b",
+      "user_id": "usr_cust_1",
+      "title": "Booking Confirmed",
+      "message": "Your service booking LC-BK-4311 with Apollo Dental & Laser Clinic is confirmed for 2026-12-11 (11:00 AM - 12:00 PM). OTP: 9578.",
+      "type": "booking",
+      "created_at": "2026-11-28T12:01:04.057Z",
+      "updated_at": "2026-11-28T12:01:04.057Z"
+    },
+    {
+      "id": "notif_7e95e47f-3578-46f1-8e74-7b71cffd1cee",
+      "user_id": "usr_cust_1",
+      "title": "Booking On The Way",
+      "message": "Booking LC-BK-1821 has been updated to \"On The Way\".",
+      "type": "booking",
+      "created_at": "2026-11-28T12:01:04.066Z",
+      "updated_at": "2026-11-28T12:01:04.066Z"
+    },
+    {
+      "id": "notif_ced181ec-4c7b-47c7-aa0e-4f82011b73de",
+      "user_id": "usr_cust_1",
+      "title": "Booking In Progress",
+      "message": "Booking LC-BK-1821 has been updated to \"In Progress\".",
+      "type": "booking",
+      "created_at": "2026-11-28T12:01:04.074Z",
+      "updated_at": "2026-11-28T12:01:04.074Z"
+    },
+    {
+      "id": "notif_e8556749-dcec-4b9f-9d5c-cfe0d51e35e1",
+      "user_id": "usr_cust_1",
+      "title": "Booking Completed",
+      "message": "Booking LC-BK-1821 has been updated to \"Completed\".",
+      "type": "booking",
+      "created_at": "2026-11-28T12:01:04.082Z",
+      "updated_at": "2026-11-28T12:01:04.082Z"
     }
   ],
   "subscriptions": [],
@@ -39863,6 +40044,16 @@
       "reference_id": "pay_real_txn_999",
       "created_at": "2026-11-27T16:38:22.414Z",
       "updated_at": "2026-11-27T16:38:22.414Z"
+    },
+    {
+      "id": "txn_419b0ea6-ef37-452e-a1af-d43d05940c70",
+      "payment_id": "pay_3f072b06-96e5-4f60-99af-7f2feafc392c",
+      "type": "Payment",
+      "amount": 1050,
+      "status": "Success",
+      "reference_id": "pay_real_txn_999",
+      "created_at": "2026-11-28T12:01:04.099Z",
+      "updated_at": "2026-11-28T12:01:04.099Z"
     }
   ],
   "ai_interaction_logs": [
@@ -43777,6 +43968,18 @@
       "fallback_used": true,
       "created_at": "2026-11-27T16:38:22.438Z",
       "updated_at": "2026-11-27T16:38:22.438Z"
+    },
+    {
+      "id": "ai_55cb77f2-2eb6-4209-9b62-b373dfc25d97",
+      "user_id": "anonymous",
+      "service_name": "parseNaturalQuery",
+      "prompt_tokens": 13,
+      "completion_tokens": 35,
+      "latency_ms": 0,
+      "cost_estimate_inr": 0.0002,
+      "fallback_used": true,
+      "created_at": "2026-11-28T12:01:04.122Z",
+      "updated_at": "2026-11-28T12:01:04.122Z"
     }
   ],
   "admin_activity_logs": [
@@ -49213,6 +49416,105 @@
       "ip_address": "127.0.0.1",
       "created_at": "2026-11-28T11:19:16.151Z",
       "updated_at": "2026-11-28T11:19:16.151Z"
+    },
+    {
+      "id": "aud_feb39fb6-ebf1-48b7-bea2-f88d709b37a6",
+      "admin_user_id": "usr_81ae9dea-e00a-488a-9b36-822ce8d70282",
+      "action": "USER_REGISTER",
+      "target_type": "users",
+      "target_id": "usr_81ae9dea-e00a-488a-9b36-822ce8d70282",
+      "details": "Role: customer",
+      "ip_address": "127.0.0.1",
+      "created_at": "2026-11-28T12:01:03.963Z",
+      "updated_at": "2026-11-28T12:01:03.963Z"
+    },
+    {
+      "id": "aud_cc39679f-dffe-4e1f-a85c-e84b40586b0a",
+      "admin_user_id": "usr_admin_1",
+      "action": "USER_LOGIN",
+      "target_type": "users",
+      "target_id": "usr_admin_1",
+      "details": "Successful login",
+      "ip_address": "127.0.0.1",
+      "created_at": "2026-11-28T12:01:04.003Z",
+      "updated_at": "2026-11-28T12:01:04.003Z"
+    },
+    {
+      "id": "aud_b7f04c44-e8e5-4f12-8f75-414c6ab04883",
+      "admin_user_id": "CUST-1001",
+      "action": "CREATE_BOOKING",
+      "target_type": "bookings",
+      "target_id": "LC-BK-1821",
+      "details": "Amount: ₹599",
+      "ip_address": "127.0.0.1",
+      "created_at": "2026-11-28T12:01:04.036Z",
+      "updated_at": "2026-11-28T12:01:04.036Z"
+    },
+    {
+      "id": "aud_246c0c31-ed23-4443-8e5a-faef319e0f45",
+      "admin_user_id": "CUST-1001",
+      "action": "VERIFY_PAYMENT",
+      "target_type": "payments",
+      "target_id": "pay_3f072b06-96e5-4f60-99af-7f2feafc392c",
+      "details": "Amount: ₹1050",
+      "ip_address": "127.0.0.1",
+      "created_at": "2026-11-28T12:01:04.107Z",
+      "updated_at": "2026-11-28T12:01:04.107Z"
+    },
+    {
+      "id": "aud_f8f908ca-2a3c-434d-8453-b57b52399520",
+      "admin_user_id": "usr_8e891517-1c9a-4d9f-a005-7917b565c956",
+      "action": "USER_REGISTER",
+      "target_type": "users",
+      "target_id": "usr_8e891517-1c9a-4d9f-a005-7917b565c956",
+      "details": "Role: customer",
+      "ip_address": "127.0.0.1",
+      "created_at": "2026-11-28T12:01:04.266Z",
+      "updated_at": "2026-11-28T12:01:04.266Z"
+    },
+    {
+      "id": "aud_4e261349-cbe2-4e26-8b11-2eb6fd5be8be",
+      "admin_user_id": "usr_8e891517-1c9a-4d9f-a005-7917b565c956",
+      "action": "USER_LOGIN",
+      "target_type": "users",
+      "target_id": "usr_8e891517-1c9a-4d9f-a005-7917b565c956",
+      "details": "Successful login",
+      "ip_address": "127.0.0.1",
+      "created_at": "2026-11-28T12:01:04.307Z",
+      "updated_at": "2026-11-28T12:01:04.307Z"
+    },
+    {
+      "id": "aud_fce60d4d-bef7-449b-97fc-35390d477768",
+      "admin_user_id": "usr_8e891517-1c9a-4d9f-a005-7917b565c956",
+      "action": "UPDATE_PROFILE",
+      "target_type": "customer_profiles",
+      "target_id": "CUST-9623",
+      "details": "Profile details updated",
+      "ip_address": "127.0.0.1",
+      "created_at": "2026-11-28T12:01:04.331Z",
+      "updated_at": "2026-11-28T12:01:04.331Z"
+    },
+    {
+      "id": "aud_b72db27f-8cad-4e00-a059-12afb4e7430c",
+      "admin_user_id": "usr_79e2d1e9-fbaf-455b-ada9-ad35070647ee",
+      "action": "USER_REGISTER",
+      "target_type": "users",
+      "target_id": "usr_79e2d1e9-fbaf-455b-ada9-ad35070647ee",
+      "details": "Role: customer",
+      "ip_address": "127.0.0.1",
+      "created_at": "2026-11-28T12:01:04.423Z",
+      "updated_at": "2026-11-28T12:01:04.423Z"
+    },
+    {
+      "id": "aud_d0ebc9d2-42a8-4308-85aa-7a9d2e5021cc",
+      "admin_user_id": "usr_8e891517-1c9a-4d9f-a005-7917b565c956",
+      "action": "USER_LOGIN",
+      "target_type": "users",
+      "target_id": "usr_8e891517-1c9a-4d9f-a005-7917b565c956",
+      "details": "Successful login",
+      "ip_address": "127.0.0.1",
+      "created_at": "2026-11-28T12:01:04.470Z",
+      "updated_at": "2026-11-28T12:01:04.470Z"
     }
   ],
   "user_history": [

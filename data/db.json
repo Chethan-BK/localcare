@@ -22864,148 +22864,6 @@
   ],
   "syncQueue": [
     {
-      "id": "evt-1795268579976-293",
-      "sheet": "Payments",
-      "action": "CREATE",
-      "record": {
-        "transactionId": "pay_f0dc2199-7e3f-45d3-b948-b4ce987e1a38",
-        "bookingId": "LC-BK-9292",
-        "amount": 499,
-        "paymentStatus": "Captured (Escrow Protected)"
-      },
-      "retries": 0,
-      "timestamp": "2026-11-21T13:42:59.976Z",
-      "status": "pending"
-    },
-    {
-      "id": "evt-1795268579989-220",
-      "sheet": "Bookings",
-      "action": "UPDATE",
-      "record": {
-        "id": "LC-BK-9292",
-        "customer_id": "CUST-1001",
-        "business_id": "b-101",
-        "service_id": null,
-        "scheduled_date": "Tomorrow",
-        "time_slot": "11:00 AM - 12:00 PM",
-        "status": "Cancelled",
-        "amount": 499,
-        "otp": "7549",
-        "technician_name": "Suresh Gowda",
-        "technician_phone": "+91 98450 11223",
-        "technician_vehicle": "KA-01-EA-4921 (Hero Splendor)",
-        "address": "42, 5th Cross, Koramangala, Bengaluru",
-        "notes": "Cancellation Reason: Customer requested cancellation",
-        "payment_method": "UPI",
-        "created_at": "2026-11-21T13:42:59.960Z",
-        "updated_at": "2026-11-21T13:42:59.981Z",
-        "customer_phone": "+91 98451 98765"
-      },
-      "retries": 0,
-      "timestamp": "2026-11-21T13:42:59.989Z",
-      "status": "pending"
-    },
-    {
-      "id": "evt-1795268579998-480",
-      "sheet": "Enquiries",
-      "action": "CREATE",
-      "record": {
-        "id": "LC-QT-4139",
-        "customer_id": "CUST-1001",
-        "category_id": "home",
-        "requirement": "Urgent burst pipe repair under kitchen sink",
-        "locality": "Valachil, Mangaluru",
-        "urgency": "Immediate (Next 30 mins)",
-        "budget": "Under ₹600",
-        "status": "3 Bids Received",
-        "bids": [
-          {
-            "id": "bid-1",
-            "providerName": "QuickPro Solutions",
-            "price": 450,
-            "rating": 4.8
-          },
-          {
-            "id": "bid-2",
-            "providerName": "Apex HomeCare",
-            "price": 420,
-            "rating": 4.9
-          },
-          {
-            "id": "bid-3",
-            "providerName": "LocalCare Express",
-            "price": 390,
-            "rating": 4.7
-          }
-        ],
-        "created_at": "2026-11-21T13:42:59.994Z",
-        "updated_at": "2026-11-21T13:42:59.994Z"
-      },
-      "retries": 0,
-      "timestamp": "2026-11-21T13:42:59.998Z",
-      "status": "pending"
-    },
-    {
-      "id": "evt-1795268580013-205",
-      "sheet": "Reviews",
-      "action": "CREATE",
-      "record": {
-        "business_id": "b-101",
-        "customer_id": "CUST-1001",
-        "rating": 5,
-        "comment": "Outstanding painless dental cleaning. Very hygienic!",
-        "verified_booking": true,
-        "id": "rev_24728685-95d0-4540-a764-8822f862f769",
-        "created_at": "2026-11-21T13:43:00.004Z",
-        "updated_at": "2026-11-21T13:43:00.004Z"
-      },
-      "retries": 0,
-      "timestamp": "2026-11-21T13:43:00.013Z",
-      "status": "pending"
-    },
-    {
-      "id": "evt-1795268580069-815",
-      "sheet": "Customers",
-      "action": "CREATE",
-      "record": {
-        "id": "CUST-4225",
-        "full_name": "Aarav Patel",
-        "name": "Aarav Patel",
-        "mobile": "+91 9954291091",
-        "phone": "+91 9954291091",
-        "email": "aarav.patel@test.in",
-        "city": "Bengaluru",
-        "locality": "Whitefield",
-        "created_at": "2026-11-21T13:43:00.065Z",
-        "updated_at": "2026-11-21T13:43:00.065Z"
-      },
-      "retries": 0,
-      "timestamp": "2026-11-21T13:43:00.069Z",
-      "status": "pending"
-    },
-    {
-      "id": "evt-1795268580079-497",
-      "sheet": "Complaints",
-      "action": "CREATE",
-      "record": {
-        "id": "CMP-6841",
-        "customer_id": "CUST-1001",
-        "customer_name": "Kavita Menon",
-        "customer_phone": "+91 98450 55443",
-        "category": "Service Quality",
-        "subject": "Technician caused minor damage to pipe fitting",
-        "description": "While tightening the water valve, technician caused minor pipe damage.",
-        "severity": "Critical",
-        "status": "Open",
-        "aiTriage": "Immediate Technician Suspension & Escrow Freeze",
-        "created_at": "2026-11-21T13:43:00.075Z",
-        "updated_at": "2026-11-21T13:43:00.075Z"
-      },
-      "retries": 0,
-      "timestamp": "2026-11-21T13:43:00.079Z",
-      "status": "pending"
-    },
-    {
       "id": "evt-1795268684039-489",
       "sheet": "Customers",
       "action": "CREATE",
@@ -34961,6 +34819,148 @@
       },
       "retries": 0,
       "timestamp": "2026-11-28T11:19:16.088Z",
+      "status": "pending"
+    },
+    {
+      "id": "evt-1795867263971-971",
+      "sheet": "Customers",
+      "action": "CREATE",
+      "record": {
+        "id": "CUST-3412",
+        "user_id": "usr_81ae9dea-e00a-488a-9b36-822ce8d70282",
+        "full_name": "Rohan Sharma",
+        "mobile": "+91 9718860611",
+        "address": "Indiranagar",
+        "state": "",
+        "district": "",
+        "city": "Bengaluru",
+        "locality": "Indiranagar",
+        "pincode": "",
+        "avatar_url": "",
+        "account_status": "Active",
+        "ltv_spend": 0,
+        "bookings_count": 0,
+        "created_at": "2026-11-28T12:01:03.954Z",
+        "updated_at": "2026-11-28T12:01:03.954Z"
+      },
+      "retries": 0,
+      "timestamp": "2026-11-28T12:01:03.971Z",
+      "status": "pending"
+    },
+    {
+      "id": "evt-1795867264044-300",
+      "sheet": "Bookings",
+      "action": "CREATE",
+      "record": {
+        "id": "LC-BK-1821",
+        "customer_id": "CUST-1001",
+        "business_id": "b-101",
+        "service_id": null,
+        "scheduled_date": "2026-12-11",
+        "time_slot": "11:00 AM - 12:00 PM",
+        "status": "Confirmed",
+        "amount": 599,
+        "otp": "8728",
+        "technician_name": "Suresh Gowda",
+        "technician_phone": "+91 98450 11223",
+        "technician_vehicle": "KA-01-EA-4921 (Hero Splendor)",
+        "address": "Koramangala 4th Block, Bengaluru",
+        "notes": "",
+        "payment_method": "UPI",
+        "created_at": "2026-11-28T12:01:04.020Z",
+        "updated_at": "2026-11-28T12:01:04.020Z"
+      },
+      "retries": 0,
+      "timestamp": "2026-11-28T12:01:04.044Z",
+      "status": "pending"
+    },
+    {
+      "id": "evt-1795867264050-567",
+      "sheet": "Payments",
+      "action": "CREATE",
+      "record": {
+        "transactionId": "pay_982e9320-11a2-43f1-b30c-9a2116a4f6e9",
+        "bookingId": "LC-BK-1821",
+        "amount": 599,
+        "paymentStatus": "Captured (Escrow Protected)"
+      },
+      "retries": 0,
+      "timestamp": "2026-11-28T12:01:04.050Z",
+      "status": "pending"
+    },
+    {
+      "id": "evt-1795867264115-983",
+      "sheet": "Payments",
+      "action": "UPDATE",
+      "record": {
+        "id": "pay_3f072b06-96e5-4f60-99af-7f2feafc392c",
+        "booking_id": "LC-BK-1821",
+        "customer_id": "CUST-1001",
+        "amount": 1050,
+        "gst_amount": 50,
+        "currency": "INR",
+        "payment_gateway": "Razorpay",
+        "gateway_order_id": "order_ba06bb40c4cb4d",
+        "gateway_payment_id": "pay_real_txn_999",
+        "status": "Captured",
+        "merchant_vpa": "localcare.merchant@icici",
+        "created_at": "2026-11-28T12:01:04.090Z",
+        "updated_at": "2026-11-28T12:01:04.099Z"
+      },
+      "retries": 0,
+      "timestamp": "2026-11-28T12:01:04.116Z",
+      "status": "pending"
+    },
+    {
+      "id": "evt-1795867264275-295",
+      "sheet": "Customers",
+      "action": "CREATE",
+      "record": {
+        "id": "CUST-9623",
+        "user_id": "usr_8e891517-1c9a-4d9f-a005-7917b565c956",
+        "full_name": "Chethan Kumar",
+        "mobile": "+91 9871272062",
+        "address": "#42, 7th Cross, Koramangala 4th Block",
+        "state": "Karnataka",
+        "district": "Bengaluru Urban",
+        "city": "Bengaluru",
+        "locality": "",
+        "pincode": "560034",
+        "avatar_url": "",
+        "account_status": "Active",
+        "ltv_spend": 0,
+        "bookings_count": 0,
+        "created_at": "2026-11-28T12:01:04.257Z",
+        "updated_at": "2026-11-28T12:01:04.257Z"
+      },
+      "retries": 0,
+      "timestamp": "2026-11-28T12:01:04.275Z",
+      "status": "pending"
+    },
+    {
+      "id": "evt-1795867264430-264",
+      "sheet": "Customers",
+      "action": "CREATE",
+      "record": {
+        "id": "CUST-6920",
+        "user_id": "usr_79e2d1e9-fbaf-455b-ada9-ad35070647ee",
+        "full_name": "Other User",
+        "mobile": "+91 9631935567",
+        "address": "MG Road",
+        "state": "Karnataka",
+        "district": "Bengaluru Urban",
+        "city": "Bengaluru",
+        "locality": "",
+        "pincode": "560001",
+        "avatar_url": "",
+        "account_status": "Active",
+        "ltv_spend": 0,
+        "bookings_count": 0,
+        "created_at": "2026-11-28T12:01:04.414Z",
+        "updated_at": "2026-11-28T12:01:04.414Z"
+      },
+      "retries": 0,
+      "timestamp": "2026-11-28T12:01:04.430Z",
       "status": "pending"
     }
   ],
