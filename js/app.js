@@ -2236,7 +2236,9 @@
               if (mapSec) mapSec.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
             }
           } else if (action === 'whatsapp') {
-            if (window.JDFeatures) {
+            if (window.WhatsAppAssistant) {
+              window.WhatsAppAssistant.openChat(business);
+            } else if (window.JDFeatures) {
               window.JDFeatures.openWhatsAppEnquiry(business.name, business.locality, business.city, business.phone);
             } else {
               openWhatsAppChat(business);
@@ -4066,6 +4068,10 @@
   function openTrustAuditModal(bizId) {
     const all = getAllBusinesses();
     const b = all.find(item => item.id === bizId) || state.activeDetailBusiness;
+    if (window.KycHologram && b) {
+      window.KycHologram.openCertificate(b);
+      return;
+    }
     const dialog = document.getElementById('trustAuditDialog');
     const sub = document.getElementById('trustAuditBizSub');
     if (sub && b) {
@@ -4507,6 +4513,9 @@
     },
     openTrackingLive: () => (window.DoorstepRadar ? window.DoorstepRadar.openTracking() : (window.TrackingEngine ? window.TrackingEngine.openTrackingModal() : null)),
     openFlashDispatch: (serviceId) => (window.FlashDispatch ? window.FlashDispatch.openModal(serviceId) : null),
+    openWhatsAppPro: (bizId) => (window.WhatsAppAssistant ? window.WhatsAppAssistant.openChat(bizId) : null),
+    openKycCertificate: (bizId) => (window.KycHologram ? window.KycHologram.openCertificate(bizId) : null),
+    openScratchRewards: () => (window.ScratchRewards ? window.ScratchRewards.openRewards() : null),
     openDiagnosticScanner: (presetKey) => (window.CareAISuite ? window.CareAISuite.openDiagnosticScanner(presetKey) : null),
     triggerUpiVoice: (amount, merchant) => (window.UpiSoundbox ? window.UpiSoundbox.announce(amount, merchant) : null),
     showView,

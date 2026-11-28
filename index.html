@@ -975,11 +975,20 @@
           <button class="hero-feature-pill flash-pill" onclick="window.FlashDispatch ? window.FlashDispatch.openModal() : null" style="border-color: rgba(245, 158, 11, 0.5); background: rgba(245, 158, 11, 0.08);">
             <span data-react-icon="zap" data-icon-size="14" data-icon-class="react-icon-gold"></span> ⚡ 15-Min Flash Dispatch
           </button>
+          <button class="hero-feature-pill" onclick="window.ScratchRewards ? window.ScratchRewards.openRewards() : null" style="border-color: rgba(236, 72, 153, 0.4); background: rgba(236, 72, 153, 0.06);">
+            <span>🎁</span> Scratch & Win CareRewards
+          </button>
+          <button class="hero-feature-pill" onclick="window.WhatsAppAssistant ? window.WhatsAppAssistant.openChat() : null" style="border-color: rgba(37, 211, 102, 0.5); background: rgba(37, 211, 102, 0.08);">
+            <span>💬</span> WhatsApp Direct Pro
+          </button>
           <button class="hero-feature-pill arena-pill" onclick="window.QuoteArena.openArena()">
             <span data-react-icon="flame" data-icon-size="14" data-icon-class="react-icon-danger"></span> Live Bidding Arena
           </button>
           <button class="hero-feature-pill scanner-pill" onclick="window.CareAISuite ? window.CareAISuite.openDiagnosticScanner() : null" style="border-color: rgba(99, 102, 241, 0.5); background: rgba(99, 102, 241, 0.08);">
             <span data-react-icon="camera" data-icon-size="14"></span> 📸 AI Photo Diagnostic
+          </button>
+          <button class="hero-feature-pill" onclick="window.KycHologram ? window.KycHologram.openCertificate() : null" style="border-color: rgba(59, 130, 246, 0.4); background: rgba(59, 130, 246, 0.06);">
+            <span>🏛️</span> Police & GST KYC Dossier
           </button>
           <button class="hero-feature-pill" onclick="window.CostEstimator.openEstimator()">
             <span data-react-icon="tag" data-icon-size="14"></span> Smart Cost Estimator
@@ -2841,6 +2850,27 @@
           <span>Scan damage & estimate spare parts</span>
         </div>
       </button>
+      <button class="command-dock-item" onclick="window.ScratchRewards ? window.ScratchRewards.openRewards() : null">
+        <span class="dock-item-icon">🎁</span>
+        <div class="dock-item-text">
+          <strong>Scratch & Win CareRewards</strong>
+          <span>Instant coupon voucher scratch card</span>
+        </div>
+      </button>
+      <button class="command-dock-item" onclick="window.WhatsAppAssistant ? window.WhatsAppAssistant.openChat() : null">
+        <span class="dock-item-icon">💬</span>
+        <div class="dock-item-text">
+          <strong>WhatsApp Direct Pro</strong>
+          <span>Live chat with verified local pros</span>
+        </div>
+      </button>
+      <button class="command-dock-item" onclick="window.KycHologram ? window.KycHologram.openCertificate() : null">
+        <span class="dock-item-icon">🏛️</span>
+        <div class="dock-item-text">
+          <strong>Police & GST KYC Dossier</strong>
+          <span>Inspect official verification certificate</span>
+        </div>
+      </button>
       <button class="command-dock-item" onclick="window.QuoteArena ? window.QuoteArena.openArena() : null">
         <span class="dock-item-icon">🔥</span>
         <div class="dock-item-text">
@@ -2920,6 +2950,9 @@
   <script src="js/modules/proStories.js?v=5.3.0"></script>
   <script src="js/modules/upiSoundbox.js?v=5.3.0"></script>
   <script src="js/modules/flashDispatch.js?v=5.3.0"></script>
+  <script src="js/modules/whatsappAssistant.js?v=5.3.0"></script>
+  <script src="js/modules/scratchRewards.js?v=5.3.0"></script>
+  <script src="js/modules/kycHologram.js?v=5.3.0"></script>
   <script src="js/modules/crazyAnimations.js?v=5.3.0"></script>
   <script src="js/app.js?v=5.3.0"></script>
 
