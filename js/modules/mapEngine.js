@@ -125,6 +125,10 @@ window.MapEngine = (function () {
             </div>
 
             <div class="map-deck-right-tools">
+              <button class="map-expand-toggle-btn" id="mapExpandToggleBtn" title="Toggle Full Width Map" onclick="window.LocalCare && window.LocalCare.toggleFullMap ? window.LocalCare.toggleFullMap() : null">
+                <span id="mapExpandIcon">⛶</span> <span id="mapExpandText">Full Map</span>
+              </button>
+
               <div class="map-radius-selector" title="Search Radius">
                 <span class="radius-label">Radius:</span>
                 <select id="mapRadiusSelect" class="radius-dropdown" aria-label="Search Radius">
@@ -241,10 +245,28 @@ window.MapEngine = (function () {
         switchLayer('dark');
       }
 
-      // Invalidate size after modal or layout transitions
-      setTimeout(() => {
-        if (leafletMap) leafletMap.invalidateSize();
-      }, 300);
+      // Invalidate size after modal or layout transitions & watch container resizing
+      if (typeof window.ResizeObserver !== 'undefined') {
+        const resizeObs = new ResizeObserver(() => {
+          if (leafletMap) {
+            leafletMap.invalidateSize({ pan: false });
+          }
+        });
+        const hostEl = document.getElementById('leafletMapHost');
+        if (hostEl) resizeObs.observe(hostEl);
+        if (mapContainer) resizeObs.observe(mapContainer);
+      }
+
+      window.addEventListener('resize', () => {
+        if (leafletMap) leafletMap.invalidateSize({ pan: false });
+      }, { passive: true });
+
+      // Staggered size invalidation for layout transitions & font/CSS loading
+      [50, 150, 300, 600, 1200].forEach(delay => {
+        setTimeout(() => {
+          if (leafletMap) leafletMap.invalidateSize({ pan: false });
+        }, delay);
+      });
 
     } catch (err) {
       console.error('[MapEngine] Failed to initialize Leaflet:', err);
@@ -758,6 +780,16 @@ window.MapEngine = (function () {
     if (leafletMap) leafletMap.closePopup();
   }
 
+  function invalidateSize() {
+    if (leafletMap) {
+      try {
+        leafletMap.invalidateSize({ pan: false });
+      } catch (e) {
+        console.warn('[MapEngine] invalidateSize error:', e);
+      }
+    }
+  }
+
   function escapeHtml(str) {
     return String(str || '').replace(/[&<>"']/g, m => ({
       '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -776,6 +808,7 @@ window.MapEngine = (function () {
     jumpToCurrentCity,
     jumpToVillageLevel,
     jumpToUserGps,
-    openNavigation
+    openNavigation,
+    invalidateSize
   };
 })();

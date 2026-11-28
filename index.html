@@ -34,7 +34,7 @@
 
   <!-- Stylesheets -->
   <link rel="stylesheet" href="css/variables.css?v=3.0.0" />
-  <link rel="stylesheet" href="css/style.css?v=3.3.0" />
+  <link rel="stylesheet" href="css/style.css?v=5.2.0" />
   <!-- Leaflet Geospatial Interactive Map Engine -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
 
@@ -169,7 +169,7 @@
         </button>
 
         <!-- Upgraded Brand Logo (Zero Text-Wrapping / Overlap) -->
-        <a href="#" class="brand-logo" aria-label="LocalCare Infinity Home">
+        <a href="#" class="brand-logo" aria-label="LocalCare Infinity Home" onclick="event.preventDefault(); window.LocalCare.navigateToWelcome();">
           <div class="logo-badge" data-react-icon="mapPin" data-icon-size="18"></div>
           <div class="brand-info-col">
             <div class="brand-title-row">
@@ -180,6 +180,18 @@
           </div>
         </a>
       </div>
+
+      <!-- Main Global Navigation Menu (Requirement 6) -->
+      <nav class="site-main-nav" id="siteMainNav" aria-label="Primary Navigation">
+        <a href="#welcome" class="site-nav-item active" id="navHomeLink" onclick="event.preventDefault(); window.LocalCare.showView('welcome');">Home</a>
+        <a href="#dashboard" class="site-nav-item nav-auth-only" id="navDashboardLink" style="display: none;" onclick="event.preventDefault(); window.LocalCare.showView('dashboard');">Dashboard</a>
+        <a href="#explore" class="site-nav-item" id="navExploreLink" onclick="event.preventDefault(); window.LocalCare.showView('explore');">Explore</a>
+        <a href="#bookings" class="site-nav-item nav-auth-only" id="navBookingsLink" style="display: none;" onclick="event.preventDefault(); window.LocalCare.showView('dashboard', 'bookings');">My Bookings</a>
+        <a href="#history" class="site-nav-item nav-auth-only" id="navHistoryLink" style="display: none;" onclick="event.preventDefault(); window.LocalCare.showView('dashboard', 'history');">My History</a>
+        <a href="#favourites" class="site-nav-item nav-auth-only" id="navFavouritesLink" style="display: none;" onclick="event.preventDefault(); window.LocalCare.showView('dashboard', 'saved');">Favourites</a>
+        <a href="#profile" class="site-nav-item nav-auth-only" id="navProfileLink" style="display: none;" onclick="event.preventDefault(); window.LocalCare.showView('dashboard', 'profile');">My Profile</a>
+        <button class="site-nav-item nav-auth-only nav-logout-btn" id="navLogoutLink" style="display: none; background: none; border: none; cursor: pointer; color: #ef4444;" onclick="window.AuthService.logout()">Logout</button>
+      </nav>
 
       <!-- Location Selector Dropdown -->
       <div class="location-selector">
@@ -398,8 +410,17 @@
             title="Keyboard Shortcuts (Press ?)" aria-label="Keyboard Shortcuts">
             <span data-react-icon="keyboard" data-icon-size="16"></span>
           </button>
-          <button class="user-avatar-btn" id="userProfileBtn" onclick="window.UserDashboard.openDashboard()"
-            title="My Account & Bookings">
+          <!-- Guest Login / Sign Up CTA Buttons -->
+          <div class="header-guest-auth" id="headerGuestAuth" style="display: flex; gap: 0.35rem; align-items: center;">
+            <button class="action-btn action-btn-ghost header-tool-pill" onclick="window.AuthService.openLogin()" id="headerLoginBtn" style="font-size: 0.8rem; padding: 0.3rem 0.65rem;">
+              <span data-react-icon="lock" data-icon-size="13"></span> Login
+            </button>
+            <button class="action-btn action-btn-primary header-tool-pill" onclick="window.AuthService.openSignup()" id="headerSignupBtn" style="font-size: 0.8rem; padding: 0.3rem 0.65rem;">
+              <span data-react-icon="userPlus" data-icon-size="13"></span> Sign Up
+            </button>
+          </div>
+          <button class="user-avatar-btn" id="userProfileBtn" onclick="window.UserDashboard.openProfile()"
+            title="My Account & Profile">
             <span class="user-avatar-initials">CK</span>
             <span class="user-name-text">Chethan</span>
           </button>
@@ -459,23 +480,39 @@
       </div>
 
       <div>
-        <div class="drawer-section-title">My Account & Activity</div>
+        <div class="drawer-section-title">Navigation & Account</div>
         <div class="drawer-links-column">
           <button class="drawer-nav-link"
-            onclick="window.UserDashboard.openDashboard('bookings'); window.LocalCare.closeMobileDrawer();">
+            onclick="window.LocalCare.navigateToWelcome(); window.LocalCare.closeMobileDrawer();">
+            <span data-react-icon="home" data-icon-size="16"></span> Home
+          </button>
+          <button class="drawer-nav-link"
+            onclick="window.LocalCare.navigateToExplore(); window.LocalCare.closeMobileDrawer();">
+            <span data-react-icon="compass" data-icon-size="16"></span> Explore Marketplace
+          </button>
+          <button class="drawer-nav-link"
+            onclick="window.UserDashboard.openBookings(); window.LocalCare.closeMobileDrawer();">
             <span data-react-icon="calendar" data-icon-size="16"></span> My Bookings
           </button>
           <button class="drawer-nav-link"
-            onclick="window.UserDashboard.openDashboard('quotes'); window.LocalCare.closeMobileDrawer();">
-            <span data-react-icon="zap" data-icon-size="16"></span> My Quotes
+            onclick="window.UserDashboard.openHistory(); window.LocalCare.closeMobileDrawer();">
+            <span data-react-icon="clock" data-icon-size="16"></span> My History
           </button>
           <button class="drawer-nav-link"
-            onclick="document.getElementById('openSavedBtn').click(); window.LocalCare.closeMobileDrawer();">
-            <span data-react-icon="heart" data-icon-size="16"></span> Saved Favorites (<span id="mobileSavedCount">0</span>)
+            onclick="window.UserDashboard.openSaved(); window.LocalCare.closeMobileDrawer();">
+            <span data-react-icon="heart" data-icon-size="16"></span> Favourites
           </button>
           <button class="drawer-nav-link"
-            onclick="window.AuthService.openAuthModal(); window.LocalCare.closeMobileDrawer();">
-            <span data-react-icon="lock" data-icon-size="16"></span> Account Login / OTP
+            onclick="window.UserDashboard.openProfile(); window.LocalCare.closeMobileDrawer();">
+            <span data-react-icon="user" data-icon-size="16"></span> My Profile
+          </button>
+          <button class="drawer-nav-link" id="drawerLoginBtn"
+            onclick="window.AuthService.openLogin(); window.LocalCare.closeMobileDrawer();">
+            <span data-react-icon="lock" data-icon-size="16"></span> Account Login / Sign Up
+          </button>
+          <button class="drawer-nav-link" id="drawerLogoutBtn" style="display: none; color: #ef4444;"
+            onclick="window.AuthService.logout(); window.LocalCare.closeMobileDrawer();">
+            <span data-react-icon="logOut" data-icon-size="16"></span> Logout
           </button>
         </div>
       </div>
@@ -516,9 +553,406 @@
 
   <main role="main">
     <!-- ==========================================================================
-         Hero Section & AI Omnibox Search
+         Requirement 1: Professional Welcome Page
+         Heading: "Welcome to LocalCare"
+         Tagline: "Discover Local. Connect Better."
+         Buttons: Get Started, Login, Sign Up
+         First page visitors see!
          ========================================================================== -->
-    <section class="hero-section">
+    <section class="welcome-section" id="welcomeSection">
+      <!-- Animated Background Slider with 100s of Moving Local Worker Photos -->
+      <div class="welcome-bg-slider" id="welcomeBgSlider" aria-hidden="true">
+        <div class="slider-track slider-track-row1" id="sliderRow1"></div>
+        <div class="slider-track slider-track-row2" id="sliderRow2"></div>
+        <div class="slider-track slider-track-row3" id="sliderRow3"></div>
+      </div>
+      <div class="welcome-bg-overlay"></div>
+
+      <div class="container welcome-container">
+        <div class="welcome-badge-strip">
+          <span class="welcome-pill">
+            <span class="live-dot-pulse"></span>
+            <span>LocalCare Infinity • India's #1 AI Hyper-Local Services Marketplace</span>
+          </span>
+        </div>
+
+        <div class="welcome-hero-content">
+          <div class="welcome-brand-emblem">
+            <div class="welcome-emblem-icon" data-react-icon="mapPin" data-icon-size="36"></div>
+          </div>
+          <h1 class="welcome-title">Welcome to <span class="gradient-text">LocalCare</span></h1>
+          <p class="welcome-tagline">Discover Local. Connect Better.</p>
+          <p class="welcome-description">
+            Your all-in-one hyperlocal gateway connecting you directly with police & GST verified doctors, AC technicians, plumbers, restaurants, salons, and 24/7 emergency responders across 28 Indian States & 8 Union Territories.
+          </p>
+
+          <!-- Primary CTA Button Group (Requirement 1) -->
+          <div class="welcome-cta-group">
+            <button class="action-btn action-btn-primary welcome-btn-lg" id="welcomeGetStartedBtn" onclick="window.LocalCare.showView('explore')">
+              Get Started <span data-react-icon="arrowRight" data-icon-size="16"></span>
+            </button>
+            <button class="action-btn action-btn-outline welcome-btn-lg" id="welcomeLoginBtn" onclick="window.AuthService.openLogin()">
+              <span data-react-icon="lock" data-icon-size="16"></span> Login
+            </button>
+            <button class="action-btn action-btn-ghost welcome-btn-lg" id="welcomeSignupBtn" onclick="window.AuthService.openSignup()">
+              <span data-react-icon="userPlus" data-icon-size="16"></span> Sign Up
+            </button>
+          </div>
+
+          <!-- Feature Highlight Value Props -->
+          <div class="welcome-highlights-grid">
+            <div class="welcome-highlight-card" onclick="window.LocalCare.navigateToExplore()">
+              <div class="highlight-icon-box" style="background: rgba(255, 104, 0, 0.12); color: var(--primary);">
+                <span data-react-icon="compass" data-icon-size="22"></span>
+              </div>
+              <div class="highlight-info">
+                <h4>Pan-India AI Discovery</h4>
+                <p>Search over 19 categories across metros and rural village PIN codes with instant Haversine auto-expansion.</p>
+              </div>
+            </div>
+            <div class="welcome-highlight-card" onclick="window.QuoteArena && window.QuoteArena.openArena()">
+              <div class="highlight-icon-box" style="background: rgba(239, 68, 68, 0.12); color: #dc2626;">
+                <span data-react-icon="flame" data-icon-size="22"></span>
+              </div>
+              <div class="highlight-info">
+                <h4>Live Reverse-Bidding</h4>
+                <p>Post your requirement and watch verified local contractors bid downwards in real time to get you the lowest rate.</p>
+              </div>
+            </div>
+            <div class="welcome-highlight-card" onclick="window.ShieldGuarantee && window.ShieldGuarantee.openShieldModal()">
+              <div class="highlight-icon-box" style="background: rgba(16, 185, 129, 0.12); color: #059669;">
+                <span data-react-icon="shieldCheck" data-icon-size="22"></span>
+              </div>
+              <div class="highlight-info">
+                <h4>Verified & Protected</h4>
+                <p>100% Police & GST background-checked pros backed by our ₹10,000 Quality Shield & zero-trust escrow.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         Requirement 2: Dedicated Full Login & Registration Page View
+         ========================================================================== -->
+    <section class="auth-page-section" id="authPageSection" style="display: none;">
+      <div class="container auth-page-container">
+        <!-- Back Link Navigation -->
+        <div class="auth-page-topbar">
+          <button type="button" class="action-btn action-btn-ghost auth-back-btn" onclick="window.LocalCare.showView('welcome')">
+            <span data-react-icon="arrowLeft" data-icon-size="16"></span> Back to Home
+          </button>
+        </div>
+
+        <div class="auth-card-wrapper">
+          <!-- Left Column: Branding, Trust & Highlights -->
+          <div class="auth-side-brand">
+            <div class="auth-brand-emblem-wrap">
+              <div class="welcome-emblem-icon" data-react-icon="mapPin" data-icon-size="34"></div>
+            </div>
+            <h2 class="auth-side-title">Welcome to <span class="gradient-text">LocalCare</span></h2>
+            <p class="auth-side-tagline">Discover Local. Connect Better.</p>
+            <p class="auth-side-desc">
+              India's #1 AI Hyper-Local Services Marketplace. Connect directly with police & GST verified doctors, AC technicians, plumbers, restaurants, salons, and 24/7 responders across 28 Indian States.
+            </p>
+
+            <div class="auth-trust-badges-list">
+              <div class="auth-trust-item">
+                <span class="auth-trust-icon">🛡️</span>
+                <div>
+                  <strong>Police & GST Verified Pros</strong>
+                  <p>100% background-checked providers backed by ₹10,000 Quality Shield.</p>
+                </div>
+              </div>
+              <div class="auth-trust-item">
+                <span class="auth-trust-icon">⚡</span>
+                <div>
+                  <strong>Live Reverse-Bidding Arena</strong>
+                  <p>Post requirements and watch pros bid down in real time for best rates.</p>
+                </div>
+              </div>
+              <div class="auth-trust-item">
+                <span class="auth-trust-icon">🔒</span>
+                <div>
+                  <strong>Zero-Trust Encrypted Security</strong>
+                  <p>Passwords securely hashed with scrypt. Private, tamper-proof history.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Interactive Login & Sign Up Forms -->
+          <div class="auth-form-card">
+            <!-- Tabs: Log In | Sign Up -->
+            <div class="auth-card-tabs">
+              <button type="button" class="auth-tab-link active" id="pageTabLoginBtn" onclick="window.AuthService.setPageMode('login')">
+                Log In
+              </button>
+              <button type="button" class="auth-tab-link" id="pageTabSignupBtn" onclick="window.AuthService.setPageMode('signup')">
+                Create Account
+              </button>
+            </div>
+
+            <div class="auth-form-body">
+              <div id="pageAuthAlertBanner" style="display: none;" class="auth-alert-banner"></div>
+
+              <!-- Page Login Form -->
+              <form id="pageLoginForm" class="auth-vertical-form">
+                <div class="form-group">
+                  <label class="form-label" for="pageLoginIdentifier">Email or Mobile Number</label>
+                  <input type="text" id="pageLoginIdentifier" class="form-input" placeholder="e.g. chethanbk180@gmail.com or 9845198765" required autocomplete="username" />
+                </div>
+
+                <div class="form-group">
+                  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
+                    <label class="form-label" for="pageLoginPassword" style="margin-bottom: 0;">Password</label>
+                    <button type="button" class="auth-pw-toggle" onclick="window.AuthService.togglePasswordVisibility('pageLoginPassword', this)">Show</button>
+                  </div>
+                  <input type="password" id="pageLoginPassword" class="form-input" placeholder="Enter your password" required autocomplete="current-password" />
+                </div>
+
+                <button type="submit" class="action-btn action-btn-primary auth-submit-btn" id="pageLoginSubmitBtn">
+                  Log In to LocalCare ➔
+                </button>
+
+                <div class="auth-switch-note">
+                  Don't have an account? <a href="javascript:void(0)" onclick="window.AuthService.setPageMode('signup')">Create Account</a>
+                </div>
+              </form>
+
+              <!-- Page Signup Form -->
+              <form id="pageSignupForm" class="auth-vertical-form" style="display: none;">
+                <div class="form-group">
+                  <label class="form-label" for="pageSignupFullName">Full Name *</label>
+                  <input type="text" id="pageSignupFullName" class="form-input" placeholder="e.g. Chethan Kumar" required />
+                </div>
+
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label class="form-label" for="pageSignupEmail">Email Address *</label>
+                    <input type="email" id="pageSignupEmail" class="form-input" placeholder="name@example.com" required autocomplete="email" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="pageSignupMobile">Mobile Number *</label>
+                    <div style="display: flex; gap: 0.35rem;">
+                      <span class="phone-prefix" style="padding: 0.55rem 0.5rem; background: var(--bg-subtle); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); font-size: 0.85rem; font-weight: 600;">+91</span>
+                      <input type="tel" id="pageSignupMobile" class="form-input" placeholder="98451 98765" maxlength="10" required />
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
+                    <label class="form-label" for="pageSignupPassword" style="margin-bottom: 0;">Password (min 6 characters) *</label>
+                    <button type="button" class="auth-pw-toggle" onclick="window.AuthService.togglePasswordVisibility('pageSignupPassword', this)">Show</button>
+                  </div>
+                  <input type="password" id="pageSignupPassword" class="form-input" placeholder="Create a secure password" minlength="6" required autocomplete="new-password" />
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="pageSignupAddress">Address (House / Flat / Street / Landmark) *</label>
+                  <input type="text" id="pageSignupAddress" class="form-input" placeholder="e.g. #42, 7th Cross, Koramangala 4th Block" required />
+                </div>
+
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label class="form-label" for="pageSignupState">State *</label>
+                    <select id="pageSignupState" class="form-input" required>
+                      <option value="" disabled selected>Select State</option>
+                      <option value="Karnataka" selected>Karnataka</option>
+                      <option value="Andaman and Nicobar Islands">Andaman and Nicobar Islands</option>
+                      <option value="Andhra Pradesh">Andhra Pradesh</option>
+                      <option value="Arunachal Pradesh">Arunachal Pradesh</option>
+                      <option value="Assam">Assam</option>
+                      <option value="Bihar">Bihar</option>
+                      <option value="Chandigarh">Chandigarh</option>
+                      <option value="Chhattisgarh">Chhattisgarh</option>
+                      <option value="Dadra and Nagar Haveli and Daman and Diu">Dadra and Nagar Haveli and Daman and Diu</option>
+                      <option value="Delhi">Delhi</option>
+                      <option value="Goa">Goa</option>
+                      <option value="Gujarat">Gujarat</option>
+                      <option value="Haryana">Haryana</option>
+                      <option value="Himachal Pradesh">Himachal Pradesh</option>
+                      <option value="Jammu and Kashmir">Jammu and Kashmir</option>
+                      <option value="Jharkhand">Jharkhand</option>
+                      <option value="Kerala">Kerala</option>
+                      <option value="Ladakh">Ladakh</option>
+                      <option value="Lakshadweep">Lakshadweep</option>
+                      <option value="Madhya Pradesh">Madhya Pradesh</option>
+                      <option value="Maharashtra">Maharashtra</option>
+                      <option value="Manipur">Manipur</option>
+                      <option value="Meghalaya">Meghalaya</option>
+                      <option value="Mizoram">Mizoram</option>
+                      <option value="Nagaland">Nagaland</option>
+                      <option value="Odisha">Odisha</option>
+                      <option value="Puducherry">Puducherry</option>
+                      <option value="Punjab">Punjab</option>
+                      <option value="Rajasthan">Rajasthan</option>
+                      <option value="Sikkim">Sikkim</option>
+                      <option value="Tamil Nadu">Tamil Nadu</option>
+                      <option value="Telangana">Telangana</option>
+                      <option value="Tripura">Tripura</option>
+                      <option value="Uttar Pradesh">Uttar Pradesh</option>
+                      <option value="Uttarakhand">Uttarakhand</option>
+                      <option value="West Bengal">West Bengal</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="pageSignupDistrict">District *</label>
+                    <input type="text" id="pageSignupDistrict" class="form-input" placeholder="e.g. Bengaluru Urban" required />
+                  </div>
+                </div>
+
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label class="form-label" for="pageSignupCity">City / Village *</label>
+                    <input type="text" id="pageSignupCity" class="form-input" placeholder="e.g. Bengaluru" required />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="pageSignupPincode">PIN Code (6 digits) *</label>
+                    <input type="text" id="pageSignupPincode" class="form-input" placeholder="560034" maxlength="6" pattern="[0-9]{6}" required />
+                  </div>
+                </div>
+
+                <button type="submit" class="action-btn action-btn-primary auth-submit-btn" id="pageSignupSubmitBtn">
+                  Create My LocalCare Account ➔
+                </button>
+
+                <div class="auth-switch-note">
+                  Already have an account? <a href="javascript:void(0)" onclick="window.AuthService.setPageMode('login')">Log In</a>
+                </div>
+              </form>
+            </div>
+
+            <div class="auth-card-footer">
+              🔒 Passwords securely hashed with scrypt. Your data is protected by LocalCare Shield.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         Requirement 3, 4 & 5: Dedicated Full-Page User Dashboard View
+         Displayed immediately upon login!
+         Shows: Profile, Activity History, Bookings, Favourites, Quotes
+         ========================================================================== -->
+    <section class="dashboard-page-section" id="dashboardViewSection" style="display: none;">
+      <div class="container dashboard-page-container">
+        <!-- Dashboard Top Profile Header Banner -->
+        <div class="dash-welcome-banner">
+          <div class="dash-banner-left">
+            <div class="dash-user-avatar-large" id="pageDashAvatar">CK</div>
+            <div class="dash-user-identity">
+              <div class="dash-user-name-row">
+                <h2 id="pageDashGreeting">Good Day, <span class="gradient-text">Member</span></h2>
+                <span class="user-status-badge verified-shield">
+                  <span data-react-icon="shieldCheck" data-icon-size="14"></span> Verified Member
+                </span>
+              </div>
+              <p class="dash-user-contact" id="pageDashUserContact">
+                📱 +91 98451 98765 • 📍 Koramangala 4th Block, Bengaluru, Karnataka
+              </p>
+            </div>
+          </div>
+          <div class="dash-banner-actions">
+            <button class="action-btn action-btn-primary" onclick="window.LocalCare.showView('explore')">
+              <span data-react-icon="compass" data-icon-size="16"></span> Explore Marketplace
+            </button>
+            <button class="action-btn action-btn-outline" onclick="window.AuthService.logout()">
+              <span data-react-icon="logOut" data-icon-size="16"></span> Logout
+            </button>
+          </div>
+        </div>
+
+        <!-- Quick Stats Indicators -->
+        <div class="dash-quick-stats-grid">
+          <div class="dash-stat-card" onclick="window.UserDashboard.openTab('bookings')">
+            <div class="stat-icon-wrapper" style="background: rgba(255, 104, 0, 0.12); color: var(--primary);">
+              📅
+            </div>
+            <div class="stat-meta">
+              <div class="stat-value" id="pageStatBookings">0</div>
+              <div class="stat-label">My Bookings</div>
+            </div>
+          </div>
+          <div class="dash-stat-card" onclick="window.UserDashboard.openTab('history')">
+            <div class="stat-icon-wrapper" style="background: rgba(16, 185, 129, 0.12); color: #059669;">
+              🕒
+            </div>
+            <div class="stat-meta">
+              <div class="stat-value" id="pageStatHistory">0</div>
+              <div class="stat-label">Saved Activities</div>
+            </div>
+          </div>
+          <div class="dash-stat-card" onclick="window.UserDashboard.openTab('profile')">
+            <div class="stat-icon-wrapper" style="background: rgba(147, 51, 234, 0.12); color: #9333ea;">
+              ⚙️
+            </div>
+            <div class="stat-meta">
+              <div class="stat-value" id="pageStatProfile">Active</div>
+              <div class="stat-label">Profile Status</div>
+            </div>
+          </div>
+          <div class="dash-stat-card" onclick="window.UserDashboard.openTab('saved')">
+            <div class="stat-icon-wrapper" style="background: rgba(239, 68, 68, 0.12); color: #dc2626;">
+              ❤️
+            </div>
+            <div class="stat-meta">
+              <div class="stat-value" id="pageStatSaved">0</div>
+              <div class="stat-label">Favourites</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dashboard Workspace (Sidebar Tabs & Main Panel) -->
+        <div class="dashboard-page-workspace">
+          <aside class="dash-page-sidebar">
+            <nav class="dash-page-tab-nav" aria-label="Dashboard Tabs">
+              <button class="dash-tab-btn active" data-tab="bookings" onclick="window.UserDashboard.openTab('bookings')">
+                <span>📅</span> My Bookings
+                <span class="dash-tab-badge" id="pageDashBookingsBadge">1</span>
+              </button>
+              <button class="dash-tab-btn" data-tab="rewards" onclick="window.UserDashboard.openTab('rewards')">
+                <span>🎁</span> CareRewards
+                <span class="dash-tab-badge" id="pageDashRewardsBadge" style="background: linear-gradient(135deg, #f59e0b, #ef4444); color: white;">WIN 🪙</span>
+              </button>
+              <button class="dash-tab-btn" data-tab="history" onclick="window.UserDashboard.openTab('history')">
+                <span>🕒</span> My History
+                <span class="dash-tab-badge" id="pageDashHistoryBadge" style="background: var(--primary); color: white;">DB</span>
+              </button>
+              <button class="dash-tab-btn" data-tab="profile" onclick="window.UserDashboard.openTab('profile')">
+                <span>⚙️</span> My Profile
+              </button>
+              <button class="dash-tab-btn" data-tab="saved" onclick="window.UserDashboard.openTab('saved')">
+                <span>❤️</span> Favourites
+              </button>
+              <button class="dash-tab-btn" data-tab="quotes" onclick="window.UserDashboard.openTab('quotes')">
+                <span>⚡</span> My Quotes
+                <span class="dash-tab-badge" id="pageDashQuotesBadge">1</span>
+              </button>
+              <button class="dash-tab-btn" data-tab="notifications" onclick="window.UserDashboard.openTab('notifications')">
+                <span>🔔</span> Notifications
+              </button>
+            </nav>
+          </aside>
+
+          <div class="dash-page-main-panel" id="pageDashMainPanel">
+            <!-- Dynamically populated by UserDashboard.renderActiveTabContent() -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         Explore Marketplace Container (Hidden until user clicks Explore or Get Started)
+         ========================================================================== -->
+    <div id="exploreContainer" style="display: none;">
+    <!-- ==========================================================================
+         Hero Section & AI Omnibox Search (Explore Hub)
+         ========================================================================== -->
+    <section class="hero-section" id="exploreSection">
       <div class="container">
         <!-- Personalized Welcome Pill -->
         <div class="hero-pill-badge">
@@ -538,8 +972,14 @@
 
         <!-- Hero Feature Shortcut Pills -->
         <div class="hero-feature-pills-row">
+          <button class="hero-feature-pill flash-pill" onclick="window.FlashDispatch ? window.FlashDispatch.openModal() : null" style="border-color: rgba(245, 158, 11, 0.5); background: rgba(245, 158, 11, 0.08);">
+            <span data-react-icon="zap" data-icon-size="14" data-icon-class="react-icon-gold"></span> ⚡ 15-Min Flash Dispatch
+          </button>
           <button class="hero-feature-pill arena-pill" onclick="window.QuoteArena.openArena()">
             <span data-react-icon="flame" data-icon-size="14" data-icon-class="react-icon-danger"></span> Live Bidding Arena
+          </button>
+          <button class="hero-feature-pill scanner-pill" onclick="window.CareAISuite ? window.CareAISuite.openDiagnosticScanner() : null" style="border-color: rgba(99, 102, 241, 0.5); background: rgba(99, 102, 241, 0.08);">
+            <span data-react-icon="camera" data-icon-size="14"></span> 📸 AI Photo Diagnostic
           </button>
           <button class="hero-feature-pill" onclick="window.CostEstimator.openEstimator()">
             <span data-react-icon="tag" data-icon-size="14"></span> Smart Cost Estimator
@@ -559,8 +999,8 @@
         <div class="search-omnibox-wrapper">
           <div class="omnibox-card">
             <div class="omnibox-city-prefix" id="omniboxCityPrefix"
-              onclick="document.getElementById('locationBtn').click()" title="Click to change city" role="button"
-              tabindex="0">
+              onclick="window.LocalCare && window.LocalCare.openCityPicker ? window.LocalCare.openCityPicker(event) : null"
+              title="Click to change city" role="button" tabindex="0">
               <span data-react-icon="mapPin" data-icon-size="14"></span> In <span>Bengaluru</span> <span class="city-prefix-arrow">▾</span>
             </div>
 
@@ -570,6 +1010,10 @@
                 placeholder="Ask anything: 'AC repair today', 'Dentist under ₹500', 'Plumber in Valachil'..."
                 autocomplete="off" aria-label="Search local services using natural language AI" />
               <button class="omnibox-clear-btn" id="omniboxClearBtn" title="Clear search">✕</button>
+              <button class="omnibox-mic-btn" id="omniboxCameraBtn" onclick="window.CareAISuite && window.CareAISuite.openDiagnosticScanner()"
+                title="AI Photo Diagnostic Scanner (Scan broken AC, leak, electrical)">
+                <span data-react-icon="camera" data-icon-size="16"></span>
+              </button>
               <button class="omnibox-mic-btn" id="omniboxMicBtn" onclick="window.VoiceSearch.startListening()"
                 title="Search with Voice (Microphone)">
                 <span data-react-icon="mic" data-icon-size="16"></span>
@@ -580,6 +1024,54 @@
               <span>Smart Search</span>
               <span data-react-icon="arrowRight" data-icon-size="15"></span>
             </button>
+          </div>
+
+          <!-- Dedicated Omnibox City Picker Dropdown -->
+          <div class="omnibox-city-dropdown" id="omniboxCityDropdown" style="display: none;" role="menu">
+            <div class="city-picker-header">
+              <div class="city-picker-search-bar">
+                <span class="picker-search-icon">🔍</span>
+                <input type="text" id="omniboxCitySearchInput" class="city-picker-input"
+                  placeholder="Search Indian city, village, town or PIN code (e.g. Mangaluru, Bengaluru, Udupi)..."
+                  autocomplete="off" />
+                <button type="button" class="action-btn action-btn-outline picker-gps-btn"
+                  onclick="window.LocalCare.autoDetectLocation()" title="Detect My Current GPS Location">
+                  <span data-react-icon="target" data-icon-size="13"></span> My GPS
+                </button>
+              </div>
+            </div>
+
+            <!-- Quick State Filter Tabs -->
+            <div class="city-picker-state-tabs" id="omniboxStateTabs">
+              <button type="button" class="picker-state-tab active" onclick="window.LocalCare.filterLocationByState('ALL')">All India</button>
+              <button type="button" class="picker-state-tab" onclick="window.LocalCare.filterLocationByState('KA')">Karnataka</button>
+              <button type="button" class="picker-state-tab" onclick="window.LocalCare.filterLocationByState('MH')">Maharashtra</button>
+              <button type="button" class="picker-state-tab" onclick="window.LocalCare.filterLocationByState('KL')">Kerala</button>
+              <button type="button" class="picker-state-tab" onclick="window.LocalCare.filterLocationByState('DL')">Delhi NCR</button>
+              <button type="button" class="picker-state-tab" onclick="window.LocalCare.filterLocationByState('TN')">Tamil Nadu</button>
+              <button type="button" class="picker-state-tab" onclick="window.LocalCare.filterLocationByState('TS')">Telangana</button>
+            </div>
+
+            <!-- Popular Quick City Chips -->
+            <div class="city-picker-quick-chips">
+              <span class="chips-label">Popular:</span>
+              <button type="button" class="quick-city-chip" onclick="window.LocalCare.setCity('Mangaluru', { lat: 12.9141, lng: 74.8560 })">📍 Mangaluru</button>
+              <button type="button" class="quick-city-chip" onclick="window.LocalCare.setCity('Bengaluru', { lat: 12.9716, lng: 77.5946 })">📍 Bengaluru</button>
+              <button type="button" class="quick-city-chip" onclick="window.LocalCare.setCity('Udupi', { lat: 13.3409, lng: 74.7421 })">📍 Udupi / Manipal</button>
+              <button type="button" class="quick-city-chip" onclick="window.LocalCare.setCity('Valachil (Olachi Village)', { lat: 12.8711, lng: 74.9312 })">🏡 Valachil / Olachi</button>
+              <button type="button" class="quick-city-chip" onclick="window.LocalCare.setCity('Mumbai', { lat: 19.0760, lng: 72.8777 })">📍 Mumbai</button>
+              <button type="button" class="quick-city-chip" onclick="window.LocalCare.setCity('Delhi NCR', { lat: 28.6139, lng: 77.2090 })">📍 Delhi NCR</button>
+              <button type="button" class="quick-city-chip" onclick="window.LocalCare.setCity('Hyderabad', { lat: 17.3850, lng: 78.4867 })">📍 Hyderabad</button>
+              <button type="button" class="quick-city-chip" onclick="window.LocalCare.setCity('Chennai', { lat: 13.0827, lng: 80.2707 })">📍 Chennai</button>
+              <button type="button" class="quick-city-chip" onclick="window.LocalCare.setCity('Pune', { lat: 18.5204, lng: 73.8567 })">📍 Pune</button>
+              <button type="button" class="quick-city-chip" onclick="window.LocalCare.setCity('Mysuru', { lat: 12.2958, lng: 76.6394 })">📍 Mysuru</button>
+              <button type="button" class="quick-city-chip" onclick="window.LocalCare.setCity('Wayanad (Kalpetta & Sulthan Bathery)', { lat: 11.6103, lng: 76.0827 })">📍 Wayanad</button>
+            </div>
+
+            <!-- Scrollable Matched Cities & Localities List -->
+            <ul class="city-picker-list" id="omniboxCityList">
+              <!-- Populated dynamically -->
+            </ul>
           </div>
 
           <!-- Real-Time Autocomplete Suggestions -->
@@ -605,6 +1097,25 @@
           <button class="action-btn action-btn-ghost"
             onclick="document.getElementById('aiSummaryBanner').style.display = 'none'">✕</button>
         </div>
+
+        <!-- ==========================================================================
+             CareCommunity Live Verified Work Stories Reel (Instagram-Style)
+             ========================================================================== -->
+        <section class="pro-stories-reel-section" id="proStoriesReelSection" aria-label="Verified Pro Work Stories">
+          <div class="stories-section-header">
+            <div class="stories-header-title">
+              <span class="live-stories-dot"></span>
+              <strong>Live Verified Transformations</strong>
+              <span class="stories-pill-badge">Real Before & After</span>
+            </div>
+            <button class="stories-all-btn" onclick="window.ProStories && window.ProStories.openStory ? window.ProStories.openStory(0) : null">
+              <span>▶</span> Watch Stories (6)
+            </button>
+          </div>
+          <div class="pro-stories-tray" id="proStoriesTray">
+            <!-- Populated dynamically by ProStories.init() -->
+          </div>
+        </section>
 
         <!-- ==========================================================================
              AI Power Hub: 4 Next-Gen AI Feature Launchers
@@ -875,11 +1386,12 @@
           </div>
 
           <div class="toolbar-right">
-            <!-- View Mode Switcher -->
+            <!-- View Mode Switcher: Zero Empty Space Layout Engine -->
             <div class="view-modes-group" role="group" aria-label="Listings View Mode">
-              <button class="view-mode-btn active" id="viewGridBtn" title="Grid View"><span data-react-icon="grid" data-icon-size="13"></span> Grid</button>
-              <button class="view-mode-btn" id="viewListBtn" title="List View"><span data-react-icon="list" data-icon-size="13"></span> List</button>
-              <button class="view-mode-btn" id="viewMapBtn" title="Map Focus"><span data-react-icon="map" data-icon-size="13"></span> Map</button>
+              <button class="view-mode-btn active" id="viewGridBtn" title="Full Width Grid View (Zero Empty Space)"><span data-react-icon="grid" data-icon-size="13"></span> Grid</button>
+              <button class="view-mode-btn" id="viewListBtn" title="Full Width List View (Zero Empty Space)"><span data-react-icon="list" data-icon-size="13"></span> List</button>
+              <button class="view-mode-btn" id="viewSplitBtn" title="Split View: Cards + Locked Sticky Map"><span data-react-icon="columns" data-icon-size="13"></span> Split</button>
+              <button class="view-mode-btn" id="viewMapBtn" title="Full Screen Map View"><span data-react-icon="map" data-icon-size="13"></span> Map</button>
             </div>
 
             <button class="quick-filter-toggle" id="filterVerifiedBtn">
@@ -1309,6 +1821,7 @@
         </div>
       </div>
     </section>
+    </div><!-- end #exploreContainer -->
   </main>
 
   <!-- ==========================================================================
@@ -2307,6 +2820,41 @@
           <span>Broadcast requirement to 5 pros</span>
         </div>
       </button>
+      <button class="command-dock-item" onclick="window.DoorstepRadar ? window.DoorstepRadar.openTracking() : (window.TrackingEngine ? window.TrackingEngine.openTrackingModal() : null)">
+        <span class="dock-item-icon">🛵</span>
+        <div class="dock-item-text">
+          <strong>Live Doorstep GPS Radar</strong>
+          <span>Track technician arrival en route</span>
+        </div>
+      </button>
+      <button class="command-dock-item" onclick="window.FlashDispatch ? window.FlashDispatch.openModal() : null">
+        <span class="dock-item-icon">⚡</span>
+        <div class="dock-item-text">
+          <strong>15-Min Flash Dispatch</strong>
+          <span>Express emergency technician on bike</span>
+        </div>
+      </button>
+      <button class="command-dock-item" onclick="window.CareAISuite ? window.CareAISuite.openDiagnosticScanner() : null">
+        <span class="dock-item-icon">📸</span>
+        <div class="dock-item-text">
+          <strong>AI Photo Diagnostic Scanner</strong>
+          <span>Scan damage & estimate spare parts</span>
+        </div>
+      </button>
+      <button class="command-dock-item" onclick="window.QuoteArena ? window.QuoteArena.openArena() : null">
+        <span class="dock-item-icon">🔥</span>
+        <div class="dock-item-text">
+          <strong>Live Reverse-Bidding War</strong>
+          <span>Watch pros drop prices live</span>
+        </div>
+      </button>
+      <button class="command-dock-item" onclick="window.UserDashboard ? window.UserDashboard.openDashboard('rewards') : null">
+        <span class="dock-item-icon">🎁</span>
+        <div class="dock-item-text">
+          <strong>CareRewards Daily Spin</strong>
+          <span>Win coupons & CareCoins daily</span>
+        </div>
+      </button>
       <button class="command-dock-item" onclick="window.CostEstimator ? window.CostEstimator.openModal() : null">
         <span class="dock-item-icon" data-react-icon="tag" data-icon-size="18"></span>
         <div class="dock-item-text">
@@ -2318,11 +2866,11 @@
 
     <!-- Main Floating Trigger Bar -->
     <div class="command-dock-bar">
-      <button class="dock-trigger-btn dock-btn-deal" onclick="window.JDFeatures.openBestDealModal()"
+      <button class="dock-trigger-btn dock-btn-deal" onclick="window.QuoteArena ? window.QuoteArena.openArena() : window.JDFeatures.openBestDealModal()"
         title="Broadcast requirement & get best quotes in 60s">
         <span class="dock-pulse-dot"></span>
         <span data-react-icon="zap" data-icon-size="14"></span>
-        <span>Best Deal</span>
+        <span>Live Arena</span>
       </button>
       <button class="dock-trigger-btn dock-btn-ai" id="dockAiTriggerBtn" onclick="window.CareAISuite.toggleCareAI()"
         title="Open CareAI 2.0 Concierge">
@@ -2340,6 +2888,7 @@
   <script src="js/modules/icons.js?v=3.5.0"></script>
   <script src="js/data.js?v=3.3.0"></script>
   <script src="js/modules/soundFX.js?v=3.3.0"></script>
+  <script src="js/modules/celebration.js?v=5.0.0"></script>
   <script src="js/modules/jdFeatures.js?v=3.3.0"></script>
   <script src="js/modules/careAISuite.js?v=3.3.0"></script>
   <script src="js/modules/proComparison.js?v=3.3.0"></script>
@@ -2351,29 +2900,37 @@
   <!-- Leaflet Map Runtime Library -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <script src="js/indiaLocations.js?v=3.5.0"></script>
-  <script src="js/modules/mapEngine.js?v=3.3.0"></script>
+  <script src="js/modules/mapEngine.js?v=5.0.0"></script>
   <script src="js/modules/careAI.js?v=3.3.0"></script>
-  <script src="js/modules/bookingEngine.js?v=3.3.0"></script>
-  <script src="js/modules/trackingEngine.js?v=3.3.0"></script>
+  <script src="js/modules/bookingEngine.js?v=5.0.0"></script>
+  <script src="js/modules/trackingEngine.js?v=5.0.0"></script>
+  <script src="js/modules/doorstepRadar.js?v=5.0.0"></script>
   <script src="js/modules/quoteMarketplace.js?v=3.3.0"></script>
-  <script src="js/modules/quoteArena.js?v=3.3.0"></script>
-  <script src="js/modules/voiceSearch.js?v=3.3.0"></script>
+  <script src="js/modules/quoteArena.js?v=5.0.0"></script>
+  <script src="js/modules/voiceSearch.js?v=5.0.0"></script>
+  <script src="js/modules/i18n.js?v=5.0.0"></script>
   <script src="js/modules/verification.js?v=3.3.0"></script>
   <script src="js/modules/emergency.js?v=3.3.0"></script>
-  <script src="js/modules/userDashboard.js?v=3.3.0"></script>
-  <script src="js/modules/businessDashboard.js?v=3.3.0"></script>
-  <script src="js/modules/adminPanel.js?v=3.3.0"></script>
-  <script src="js/modules/auth.js?v=3.3.0"></script>
-  <script src="js/app.js?v=3.3.0"></script>
+  <script src="js/modules/userHistory.js?v=4.5.0"></script>
+  <script src="js/modules/userDashboard.js?v=5.0.0"></script>
+  <script src="js/modules/businessDashboard.js?v=4.5.0"></script>
+  <script src="js/modules/adminPanel.js?v=4.5.0"></script>
+  <script src="js/modules/auth.js?v=4.5.0"></script>
+  <script src="js/modules/welcomeSlider.js?v=4.5.0"></script>
+  <script src="js/modules/proStories.js?v=5.3.0"></script>
+  <script src="js/modules/upiSoundbox.js?v=5.3.0"></script>
+  <script src="js/modules/flashDispatch.js?v=5.3.0"></script>
+  <script src="js/modules/crazyAnimations.js?v=5.3.0"></script>
+  <script src="js/app.js?v=5.3.0"></script>
 
   <!-- Fixed Mobile Bottom App Bar -->
   <nav class="mobile-bottom-nav" aria-label="Mobile Navigation App Bar">
-    <button class="mobile-nav-tab active" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+    <button class="mobile-nav-tab active" onclick="window.LocalCare.showView('welcome')">
       <span class="mobile-tab-icon" data-react-icon="home" data-icon-size="18"></span>
       <span class="mobile-tab-label">Home</span>
     </button>
     <button class="mobile-nav-tab"
-      onclick="document.getElementById('omniboxInput').focus(); document.querySelector('.hero-section').scrollIntoView({behavior: 'smooth'})">
+      onclick="window.LocalCare.showView('explore'); document.getElementById('omniboxInput')?.focus();">
       <span class="mobile-tab-icon" data-react-icon="search" data-icon-size="18"></span>
       <span class="mobile-tab-label">Search</span>
     </button>
@@ -2386,7 +2943,7 @@
       <span class="mobile-tab-icon" data-react-icon="creditCard" data-icon-size="18"></span>
       <span class="mobile-tab-label">JD Pay</span>
     </button>
-    <button class="mobile-nav-tab" onclick="window.UserDashboard.openDashboard('bookings')">
+    <button class="mobile-nav-tab" onclick="window.LocalCare.showView('dashboard', 'bookings')">
       <span class="mobile-tab-icon" data-react-icon="user" data-icon-size="18"></span>
       <span class="mobile-tab-label">Account</span>
     </button>

@@ -160,7 +160,17 @@ function mapBusiness(b) {
 /* --------------------------------------------------------------------------
    API Request Router
    -------------------------------------------------------------------------- */
-async function handleApi(req, res, { pathname, query }) {
+async function handleApi(req, res, parsedUrl) {
+  let pathname = '';
+  let query = {};
+  if (typeof parsedUrl === 'string') {
+    pathname = parsedUrl;
+    query = arguments[3] || {};
+  } else if (parsedUrl && typeof parsedUrl === 'object') {
+    pathname = parsedUrl.pathname || '';
+    query = parsedUrl.query || {};
+  }
+
   const method = req.method.toUpperCase();
   const clientIp = getClientIp(req);
 
@@ -238,6 +248,87 @@ async function handleApi(req, res, { pathname, query }) {
     const body = await parseRequestBody(req);
     const result = auth.verifyOtp(body.phone, body.otp);
     return sendJson(res, 200, { message: 'Mobile OTP verified successfully', ...result });
+  }
+
+  // PUT or PATCH /api/auth/profile or /api/user/profile (Protected)
+  if ((pathname === '/api/auth/profile' || pathname === '/api/user/profile') && (method === 'PUT' || method === 'PATCH')) {
+    const userPayload = auth.requireAuth(req);
+    const body = await parseRequestBody(req);
+    const result = await auth.updateProfile(userPayload.sub, body);
+    security.logAudit(userPayload.sub, 'UPDATE_PROFILE', 'customer_profiles', result.profile ? result.profile.id : userPayload.sub, 'Profile details updated', clientIp);
+    return sendJson(res, 200, {
+      message: 'Profile updated successfully',
+      ...result
+    });
+  }
+
+  // POST /api/auth/logout
+  if (pathname === '/api/auth/logout' && method === 'POST') {
+    return sendJson(res, 200, {
+      success: true,
+      message: 'Logged out successfully'
+    });
+  }
+
+  // GET /api/user/history (Protected: User-scoped activity history)
+  if (pathname === '/api/user/history' && method === 'GET') {
+    const userPayload = auth.requireAuth(req);
+    let history = db.find('user_history', h => h.user_id === userPayload.sub);
+    if (query.type && query.type !== 'all') {
+      history = history.filter(h => h.activity_type === query.type);
+    }
+    history.sort((a, b) => new Date(b.created_at || b.timestamp) - new Date(a.created_at || a.timestamp));
+    return sendJson(res, 200, {
+      count: history.length,
+      history
+    });
+  }
+
+  // POST /api/user/history (Protected: Record activity)
+  if (pathname === '/api/user/history' && method === 'POST') {
+    const userPayload = auth.requireAuth(req);
+    const body = await parseRequestBody(req);
+    if (!body.title) {
+      return sendJson(res, 400, { error: 'Activity title is required' });
+    }
+    const newRecord = {
+      id: `hist_${crypto.randomUUID()}`,
+      user_id: userPayload.sub,
+      activity_type: body.activity_type || body.type || 'general',
+      title: body.title,
+      details: body.details || {},
+      created_at: new Date().toISOString()
+    };
+    db.insert('user_history', newRecord);
+    return sendJson(res, 201, {
+      message: 'History activity recorded successfully',
+      record: newRecord
+    });
+  }
+
+  // DELETE /api/user/history/:id or DELETE /api/user/history (Clear history)
+  if (pathname.startsWith('/api/user/history') && method === 'DELETE') {
+    const userPayload = auth.requireAuth(req);
+    const parts = pathname.split('/').filter(Boolean);
+    if (parts.length === 4) {
+      const historyId = parts[3];
+      const record = db.findById('user_history', historyId);
+      if (!record || record.user_id !== userPayload.sub) {
+        return sendJson(res, 404, { error: 'History record not found or unauthorized' });
+      }
+      db.delete('user_history', historyId);
+      return sendJson(res, 200, { success: true, message: 'History record deleted successfully' });
+    }
+    const typeFilter = query.type;
+    const userRecords = db.find('user_history', h => h.user_id === userPayload.sub);
+    let deletedCount = 0;
+    for (const rec of userRecords) {
+      if (!typeFilter || typeFilter === 'all' || rec.activity_type === typeFilter) {
+        db.delete('user_history', rec.id);
+        deletedCount++;
+      }
+    }
+    return sendJson(res, 200, { success: true, message: `Cleared ${deletedCount} history record(s)` });
   }
 
   /* ==========================================================================

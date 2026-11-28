@@ -32,7 +32,8 @@ class RelationalDatabase {
       subscriptions: new Map(),
       transactions: new Map(),
       ai_interaction_logs: new Map(),
-      admin_activity_logs: new Map()
+      admin_activity_logs: new Map(),
+      user_history: new Map()
     };
 
     // Indices for O(1) lookups
@@ -201,6 +202,11 @@ class RelationalDatabase {
       }
       if (!this.tables.customer_profiles.has(row.customer_id)) {
         throw new Error(`Foreign Key Violation: Customer ${row.customer_id} does not exist.`);
+      }
+    }
+    if (tableName === 'user_history' && row.user_id) {
+      if (!this.tables.users.has(row.user_id)) {
+        throw new Error(`Foreign Key Violation: User ID ${row.user_id} does not exist.`);
       }
     }
 

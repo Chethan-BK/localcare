@@ -538,8 +538,21 @@ window.BookingEngine = (function () {
       }
     };
 
-    if (window.LocalCare && window.LocalCare.showToast) {
+    if (window.CelebrationEngine && window.CelebrationEngine.celebrate) {
+      window.CelebrationEngine.celebrate(`🎉 Booking confirmed! Assigned technician Suresh Gowda is on the way.`);
+    } else if (window.LocalCare && window.LocalCare.showToast) {
       window.LocalCare.showToast(`🎉 Booking confirmed! Assigned technician Suresh Gowda is on the way.`, 'success', 5000);
+    }
+
+    if (window.UserHistory) {
+      window.UserHistory.recordActivity('booking', `Confirmed Booking #${newBooking.id} (${newBooking.serviceName || 'Service'})`, {
+        bookingId: newBooking.id,
+        businessName: currentBusiness ? currentBusiness.name : 'Doorstep Pro',
+        serviceName: newBooking.serviceName,
+        price: newBooking.price,
+        date: newBooking.date,
+        timeSlot: newBooking.timeSlot
+      });
     }
 
     if (window.LocalCare && window.LocalCare.addNotification) {

@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Local Care - Voice Search Module
-   Web Speech API integration with pulsing audio waves & permission fallbacks
+   Local Care - Voice Search & Live Siri/Gemini Fluid Waveform Visualizer
+   Web Speech API integration with multi-layer glowing fluid audio frequencies
    ========================================================================== */
 
 window.VoiceSearch = (function () {
@@ -8,6 +8,11 @@ window.VoiceSearch = (function () {
 
   let recognition = null;
   let isListening = false;
+  let isSpeaking = false;
+  let waveAnimId = null;
+  let wavePhase = 0;
+  let waveCanvas = null;
+  let waveCtx = null;
 
   function init() {
     renderVoiceModal();
@@ -22,23 +27,21 @@ window.VoiceSearch = (function () {
     dialog.className = 'app-dialog voice-dialog';
     dialog.innerHTML = `
       <div class="dialog-content-wrapper voice-modal-content">
-        <button class="dialog-close-btn" onclick="document.getElementById('voiceModalDialog').close()">✕</button>
+        <button class="dialog-close-btn" onclick="window.VoiceSearch.closeVoiceModal()">✕</button>
         
         <div class="voice-modal-inner">
-          <div class="voice-wave-container" id="voiceWaveAnimation">
-            <span class="voice-bar"></span>
-            <span class="voice-bar"></span>
-            <span class="voice-bar"></span>
-            <span class="voice-bar"></span>
-            <span class="voice-bar"></span>
+          <!-- Siri / Gemini Live Style Fluid Waveform Canvas -->
+          <div class="voice-wave-canvas-wrapper">
+            <canvas id="voiceWaveCanvas" class="voice-wave-canvas" width="420" height="110"></canvas>
           </div>
 
-          <div class="voice-mic-icon-circle">
+          <div class="voice-mic-icon-circle" id="voiceMicCircle">
             <span class="mic-glyph">🎤</span>
+            <span class="mic-pulse-ring"></span>
           </div>
 
           <h3 class="voice-modal-title" id="voiceStatusTitle">Listening...</h3>
-          <p class="voice-modal-hint" id="voiceStatusHint">Say something like <em>"AC repair available today"</em> or <em>"Dentist near me"</em></p>
+          <p class="voice-modal-hint" id="voiceStatusHint">Say something like <em>"AC repair available today"</em> or <em>"Dentist in Kadri"</em></p>
 
           <div class="voice-transcript-preview" id="voiceTranscriptPreview"></div>
 
@@ -57,6 +60,62 @@ window.VoiceSearch = (function () {
     document.body.appendChild(dialog);
   }
 
+  /* --------------------------------------------------------------------------
+     Siri / Gemini Live Style Fluid Audio Waveform Animation
+     -------------------------------------------------------------------------- */
+  function startWaveform() {
+    waveCanvas = document.getElementById('voiceWaveCanvas');
+    if (!waveCanvas) return;
+    waveCtx = waveCanvas.getContext('2d');
+    cancelAnimationFrame(waveAnimId);
+    animateWave();
+  }
+
+  function animateWave() {
+    if (!waveCtx || (!isListening && !isSpeaking)) {
+      if (waveCtx && waveCanvas) waveCtx.clearRect(0, 0, waveCanvas.width, waveCanvas.height);
+      return;
+    }
+
+    const w = waveCanvas.width;
+    const h = waveCanvas.height;
+    waveCtx.clearRect(0, 0, w, h);
+    wavePhase += 0.07;
+
+    const layers = [
+      { color: 'rgba(255, 104, 0, 0.85)', amp: 28, freq: 0.024, speed: 1.0, width: 3.5 },
+      { color: 'rgba(236, 72, 153, 0.75)', amp: 22, freq: 0.034, speed: 1.3, width: 3.0 },
+      { color: 'rgba(99, 102, 241, 0.75)', amp: 17, freq: 0.044, speed: 1.7, width: 2.5 },
+      { color: 'rgba(0, 223, 216, 0.85)', amp: 14, freq: 0.054, speed: 2.1, width: 2.0 }
+    ];
+
+    layers.forEach(l => {
+      waveCtx.beginPath();
+      waveCtx.strokeStyle = l.color;
+      waveCtx.lineWidth = l.width;
+      waveCtx.shadowColor = l.color;
+      waveCtx.shadowBlur = 14;
+
+      for (let x = 0; x < w; x++) {
+        // Bell curve envelope so the wave tapers to center line at both edges
+        const envelope = Math.sin((x / w) * Math.PI);
+        const y = h / 2 + Math.sin(x * l.freq + wavePhase * l.speed) * l.amp * envelope;
+        if (x === 0) waveCtx.moveTo(x, y);
+        else waveCtx.lineTo(x, y);
+      }
+      waveCtx.stroke();
+    });
+
+    waveAnimId = requestAnimationFrame(animateWave);
+  }
+
+  function stopWaveform() {
+    cancelAnimationFrame(waveAnimId);
+    if (waveCtx && waveCanvas) {
+      waveCtx.clearRect(0, 0, waveCanvas.width, waveCanvas.height);
+    }
+  }
+
   function setupRecognition() {
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (SpeechRecognition) {
@@ -67,9 +126,11 @@ window.VoiceSearch = (function () {
 
       recognition.onstart = () => {
         isListening = true;
-        document.getElementById('voiceStatusTitle').textContent = 'Listening...';
-        document.getElementById('voiceWaveAnimation')?.classList.add('active');
+        const status = document.getElementById('voiceStatusTitle');
+        if (status) status.textContent = 'Listening to your voice...';
+        document.getElementById('voiceMicCircle')?.classList.add('recording');
         document.getElementById('voiceFallbackOptions').style.display = 'none';
+        startWaveform();
       };
 
       recognition.onresult = (event) => {
@@ -88,14 +149,17 @@ window.VoiceSearch = (function () {
       recognition.onerror = (event) => {
         console.warn('Speech recognition error:', event.error);
         isListening = false;
-        document.getElementById('voiceStatusTitle').textContent = 'Could not hear audio';
-        document.getElementById('voiceWaveAnimation')?.classList.remove('active');
+        stopWaveform();
+        const status = document.getElementById('voiceStatusTitle');
+        if (status) status.textContent = 'Could not hear audio';
+        document.getElementById('voiceMicCircle')?.classList.remove('recording');
         document.getElementById('voiceFallbackOptions').style.display = 'block';
       };
 
       recognition.onend = () => {
         isListening = false;
-        document.getElementById('voiceWaveAnimation')?.classList.remove('active');
+        stopWaveform();
+        document.getElementById('voiceMicCircle')?.classList.remove('recording');
       };
     }
   }
@@ -112,7 +176,6 @@ window.VoiceSearch = (function () {
       try {
         recognition.start();
       } catch (err) {
-        // Recognition already started or error
         document.getElementById('voiceFallbackOptions').style.display = 'block';
       }
     } else {
@@ -122,9 +185,19 @@ window.VoiceSearch = (function () {
     }
   }
 
+  function closeVoiceModal() {
+    stopWaveform();
+    if (recognition && isListening) {
+      try { recognition.stop(); } catch (e) {}
+    }
+    const dialog = document.getElementById('voiceModalDialog');
+    if (dialog) dialog.close();
+  }
+
   function handleRecognizedSpeech(transcript) {
+    stopWaveform();
     setTimeout(() => {
-      document.getElementById('voiceModalDialog')?.close();
+      closeVoiceModal();
       const omnibox = document.getElementById('omniboxInput');
       if (omnibox) {
         omnibox.value = transcript;
@@ -135,16 +208,81 @@ window.VoiceSearch = (function () {
           window.LocalCare.showToast(`🎤 Recognized: "${transcript}"`, 'info');
         }
       }
-    }, 800);
+    }, 700);
   }
 
   function simulateInput(text) {
     handleRecognizedSpeech(text);
   }
 
+  /* ==========================================================================
+     Voice Concierge Speech Synthesis (Text-to-Speech)
+     ========================================================================== */
+  function speak(text, customLang = null) {
+    if (!('speechSynthesis' in window)) {
+      if (window.LocalCare && typeof window.LocalCare.showToast === 'function') {
+        window.LocalCare.showToast('Audio narration not supported on this browser', 'info');
+      }
+      return;
+    }
+
+    if (isSpeaking) {
+      window.speechSynthesis.cancel();
+      isSpeaking = false;
+      stopWaveform();
+      if (window.LocalCare && typeof window.LocalCare.showToast === 'function') {
+        window.LocalCare.showToast('🔇 Narration paused', 'info');
+      }
+      return;
+    }
+
+    window.speechSynthesis.cancel();
+    if (!text) return;
+
+    const targetLang = customLang || (window.I18nEngine && window.I18nEngine.getLangCode ? window.I18nEngine.getLangCode() : 'en-IN');
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.rate = 1.0;
+    utterance.pitch = 1.0;
+    utterance.lang = targetLang;
+
+    const voices = window.speechSynthesis.getVoices();
+    const inVoice = voices.find(v => v.lang.startsWith(targetLang.slice(0, 2)));
+    if (inVoice) utterance.voice = inVoice;
+
+    isSpeaking = true;
+    startWaveform();
+
+    utterance.onend = () => {
+      isSpeaking = false;
+      stopWaveform();
+    };
+    utterance.onerror = () => {
+      isSpeaking = false;
+      stopWaveform();
+    };
+
+    window.speechSynthesis.speak(utterance);
+
+    if (window.LocalCare && typeof window.LocalCare.showToast === 'function') {
+      window.LocalCare.showToast('🔊 Speaking overview...', 'info');
+    }
+  }
+
+  function stopSpeaking() {
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+      isSpeaking = false;
+      stopWaveform();
+    }
+  }
+
   return {
     init,
     startListening,
-    simulateInput
+    closeVoiceModal,
+    simulateInput,
+    speak,
+    stopSpeaking,
+    isSpeaking: () => isSpeaking
   };
 })();

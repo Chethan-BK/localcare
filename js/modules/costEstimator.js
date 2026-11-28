@@ -347,6 +347,7 @@ window.CostEstimator = (function () {
   return {
     init,
     openEstimator,
+    openModal: openEstimator,
     setExpress,
     selectUnit,
     proceedWithEstimate,

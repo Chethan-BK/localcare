@@ -100,6 +100,7 @@
     sortSelect: document.getElementById('sortSelect'),
     viewGridBtn: document.getElementById('viewGridBtn'),
     viewListBtn: document.getElementById('viewListBtn'),
+    viewSplitBtn: document.getElementById('viewSplitBtn'),
     viewMapBtn: document.getElementById('viewMapBtn'),
     filterVerifiedBtn: document.getElementById('filterVerifiedBtn'),
     filterOpenNowBtn: document.getElementById('filterOpenNowBtn'),
@@ -314,27 +315,74 @@
   }
 
   /* ==========================================================================
-     City Selector
+     City Selector (Navbar & Omnibox Dual Integration)
      ========================================================================== */
+  function toggleOmniboxCityDropdown(forceOpen = null) {
+    const dropdown = document.getElementById('omniboxCityDropdown');
+    if (!dropdown) return;
+    const shouldOpen = forceOpen !== null ? forceOpen : (dropdown.style.display === 'none' || !dropdown.style.display);
+    dropdown.style.display = shouldOpen ? 'block' : 'none';
+    if (shouldOpen) {
+      if (DOM.locationDropdown) DOM.locationDropdown.classList.remove('active');
+      renderCityList('');
+      const searchInp = document.getElementById('omniboxCitySearchInput');
+      if (searchInp) {
+        searchInp.value = '';
+        setTimeout(() => searchInp.focus(), 60);
+      }
+      if (DOM.searchSuggestions) DOM.searchSuggestions.classList.remove('open');
+    }
+  }
+
+  function toggleLocationDropdown(forceOpen = null) {
+    if (!DOM.locationDropdown) return;
+    const omniDrop = document.getElementById('omniboxCityDropdown');
+    if (omniDrop) omniDrop.style.display = 'none';
+
+    const shouldOpen = forceOpen !== null ? forceOpen : !DOM.locationDropdown.classList.contains('active');
+    DOM.locationDropdown.classList.toggle('active', shouldOpen);
+    if (shouldOpen && DOM.citySearchInput) {
+      setTimeout(() => DOM.citySearchInput.focus(), 60);
+    }
+  }
+
   function initCitySelector() {
     renderCityList();
     updateCityLabels();
 
-    DOM.locationBtn.addEventListener('click', (e) => {
+    DOM.locationBtn?.addEventListener('click', (e) => {
       e.stopPropagation();
-      DOM.locationDropdown.classList.toggle('active');
-      if (DOM.locationDropdown.classList.contains('active')) {
-        DOM.citySearchInput.focus();
-      }
+      toggleLocationDropdown();
+    });
+
+    DOM.omniboxCityPrefix?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleOmniboxCityDropdown();
+    });
+
+    document.getElementById('omniboxCitySearchInput')?.addEventListener('input', (e) => {
+      renderCityList(e.target.value.toLowerCase().trim());
     });
 
     document.addEventListener('click', (e) => {
-      if (!DOM.locationDropdown.contains(e.target) && !DOM.locationBtn.contains(e.target)) {
+      if (DOM.locationDropdown && !DOM.locationDropdown.contains(e.target) && !DOM.locationBtn.contains(e.target)) {
         DOM.locationDropdown.classList.remove('active');
+      }
+      const omniDrop = document.getElementById('omniboxCityDropdown');
+      if (omniDrop && !omniDrop.contains(e.target) && !DOM.omniboxCityPrefix.contains(e.target)) {
+        omniDrop.style.display = 'none';
       }
     });
 
-    DOM.citySearchInput.addEventListener('input', (e) => {
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (DOM.locationDropdown) DOM.locationDropdown.classList.remove('active');
+        const omniDrop = document.getElementById('omniboxCityDropdown');
+        if (omniDrop) omniDrop.style.display = 'none';
+      }
+    });
+
+    DOM.citySearchInput?.addEventListener('input', (e) => {
       renderCityList(e.target.value.toLowerCase().trim());
     });
   }
@@ -343,14 +391,15 @@
 
   function filterLocationByState(stateCode) {
     currentLocationStateFilter = stateCode;
-    const tabs = document.querySelectorAll('#locationStateTabs .location-tab-btn');
-    tabs.forEach(t => {
+    const allTabs = document.querySelectorAll('#locationStateTabs .location-tab-btn, #omniboxStateTabs .picker-state-tab');
+    allTabs.forEach(t => {
       const match = (stateCode === 'ALL' && t.textContent.includes('All India')) ||
                     t.getAttribute('onclick')?.includes(`'${stateCode}'`);
       t.classList.toggle('active', !!match);
     });
-    const searchVal = DOM.citySearchInput ? DOM.citySearchInput.value.toLowerCase().trim() : '';
-    renderCityList(searchVal);
+    const searchVal = (DOM.citySearchInput && DOM.citySearchInput.value) || 
+                      (document.getElementById('omniboxCitySearchInput')?.value) || '';
+    renderCityList(searchVal.toLowerCase().trim());
   }
 
   function renderCityList(filter = '') {
@@ -374,19 +423,16 @@
       }
     }
 
-    if (!matched.length) {
-      DOM.cityList.innerHTML = `
-        <li style="padding: 1.25rem 0.75rem; text-align: center; color: var(--text-muted); font-size: 0.85rem;">
-          <div>No locations found for "<strong>${filter}</strong>"</div>
-          <button class="action-btn action-btn-outline" style="font-size: 0.75rem; margin-top: 0.5rem; padding: 0.3rem 0.6rem;" onclick="window.LocalCare.filterLocationByState('ALL')">
-            Reset to All India
-          </button>
-        </li>
-      `;
-      return;
-    }
+    const emptyHtml = `
+      <li style="padding: 1.25rem 0.75rem; text-align: center; color: var(--text-muted); font-size: 0.85rem;">
+        <div>No locations found for "<strong>${escapeHtml(filter)}</strong>"</div>
+        <button class="action-btn action-btn-outline" style="font-size: 0.75rem; margin-top: 0.5rem; padding: 0.3rem 0.6rem;" onclick="window.LocalCare.filterLocationByState('ALL')">
+          Reset to All India
+        </button>
+      </li>
+    `;
 
-    DOM.cityList.innerHTML = matched.map(city => {
+    const itemsHtml = matched.length ? matched.map(city => {
       const areasCount = city.areas ? city.areas.length : 0;
       const areasPreview = city.areas && city.areas.length ? city.areas.slice(0, 3).join(', ') : (city.district || city.state || 'India');
       const stateBadge = city.state ? `<span style="font-size: 0.7rem; color: var(--text-muted); background: var(--bg-subtle); padding: 1px 5px; border-radius: 4px; margin-left: 0.35rem;">${city.state}</span>` : '';
@@ -407,16 +453,20 @@
           </div>
         </li>
       `;
-    }).join('');
+    }).join('') : emptyHtml;
 
-    DOM.cityList.querySelectorAll('.city-item').forEach(item => {
-      item.addEventListener('click', () => {
-        const city = item.getAttribute('data-city');
-        const lat = parseFloat(item.getAttribute('data-lat'));
-        const lng = parseFloat(item.getAttribute('data-lng'));
-        const coords = (!isNaN(lat) && !isNaN(lng)) ? { lat, lng } : null;
-        setCity(city, coords);
-        DOM.locationDropdown.classList.remove('active');
+    const listContainers = [DOM.cityList, document.getElementById('omniboxCityList')].filter(Boolean);
+    listContainers.forEach(listEl => {
+      listEl.innerHTML = itemsHtml;
+      listEl.querySelectorAll('.city-item').forEach(item => {
+        item.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const city = item.getAttribute('data-city');
+          const lat = parseFloat(item.getAttribute('data-lat'));
+          const lng = parseFloat(item.getAttribute('data-lng'));
+          const coords = (!isNaN(lat) && !isNaN(lng)) ? { lat, lng } : null;
+          setCity(city, coords);
+        });
       });
     });
   }
@@ -425,6 +475,15 @@
     state.selectedCity = cityName;
     state.filterLocality = '';
     localStorage.setItem('localcare_city', cityName);
+
+    // Close both dropdowns
+    if (DOM.locationDropdown) DOM.locationDropdown.classList.remove('active');
+    const omniDrop = document.getElementById('omniboxCityDropdown');
+    if (omniDrop) omniDrop.style.display = 'none';
+
+    if (window.UserHistory) {
+      window.UserHistory.recordActivity('location', `Selected Location: ${cityName}`, { city: cityName, coords });
+    }
 
     if (coords && coords.lat && coords.lng) {
       state.userCoordinates = coords;
@@ -867,6 +926,12 @@
     renderStickyChips();
     renderListings();
     document.getElementById('listingsSection').scrollIntoView({ behavior: 'smooth' });
+
+    if (window.UserHistory && catId !== 'all') {
+      const catObj = (window.INITIAL_CATEGORIES || []).find(c => c.id === catId);
+      const catTitle = catObj ? catObj.title : catId.toUpperCase();
+      window.UserHistory.recordActivity('category', `Browsed Category: ${catTitle}`, { categoryId: catId, categoryTitle: catTitle });
+    }
   }
 
   /* ==========================================================================
@@ -970,6 +1035,10 @@
       if (DOM.aiSummaryBanner) DOM.aiSummaryBanner.style.display = 'none';
       renderListings(true);
       return;
+    }
+
+    if (window.UserHistory) {
+      window.UserHistory.recordActivity('search', `Searched "${query.trim()}"`, { query: query.trim(), city: state.selectedCity });
     }
 
     // Call AI Natural Language Search Engine
@@ -1241,6 +1310,7 @@
 
     DOM.viewGridBtn?.addEventListener('click', () => setViewMode('grid'));
     DOM.viewListBtn?.addEventListener('click', () => setViewMode('list'));
+    DOM.viewSplitBtn?.addEventListener('click', () => setViewMode('split'));
     DOM.viewMapBtn?.addEventListener('click', () => setViewMode('map'));
 
     DOM.sortSelect.addEventListener('change', (e) => {
@@ -1250,21 +1320,49 @@
   }
 
   /* ==========================================================================
-     View Modes (Grid, List, Map-Focus Layout)
+     View Modes (Grid, List, Split, Map-Focus Layout) - Zero Empty Space
      ========================================================================== */
   function setViewMode(mode) {
     state.viewMode = mode;
     if (DOM.resultsSplitContainer) {
+      DOM.resultsSplitContainer.classList.toggle('view-grid', mode === 'grid');
       DOM.resultsSplitContainer.classList.toggle('view-list', mode === 'list');
+      DOM.resultsSplitContainer.classList.toggle('view-split', mode === 'split');
       DOM.resultsSplitContainer.classList.toggle('view-full-map', mode === 'map');
     }
 
     DOM.viewGridBtn?.classList.toggle('active', mode === 'grid');
     DOM.viewListBtn?.classList.toggle('active', mode === 'list');
+    DOM.viewSplitBtn?.classList.toggle('active', mode === 'split');
     DOM.viewMapBtn?.classList.toggle('active', mode === 'map');
+
+    const expandBtn = document.getElementById('mapExpandToggleBtn');
+    const expandIcon = document.getElementById('mapExpandIcon');
+    const expandText = document.getElementById('mapExpandText');
+    if (expandBtn) {
+      expandBtn.classList.toggle('expanded', mode === 'map');
+      if (expandIcon) expandIcon.textContent = mode === 'map' ? '🗗' : '⛶';
+      if (expandText) expandText.textContent = mode === 'map' ? 'Split View' : 'Full Map';
+    }
 
     if (mode === 'map') {
       DOM.interactiveMapContainer?.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    if (mode === 'map' || mode === 'split') {
+      if (window.MapEngine && typeof window.MapEngine.invalidateSize === 'function') {
+        [30, 100, 300, 600].forEach(delay => {
+          setTimeout(() => window.MapEngine.invalidateSize(), delay);
+        });
+      }
+    }
+  }
+
+  function toggleFullMap() {
+    const nextMode = state.viewMode === 'map' ? 'grid' : 'map';
+    setViewMode(nextMode);
+    if (window.SoundFX && typeof window.SoundFX.playClick === 'function') {
+      try { window.SoundFX.playClick(); } catch (e) {}
     }
   }
 
@@ -1952,6 +2050,9 @@
             <button class="jd-action-btn jd-btn-deal" data-action="best-deal" data-id="${b.id}" title="Get Best Quotes from 5 Pros">
               <span>${iconR('zap', { size: 14 })}</span> Best Deal
             </button>
+            <button class="jd-action-btn jd-btn-listen" data-action="listen" data-id="${b.id}" title="Audio overview of ${escapeHtml(b.name)}">
+              <span>🔊</span> Listen
+            </button>
           </div>
         </div>
       </div>
@@ -2037,6 +2138,11 @@
               window.JDFeatures.openWhatsAppEnquiry(business.name, business.locality, business.city, business.phone);
             } else {
               openWhatsAppChat(business);
+            }
+          } else if (action === 'listen') {
+            if (window.VoiceSearch && typeof window.VoiceSearch.speak === 'function') {
+              const text = `${business.name} in ${business.locality}, ${business.city}. Rated ${business.rating} stars with ${business.reviews} verified reviews. Starting price ${business.startingPrice ? 'Rupees ' + business.startingPrice : 'affordable rates'}. Police and GST background verified with LocalCare Shield warranty.`;
+              window.VoiceSearch.speak(text);
             }
           } else if (action === 'best-deal' || action === 'quote') {
             if (window.JDFeatures) {
@@ -2129,8 +2235,16 @@
     const baseAmount = Math.round(amount / 1.05);
     const gstAmount = amount - baseAmount;
 
-    if (window.SoundFX && window.SoundFX.playSuccess) window.SoundFX.playSuccess();
-    showToast(`Payment of ₹${amount} successful via ${sourceApp}! Instant receipt generated.`, 'success', 6000);
+    if (window.CelebrationEngine && window.CelebrationEngine.celebrate) {
+      window.CelebrationEngine.celebrate(`Payment of ₹${amount} successful via ${sourceApp}! Instant receipt generated.`);
+    } else {
+      if (window.SoundFX && window.SoundFX.playSuccess) window.SoundFX.playSuccess();
+      showToast(`Payment of ₹${amount} successful via ${sourceApp}! Instant receipt generated.`, 'success', 6000);
+    }
+
+    if (window.UpiSoundbox && typeof window.UpiSoundbox.announce === 'function') {
+      window.UpiSoundbox.announce(amount, sourceApp);
+    }
 
     const invoiceContainer = document.getElementById('payInvoiceContainer');
     if (invoiceContainer) {
@@ -2225,6 +2339,15 @@
     } else {
       state.savedIds.add(id);
       showToast('Saved to your favorites!', 'success');
+
+      if (window.UserHistory) {
+        const b = getAllBusinesses().find(item => item.id === id);
+        window.UserHistory.recordActivity('favourite', `Saved to Favourites: ${b ? b.name : id}`, {
+          businessId: id,
+          businessName: b ? b.name : '',
+          category: b ? b.category : ''
+        });
+      }
     }
     localStorage.setItem('localcare_saved', JSON.stringify([...state.savedIds]));
     updateSavedCounter();
@@ -2453,6 +2576,17 @@
     ].slice(0, 6);
     localStorage.setItem('localcare_recently_viewed', JSON.stringify(state.recentlyViewed));
     renderRecentlyViewed();
+
+    if (window.UserHistory) {
+      window.UserHistory.recordActivity('view_business', `Viewed ${business.name}`, {
+        businessId: business.id,
+        businessName: business.name,
+        category: business.category,
+        locality: business.locality,
+        city: business.city,
+        image: business.image
+      });
+    }
   }
 
   function renderRecentlyViewed() {
@@ -3583,6 +3717,12 @@
       DOM.mobileMapToggleBtn.innerHTML = `<span>${window.ReactIcons ? window.ReactIcons.render('map', { size: 16 }) : '🗺️'}</span> View Map`;
       DOM.listingsGrid.scrollIntoView({ behavior: 'smooth' });
     }
+
+    if (window.MapEngine && typeof window.MapEngine.invalidateSize === 'function') {
+      [50, 150, 350, 700].forEach(delay => {
+        setTimeout(() => window.MapEngine.invalidateSize(), delay);
+      });
+    }
   }
 
   /* ==========================================================================
@@ -4072,6 +4212,11 @@
     claimDeal,
     toggleBookmark,
     toggleMobileMap,
+    toggleFullMap,
+    openCityPicker: (e) => {
+      if (e && e.stopPropagation) e.stopPropagation();
+      toggleOmniboxCityDropdown();
+    },
     showToast,
     openShortcutsModal,
     setViewMode,
@@ -4247,8 +4392,77 @@
     openDashboard,
     openPayStudio,
     simulateUpiApp,
-    completePaymentSimulation
+    completePaymentSimulation,
+    celebrate: (msg) => (window.CelebrationEngine ? window.CelebrationEngine.celebrate(msg) : null),
+    setLanguage: (lang) => (window.I18nEngine ? window.I18nEngine.setLanguage(lang) : null),
+    toggleLangMenu: (e) => (window.I18nEngine ? window.I18nEngine.toggleMenu(e) : null),
+    openTrackingLive: () => (window.DoorstepRadar ? window.DoorstepRadar.openTracking() : (window.TrackingEngine ? window.TrackingEngine.openTrackingModal() : null)),
+    openFlashDispatch: (serviceId) => (window.FlashDispatch ? window.FlashDispatch.openModal(serviceId) : null),
+    openDiagnosticScanner: (presetKey) => (window.CareAISuite ? window.CareAISuite.openDiagnosticScanner(presetKey) : null),
+    triggerUpiVoice: (amount, merchant) => (window.UpiSoundbox ? window.UpiSoundbox.announce(amount, merchant) : null),
+    showView,
+    navigateToWelcome: () => showView('welcome'),
+    navigateToExplore: () => showView('explore')
   };
+
+  function showView(viewName = 'welcome', tabName = 'bookings') {
+    const welcome = document.getElementById('welcomeSection');
+    const authPage = document.getElementById('authPageSection');
+    const dashboard = document.getElementById('dashboardViewSection');
+    const explore = document.getElementById('exploreContainer');
+
+    if (!viewName) viewName = 'welcome';
+
+    if (welcome) welcome.style.display = viewName === 'welcome' ? 'flex' : 'none';
+    if (authPage) authPage.style.display = (viewName === 'login' || viewName === 'signup' || viewName === 'auth') ? 'flex' : 'none';
+    if (dashboard) dashboard.style.display = viewName === 'dashboard' ? 'block' : 'none';
+    if (explore) explore.style.display = viewName === 'explore' ? 'block' : 'none';
+
+    document.querySelectorAll('.site-nav-item').forEach(el => el.classList.remove('active'));
+
+    if (viewName === 'welcome') {
+      document.getElementById('navHomeLink')?.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else if (viewName === 'login' || viewName === 'signup' || viewName === 'auth') {
+      if (window.AuthService && typeof window.AuthService.setPageMode === 'function') {
+        window.AuthService.setPageMode(viewName === 'signup' ? 'signup' : 'login');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else if (viewName === 'dashboard') {
+      const activeNavId = tabName === 'profile' ? 'navProfileLink'
+        : tabName === 'history' ? 'navHistoryLink'
+        : tabName === 'saved' ? 'navFavouritesLink'
+        : tabName === 'bookings' ? 'navBookingsLink'
+        : 'navDashboardLink';
+      document.getElementById(activeNavId)?.classList.add('active');
+      if (window.UserDashboard && typeof window.UserDashboard.openTab === 'function') {
+        window.UserDashboard.openTab(tabName || 'bookings');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else if (viewName === 'explore') {
+      document.getElementById('navExploreLink')?.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (window.MapEngine && typeof window.MapEngine.invalidateSize === 'function') {
+        [50, 150, 350, 750].forEach(delay => {
+          setTimeout(() => window.MapEngine.invalidateSize(), delay);
+        });
+      }
+    }
+
+    try {
+      if (window.ReactIcons && typeof window.ReactIcons.replaceAll === 'function') {
+        window.ReactIcons.replaceAll();
+      }
+    } catch (e) {}
+  }
+
+  function navigateToWelcome() {
+    showView('welcome');
+  }
+
+  function navigateToExplore() {
+    showView('explore');
+  }
 
   /* ==========================================================================
      App Bootstrapping
@@ -4290,6 +4504,7 @@
       window.VoiceSearch,
       window.VerificationEngine,
       window.EmergencyMode,
+      window.UserHistory,
       window.UserDashboard,
       window.BusinessDashboard,
       window.AdminPanel,
@@ -4313,7 +4528,8 @@
     try { initKeyboardShortcuts(); } catch (e) {}
     try { startPulseTickerCycle(); } catch (e) {}
 
-    // Guaranteed Render of Listings & Interactive Map
+    // Guaranteed Render of Listings & Layout (Zero Empty Space)
+    setViewMode(state.viewMode || 'grid');
     renderListings();
     loadBackendData();
 
@@ -4353,6 +4569,35 @@
       }).catch(err => {
         console.log('[PWA] Service Worker registration skipped:', err.message);
       });
+    }
+
+    // Initial View Routing: First page visitors see is "Welcome to LocalCare"!
+    try {
+      const hash = (window.location.hash || '').replace('#', '');
+      const isAuth = Boolean(window.AuthService && window.AuthService.isLoggedIn && window.AuthService.isLoggedIn());
+
+      if (hash === 'dashboard' && isAuth) {
+        showView('dashboard');
+      } else if (hash === 'login') {
+        showView('login');
+      } else if (hash === 'signup') {
+        showView('signup');
+      } else if (hash === 'explore') {
+        showView('explore');
+      } else if (hash === 'profile' && isAuth) {
+        showView('dashboard', 'profile');
+      } else if (hash === 'history' && isAuth) {
+        showView('dashboard', 'history');
+      } else if (hash === 'bookings' && isAuth) {
+        showView('dashboard', 'bookings');
+      } else if (hash === 'favourites' && isAuth) {
+        showView('dashboard', 'saved');
+      } else {
+        // DEFAULT: First view visitors see is the Welcome Page!
+        showView('welcome');
+      }
+    } catch (e) {
+      console.warn('View routing initialization:', e);
     }
   }
 

@@ -92,7 +92,20 @@ class AuthService {
      User Registration with Relational Integrity
      -------------------------------------------------------------------------- */
   async register(params) {
-    const { email, password, role = 'customer', phone, fullName, city = 'Bengaluru', locality = '' } = params;
+    const {
+      email,
+      password,
+      role = 'customer',
+      phone,
+      fullName,
+      address = '',
+      state = '',
+      district = '',
+      city = 'Bengaluru',
+      locality = '',
+      pincode = '',
+      avatarUrl = ''
+    } = params;
 
     if (!email || !email.includes('@')) throw new Error('Valid email address is required');
     if (!phone || phone.replace(/\D/g, '').length < 10) throw new Error('Valid 10-digit mobile number is required');
@@ -128,8 +141,13 @@ class AuthService {
           user_id: newUser.id,
           full_name: fullName || email.split('@')[0],
           mobile: phone,
-          city: city,
-          locality: locality,
+          address: address || locality || '',
+          state: state || '',
+          district: district || '',
+          city: city || 'Bengaluru',
+          locality: locality || '',
+          pincode: pincode || '',
+          avatar_url: avatarUrl || '',
           account_status: 'Active',
           ltv_spend: 0,
           bookings_count: 0
@@ -161,12 +179,16 @@ class AuthService {
     const cleanId = identifier.trim().toLowerCase();
     const user = db.findOne('users', u => u.email.toLowerCase() === cleanId || u.phone.replace(/\D/g, '') === cleanId.replace(/\D/g, ''));
     if (!user) {
-      throw new Error('Invalid credentials: User not found');
+      const err = new Error(`Account "${identifier}" not found. Please click "Sign Up" to create a new account.`);
+      err.statusCode = 404;
+      throw err;
     }
 
     const isValid = this.verifyPassword(password, user.password_hash, user.salt);
     if (!isValid) {
-      throw new Error('Invalid credentials: Password incorrect');
+      const err = new Error('Incorrect password. Please check your password and try again.');
+      err.statusCode = 401;
+      throw err;
     }
 
     const token = this.generateToken(user);
@@ -181,6 +203,45 @@ class AuthService {
       user: { id: user.id, email: user.email, role: user.role, phone: user.phone },
       profile,
       token
+    };
+  }
+
+  /* --------------------------------------------------------------------------
+     Profile Update
+     -------------------------------------------------------------------------- */
+  async updateProfile(userId, updateData) {
+    if (!userId) throw new Error('User ID is required');
+
+    let profile = db.findOne('customer_profiles', c => c.user_id === userId);
+    if (!profile) {
+      throw new Error('Profile not found for this user');
+    }
+
+    const patch = {};
+    if (updateData.fullName !== undefined) patch.full_name = updateData.fullName.trim();
+    if (updateData.mobile !== undefined) {
+      const cleanPhone = updateData.mobile.trim();
+      if (cleanPhone.replace(/\D/g, '').length >= 10) {
+        patch.mobile = cleanPhone;
+        const user = db.findById('users', userId);
+        if (user && user.phone !== cleanPhone) {
+          db.update('users', userId, { phone: cleanPhone });
+        }
+      }
+    }
+    if (updateData.address !== undefined) patch.address = updateData.address.trim();
+    if (updateData.state !== undefined) patch.state = updateData.state.trim();
+    if (updateData.district !== undefined) patch.district = updateData.district.trim();
+    if (updateData.city !== undefined) patch.city = updateData.city.trim();
+    if (updateData.locality !== undefined) patch.locality = updateData.locality.trim();
+    if (updateData.pincode !== undefined) patch.pincode = updateData.pincode.trim();
+    if (updateData.avatarUrl !== undefined) patch.avatar_url = updateData.avatarUrl.trim();
+
+    const updatedProfile = db.update('customer_profiles', profile.id, patch);
+    const user = db.findById('users', userId);
+    return {
+      user: user ? { id: user.id, email: user.email, role: user.role, phone: user.phone } : null,
+      profile: updatedProfile
     };
   }
 
