@@ -22864,43 +22864,6 @@
   ],
   "syncQueue": [
     {
-      "id": "evt-1795268820938-783",
-      "sheet": "Payments",
-      "action": "CREATE",
-      "record": {
-        "transactionId": "pay_7ef92063-5257-490a-9863-4b9b3a3891e2",
-        "bookingId": "LC-BK-8222",
-        "amount": 599,
-        "paymentStatus": "Captured (Escrow Protected)"
-      },
-      "retries": 0,
-      "timestamp": "2026-11-21T13:47:00.938Z",
-      "status": "pending"
-    },
-    {
-      "id": "evt-1795268820975-113",
-      "sheet": "Payments",
-      "action": "UPDATE",
-      "record": {
-        "id": "pay_429a6760-ec74-446a-8b22-5555f79ac44f",
-        "booking_id": "LC-BK-8222",
-        "customer_id": "CUST-1001",
-        "amount": 1050,
-        "gst_amount": 50,
-        "currency": "INR",
-        "payment_gateway": "Razorpay",
-        "gateway_order_id": "order_5ce8dbfa868542",
-        "gateway_payment_id": "pay_real_txn_999",
-        "status": "Captured",
-        "merchant_vpa": "localcare.merchant@icici",
-        "created_at": "2026-11-21T13:47:00.961Z",
-        "updated_at": "2026-11-21T13:47:00.966Z"
-      },
-      "retries": 0,
-      "timestamp": "2026-11-21T13:47:00.975Z",
-      "status": "pending"
-    },
-    {
       "id": "evt-1795268943524-726",
       "sheet": "Customers",
       "action": "CREATE",
@@ -34984,6 +34947,58 @@
       },
       "retries": 0,
       "timestamp": "2026-11-28T13:51:49.746Z",
+      "status": "pending"
+    },
+    {
+      "id": "evt-1795883449005-760",
+      "sheet": "Customers",
+      "action": "CREATE",
+      "record": {
+        "id": "CUST-9055",
+        "user_id": "usr_00683c19-0e70-408c-9d71-3374eff698a0",
+        "full_name": "Chethan Kumar",
+        "mobile": "+91 9640007242",
+        "address": "#42, 7th Cross, Koramangala 4th Block",
+        "state": "Karnataka",
+        "district": "Bengaluru Urban",
+        "city": "Bengaluru",
+        "locality": "",
+        "pincode": "560034",
+        "avatar_url": "",
+        "account_status": "Active",
+        "ltv_spend": 0,
+        "bookings_count": 0,
+        "created_at": "2026-11-28T16:30:48.987Z",
+        "updated_at": "2026-11-28T16:30:48.987Z"
+      },
+      "retries": 0,
+      "timestamp": "2026-11-28T16:30:49.005Z",
+      "status": "pending"
+    },
+    {
+      "id": "evt-1795883449181-196",
+      "sheet": "Customers",
+      "action": "CREATE",
+      "record": {
+        "id": "CUST-5295",
+        "user_id": "usr_b9a570aa-179e-453f-9291-ad00af305ff9",
+        "full_name": "Other User",
+        "mobile": "+91 9751798827",
+        "address": "MG Road",
+        "state": "Karnataka",
+        "district": "Bengaluru Urban",
+        "city": "Bengaluru",
+        "locality": "",
+        "pincode": "560001",
+        "avatar_url": "",
+        "account_status": "Active",
+        "ltv_spend": 0,
+        "bookings_count": 0,
+        "created_at": "2026-11-28T16:30:49.165Z",
+        "updated_at": "2026-11-28T16:30:49.165Z"
+      },
+      "retries": 0,
+      "timestamp": "2026-11-28T16:30:49.181Z",
       "status": "pending"
     }
   ],

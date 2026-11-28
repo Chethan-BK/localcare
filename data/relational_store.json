@@ -1108,6 +1108,28 @@
       "is_verified": false,
       "created_at": "2026-11-28T13:51:49.724Z",
       "updated_at": "2026-11-28T13:51:49.724Z"
+    },
+    {
+      "id": "usr_00683c19-0e70-408c-9d71-3374eff698a0",
+      "email": "chethan_1795883448958@localcare.in",
+      "password_hash": "491418fd175af62ab56040a403fc320437d68fc19cdc30eaf7fab6a4ce54ea88cbcddd6d18187a422bfb8291a31ec3ace17fa58ee7699547169d54872dfd98f9",
+      "salt": "ba0eb0944cc117b58aae90d562ceb378",
+      "role": "customer",
+      "phone": "+91 9203204775",
+      "is_verified": false,
+      "created_at": "2026-11-28T16:30:48.984Z",
+      "updated_at": "2026-11-28T16:30:49.065Z"
+    },
+    {
+      "id": "usr_b9a570aa-179e-453f-9291-ad00af305ff9",
+      "email": "other_1795883448958@localcare.in",
+      "password_hash": "7982872f9eee143e55bfbcc0bbc9a72c4f2135a82a0ec58461fb206e7711e23098e8476fbc490c6a5968c481ae77f0f2cce03792a16f81ff7d9bfb789b81389f",
+      "salt": "692ef22e661081d564a3a9ea8cf11fbf",
+      "role": "customer",
+      "phone": "+91 9751798827",
+      "is_verified": false,
+      "created_at": "2026-11-28T16:30:49.165Z",
+      "updated_at": "2026-11-28T16:30:49.165Z"
     }
   ],
   "customer_profiles": [
@@ -3038,6 +3060,42 @@
       "bookings_count": 0,
       "created_at": "2026-11-28T13:51:49.724Z",
       "updated_at": "2026-11-28T13:51:49.724Z"
+    },
+    {
+      "id": "CUST-9055",
+      "user_id": "usr_00683c19-0e70-408c-9d71-3374eff698a0",
+      "full_name": "Chethan B.K.",
+      "mobile": "+91 9203204775",
+      "address": "Near Sahyadri Campus, Adyar",
+      "state": "Karnataka",
+      "district": "Dakshina Kannada",
+      "city": "Valachil (Olachi Village)",
+      "locality": "",
+      "pincode": "575028",
+      "avatar_url": "https://images.unsplash.com/photo-1534528741775-53994a69daeb",
+      "account_status": "Active",
+      "ltv_spend": 0,
+      "bookings_count": 0,
+      "created_at": "2026-11-28T16:30:48.987Z",
+      "updated_at": "2026-11-28T16:30:49.074Z"
+    },
+    {
+      "id": "CUST-5295",
+      "user_id": "usr_b9a570aa-179e-453f-9291-ad00af305ff9",
+      "full_name": "Other User",
+      "mobile": "+91 9751798827",
+      "address": "MG Road",
+      "state": "Karnataka",
+      "district": "Bengaluru Urban",
+      "city": "Bengaluru",
+      "locality": "",
+      "pincode": "560001",
+      "avatar_url": "",
+      "account_status": "Active",
+      "ltv_spend": 0,
+      "bookings_count": 0,
+      "created_at": "2026-11-28T16:30:49.165Z",
+      "updated_at": "2026-11-28T16:30:49.165Z"
     }
   ],
   "business_owners": [
@@ -49854,6 +49912,61 @@
       "ip_address": "127.0.0.1",
       "created_at": "2026-11-28T13:51:49.807Z",
       "updated_at": "2026-11-28T13:51:49.807Z"
+    },
+    {
+      "id": "aud_6f5080d9-83bc-40f9-9bd8-242b7b5ac03e",
+      "admin_user_id": "usr_00683c19-0e70-408c-9d71-3374eff698a0",
+      "action": "USER_REGISTER",
+      "target_type": "users",
+      "target_id": "usr_00683c19-0e70-408c-9d71-3374eff698a0",
+      "details": "Role: customer",
+      "ip_address": "127.0.0.1",
+      "created_at": "2026-11-28T16:30:48.995Z",
+      "updated_at": "2026-11-28T16:30:48.995Z"
+    },
+    {
+      "id": "aud_faac0df0-2439-41b7-b36d-0d7f5aac5a06",
+      "admin_user_id": "usr_00683c19-0e70-408c-9d71-3374eff698a0",
+      "action": "USER_LOGIN",
+      "target_type": "users",
+      "target_id": "usr_00683c19-0e70-408c-9d71-3374eff698a0",
+      "details": "Successful login",
+      "ip_address": "127.0.0.1",
+      "created_at": "2026-11-28T16:30:49.054Z",
+      "updated_at": "2026-11-28T16:30:49.054Z"
+    },
+    {
+      "id": "aud_59fecbc5-f88b-4369-ad89-54bb563417b8",
+      "admin_user_id": "usr_00683c19-0e70-408c-9d71-3374eff698a0",
+      "action": "UPDATE_PROFILE",
+      "target_type": "customer_profiles",
+      "target_id": "CUST-9055",
+      "details": "Profile details updated",
+      "ip_address": "127.0.0.1",
+      "created_at": "2026-11-28T16:30:49.082Z",
+      "updated_at": "2026-11-28T16:30:49.082Z"
+    },
+    {
+      "id": "aud_70353f56-3ad8-4a34-b01d-d75b75395c8d",
+      "admin_user_id": "usr_b9a570aa-179e-453f-9291-ad00af305ff9",
+      "action": "USER_REGISTER",
+      "target_type": "users",
+      "target_id": "usr_b9a570aa-179e-453f-9291-ad00af305ff9",
+      "details": "Role: customer",
+      "ip_address": "127.0.0.1",
+      "created_at": "2026-11-28T16:30:49.173Z",
+      "updated_at": "2026-11-28T16:30:49.173Z"
+    },
+    {
+      "id": "aud_2a0c0098-ca88-4e15-a4b2-ba1bc89391e5",
+      "admin_user_id": "usr_00683c19-0e70-408c-9d71-3374eff698a0",
+      "action": "USER_LOGIN",
+      "target_type": "users",
+      "target_id": "usr_00683c19-0e70-408c-9d71-3374eff698a0",
+      "details": "Successful login",
+      "ip_address": "127.0.0.1",
+      "created_at": "2026-11-28T16:30:49.221Z",
+      "updated_at": "2026-11-28T16:30:49.221Z"
     }
   ],
   "user_history": [

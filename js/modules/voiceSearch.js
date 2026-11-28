@@ -14,6 +14,16 @@ window.VoiceSearch = (function () {
   let waveCanvas = null;
   let waveCtx = null;
 
+  let currentLang = 'en-IN';
+
+  const LANG_CONFIG = {
+    'en-IN': { name: 'English', hint: 'Say something like: <em>"AC repair available today"</em> or <em>"Dentist in Kadri"</em>' },
+    'kn-IN': { name: 'ಕನ್ನಡ', hint: 'ಹೇಳಿ: <em>"ಹತ್ತಿರದ ಪ್ಲಂಬರ್ ಬೇಕು"</em> ಅಥವಾ <em>"ಎಸಿ ರಿಪೇರಿ ಮಾಡಬೇಕು"</em>' },
+    'hi-IN': { name: 'हिंदी', hint: 'बोलिए: <em>"नजदीकी डॉक्टर दिखाओ"</em> या <em>"एसी सर्विसिंग बुक करो"</em>' },
+    'ta-IN': { name: 'தமிழ்', hint: 'பேசவும்: <em>"அருகிலுள்ள பிளம்பர்"</em> அல்லது <em>"மருத்துவர் முன்பதிவு"</em>' },
+    'te-IN': { name: 'తెలుగు', hint: 'చెప్పండి: <em>"దగ్గరలోని ప్లంబర్"</em> లేదా <em>"ఏసీ రిపేర్ కావాలి"</em>' }
+  };
+
   function init() {
     renderVoiceModal();
     setupRecognition();
@@ -30,6 +40,15 @@ window.VoiceSearch = (function () {
         <button class="dialog-close-btn" onclick="window.VoiceSearch.closeVoiceModal()">✕</button>
         
         <div class="voice-modal-inner">
+          <!-- Multi-Lingual Language Selector Pills -->
+          <div class="voice-lang-pill-strip" id="voiceLangPillStrip">
+            <button type="button" class="voice-lang-btn active" data-lang="en-IN" onclick="window.VoiceSearch.setLanguage('en-IN')">🇮🇳 English</button>
+            <button type="button" class="voice-lang-btn" data-lang="kn-IN" onclick="window.VoiceSearch.setLanguage('kn-IN')">🟡 ಕನ್ನಡ</button>
+            <button type="button" class="voice-lang-btn" data-lang="hi-IN" onclick="window.VoiceSearch.setLanguage('hi-IN')">🟠 हिंदी</button>
+            <button type="button" class="voice-lang-btn" data-lang="ta-IN" onclick="window.VoiceSearch.setLanguage('ta-IN')">🔴 தமிழ்</button>
+            <button type="button" class="voice-lang-btn" data-lang="te-IN" onclick="window.VoiceSearch.setLanguage('te-IN')">🔵 తెలుగు</button>
+          </div>
+
           <!-- Siri / Gemini Live Style Fluid Waveform Canvas -->
           <div class="voice-wave-canvas-wrapper">
             <canvas id="voiceWaveCanvas" class="voice-wave-canvas" width="420" height="110"></canvas>
@@ -58,6 +77,22 @@ window.VoiceSearch = (function () {
     `;
 
     document.body.appendChild(dialog);
+  }
+
+  function setLanguage(langCode) {
+    currentLang = langCode;
+    if (recognition) recognition.lang = langCode;
+
+    document.querySelectorAll('.voice-lang-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-lang') === langCode);
+    });
+
+    const hintEl = document.getElementById('voiceStatusHint');
+    if (hintEl && LANG_CONFIG[langCode]) {
+      hintEl.innerHTML = LANG_CONFIG[langCode].hint;
+    }
+
+    if (window.SoundFX) window.SoundFX.playPop();
   }
 
   /* --------------------------------------------------------------------------
@@ -281,6 +316,7 @@ window.VoiceSearch = (function () {
     startListening,
     closeVoiceModal,
     simulateInput,
+    setLanguage,
     speak,
     stopSpeaking,
     isSpeaking: () => isSpeaking
