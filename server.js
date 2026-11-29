@@ -19,6 +19,7 @@ const aiService = require('./backend/aiService.js');
 const security = require('./backend/security.js');
 const indiaGeo = require('./backend/indiaGeo.js');
 const googlePlacesService = require('./backend/googlePlacesService.js');
+const leadEngine = require('./backend/leadEngine.js');
 
 // Google Sheets CRM Sync Engine
 const GoogleSheetsCRMEngine = require('./crmSync.js');
@@ -801,6 +802,25 @@ async function handleApi(req, res, parsedUrl) {
     });
 
     if (crmEngine) crmEngine.queueEvent('Enquiries', 'CREATE', newEnquiry);
+
+    // Also dispatch to Round-Robin Lead Distribution Engine
+    try {
+      await leadEngine.createLead({
+        category_id: body.category || 'home',
+        service_name: body.description || body.requirement || 'Service Requirement',
+        service_details: body.details || body.description || '',
+        customer_id: 'CUST-1001',
+        customer_name: body.customerName || 'Verified Customer',
+        customer_phone: body.customerPhone || '+91 98450 00000',
+        city: body.city || 'Bengaluru',
+        locality: body.locality || 'Bengaluru',
+        budget: typeof body.budget === 'number' ? body.budget : 499,
+        urgency: body.urgency || 'standard'
+      });
+    } catch (lErr) {
+      console.warn('[LeadEngine] Lead sync note:', lErr.message);
+    }
+
     return sendJson(res, 201, {
       message: 'Requirement broadcasted to verified providers',
       quote: { ...newEnquiry, bids }
@@ -1127,6 +1147,102 @@ async function handleApi(req, res, parsedUrl) {
     const address = query.address || query.q || '';
     const result = await googlePlacesService.geocode(address);
     return sendJson(res, result.success ? 200 : 400, result);
+  }
+
+  /* ==========================================================================
+     SECTION H: ROUND-ROBIN LEAD DISTRIBUTION & PARTNER DISPATCH ENGINE
+     ========================================================================== */
+
+  // POST /api/leads/request (Submit new service lead & trigger immediate round-robin dispatch)
+  if (pathname === '/api/leads/request' && method === 'POST') {
+    const body = await parseRequestBody(req);
+    if (!body.category_id && !body.category) {
+      return sendJson(res, 400, { error: 'category_id is required' });
+    }
+    try {
+      const result = await leadEngine.createLead({
+        category_id: body.category_id || body.category,
+        service_name: body.service_name || body.serviceName || body.requirement,
+        service_details: body.service_details || body.details || body.description,
+        customer_id: body.customer_id || 'CUST-1001',
+        customer_name: body.customer_name || body.customerName || 'Verified Customer',
+        customer_phone: body.customer_phone || body.customerPhone || '+91 98450 00000',
+        customer_email: body.customer_email || body.customerEmail || 'customer@localcare.in',
+        city: body.city || 'Bengaluru',
+        locality: body.locality || 'Central',
+        address: body.address,
+        pincode: body.pincode,
+        budget: body.budget,
+        urgency: body.urgency
+      });
+      return sendJson(res, 201, {
+        message: 'Lead registered and dispatched via fair Round-Robin rotation',
+        ...result
+      });
+    } catch (err) {
+      return sendJson(res, 500, { error: err.message });
+    }
+  }
+
+  // GET /api/partner/leads (Partner inbox with real-time 5-minute countdown and metrics)
+  if (pathname === '/api/partner/leads' && method === 'GET') {
+    const partnerId = query.partnerId || req.headers['x-partner-id'] || 'b-101';
+    const inbox = leadEngine.getPartnerLeads(partnerId);
+    return sendJson(res, 200, inbox);
+  }
+
+  // POST /api/partner/leads/:id/accept (Partner accepts lead within 5-min SLA)
+  if (pathname.startsWith('/api/partner/leads/') && pathname.endsWith('/accept') && method === 'POST') {
+    const parts = pathname.split('/');
+    const assignmentId = parts[4];
+    const body = await parseRequestBody(req);
+    const partnerId = body.partnerId || query.partnerId || req.headers['x-partner-id'];
+    if (!partnerId) {
+      return sendJson(res, 400, { error: 'partnerId is required to accept lead' });
+    }
+    try {
+      const result = await leadEngine.acceptLead(assignmentId, partnerId);
+      return sendJson(res, 200, result);
+    } catch (err) {
+      return sendJson(res, 400, { error: err.message });
+    }
+  }
+
+  // POST /api/partner/leads/:id/reject (Partner rejects lead; auto-cascades to next partner)
+  if (pathname.startsWith('/api/partner/leads/') && pathname.endsWith('/reject') && method === 'POST') {
+    const parts = pathname.split('/');
+    const assignmentId = parts[4];
+    const body = await parseRequestBody(req);
+    const partnerId = body.partnerId || query.partnerId || req.headers['x-partner-id'];
+    if (!partnerId) {
+      return sendJson(res, 400, { error: 'partnerId is required to reject lead' });
+    }
+    try {
+      const result = await leadEngine.rejectLead(assignmentId, partnerId, body.reason);
+      return sendJson(res, 200, result);
+    } catch (err) {
+      return sendJson(res, 400, { error: err.message });
+    }
+  }
+
+  // GET /api/leads/audit/:id (Lead lifecycle and rotation history)
+  if (pathname.startsWith('/api/leads/audit/') && method === 'GET') {
+    const leadId = pathname.replace('/api/leads/audit/', '');
+    const audit = leadEngine.getLeadAudit(leadId);
+    if (!audit) return sendJson(res, 404, { error: `Lead ${leadId} not found` });
+    return sendJson(res, 200, audit);
+  }
+
+  // GET /api/leads/rotation-state (System-wide rotation stats)
+  if (pathname === '/api/leads/rotation-state' && method === 'GET') {
+    const states = db.find('partner_rotation_state');
+    const allAssignments = db.find('lead_assignments');
+    const totalLeads = db.find('leads').length;
+    return sendJson(res, 200, {
+      totalLeads,
+      totalAssignments: allAssignments.length,
+      rotationStates: states
+    });
   }
 
   // Health Check

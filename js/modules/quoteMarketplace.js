@@ -160,7 +160,23 @@ window.QuoteMarketplace = (function () {
       // Show radar broadcasting
       document.getElementById('qmFormSection').style.display = 'none';
       document.getElementById('qmBroadcastingSection').style.display = 'block';
-      document.getElementById('qmBroadcastStatusText').textContent = `Pinging 18 verified experts in ${locality}...`;
+      document.getElementById('qmBroadcastStatusText').textContent = `Distributing via fair Round-Robin to verified experts in ${locality}...`;
+
+      // Post to Round-Robin Lead Distribution Engine
+      fetch('/api/leads/request', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          category_id: cat,
+          service_name: `Service Request: ${desc.slice(0, 50)}`,
+          service_details: desc,
+          customer_phone: phone,
+          locality: locality,
+          city: (window.LocalCare && typeof window.LocalCare.getCurrentCity === 'function' ? window.LocalCare.getCurrentCity() : 'Bengaluru'),
+          budget: budget ? parseInt(budget.replace(/\D/g, '')) || 499 : 499,
+          urgency: urgency.toLowerCase().includes('emergency') || urgency.toLowerCase().includes('today') ? 'express' : 'standard'
+        })
+      }).catch(err => console.warn('[QuoteMarketplace] Lead dispatch notice:', err));
 
       if (window.UserHistory) {
         window.UserHistory.recordActivity('enquiry', `Broadcast Quote Request: ${desc.slice(0, 45)}...`, {

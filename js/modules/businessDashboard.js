@@ -7,6 +7,9 @@ window.BusinessDashboard = (function () {
   'use strict';
 
   let currentBizTab = 'overview';
+  let activePartnerId = localStorage.getItem('localcare_partner_id') || 'b-101';
+  let leadCountdownTimer = null;
+  let activeLeadFilter = 'all';
 
   function init() {
     renderBusinessPortalModal();
@@ -222,64 +225,351 @@ window.BusinessDashboard = (function () {
     `;
   }
 
-  function renderLeadsTab(space) {
-    const liveEnquiries = JSON.parse(localStorage.getItem('localcare_enquiries') || '[]');
-    const totalCount = 3 + liveEnquiries.length;
+  async function renderLeadsTab(space) {
+    if (leadCountdownTimer) {
+      clearInterval(leadCountdownTimer);
+      leadCountdownTimer = null;
+    }
 
     space.innerHTML = `
-      <div class="biz-tab-title-line">
-        <h4>High-Intent Customer Enquiries (${totalCount})</h4>
+      <div style="padding: 2rem; text-align: center; color: var(--text-muted);">
+        <div class="loader-spinner" style="margin: 0 auto 1rem; width: 32px; height: 32px; border: 3px solid var(--border-subtle); border-top-color: var(--primary); border-radius: 50%; animation: spin 0.8s linear infinite;"></div>
+        <div>Connecting to Round-Robin Lead Distribution Network...</div>
       </div>
-      <div class="dash-cards-list">
-        ${liveEnquiries.map(enq => `
-          <div class="dash-booking-card" style="padding: 1.25rem; border-left: 4px solid var(--primary); background: rgba(255,104,0,0.03);">
-            <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem;">
-              <div>
-                <span class="bid-badge" style="background: var(--primary); color: white;">⚡ Direct Customer Enquiry</span>
-                <h5 style="margin: 0.4rem 0 0.2rem 0; font-size: 1rem;">${enq.customerName} (${enq.customerPhone})</h5>
-                <p style="font-size: 0.88rem; color: var(--text-secondary); margin: 0.35rem 0;">"${enq.requirement}"</p>
-                <small style="color: var(--text-muted);">Preferred Date: ${enq.preferredDate || 'Earliest'} • Urgency: ${enq.urgency || 'Immediate'} • ${new Date(enq.timestamp || Date.now()).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</small>
-              </div>
-              <div style="text-align: right; display: flex; flex-direction: column; gap: 0.4rem;">
-                <a href="tel:${(enq.customerPhone || '').replace(/\s+/g, '')}" class="action-btn action-btn-primary" style="padding: 0.35rem 0.75rem; font-size: 0.82rem; text-decoration: none; text-align: center;">📞 Call Customer</a>
-                <button class="action-btn action-btn-outline" style="font-size: 0.8rem; padding: 0.3rem 0.6rem;" onclick="window.LocalCare.showToast('Enquiry marked as Contacted', 'success')">Mark Responded</button>
-              </div>
-            </div>
-          </div>
-        `).join('')}
+    `;
 
-        <div class="dash-booking-card" style="padding: 1.25rem;">
-          <div style="display: flex; justify-content: space-between;">
-            <div>
-              <span class="bid-badge">⚡ AC Leakage Repair</span>
-              <h5 style="margin: 0.4rem 0 0.2rem 0; font-size: 1rem;">Customer in HSR Layout Sector 2</h5>
-              <p style="font-size: 0.88rem; color: var(--text-secondary);">"Water dripping from indoor split AC unit. Need technician today before 4 PM."</p>
-              <small style="color: var(--text-muted);">Urgency: Today • Budget: Under ₹600 • Received 12m ago</small>
-            </div>
-            <div style="text-align: right;">
-              <button class="action-btn action-btn-primary" onclick="window.LocalCare.showToast('Bid of ₹449 sent to customer!', 'success')">Submit Bid (₹449)</button>
-              <div style="margin-top: 0.5rem;">
-                <button class="action-btn action-btn-outline" style="font-size: 0.8rem; padding: 0.3rem 0.6rem;" onclick="window.LocalCare.showToast('Customer contact shared via WhatsApp', 'info')">Call Customer</button>
-              </div>
-            </div>
+    try {
+      // Fetch partner leads and available partner profiles
+      const [leadsRes, bizRes] = await Promise.all([
+        fetch(`/api/partner/leads?partnerId=${activePartnerId}`).then(r => r.json()).catch(() => ({ metrics: {}, leads: [] })),
+        fetch('/api/businesses?limit=100').then(r => r.json()).catch(() => ({ businesses: [] }))
+      ]);
+
+      const metrics = leadsRes.metrics || { total_received: 0, active_count: 0, accepted_count: 0, rejected_count: 0, expired_count: 0, acceptance_rate: 0 };
+      const allLeads = leadsRes.leads || [];
+      const businesses = bizRes.businesses || [];
+
+      // Update badge in sidebar
+      const badge = document.getElementById('bizLeadsBadge');
+      if (badge) {
+        badge.textContent = `${metrics.active_count} New`;
+        badge.className = `dash-tab-badge ${metrics.active_count > 0 ? 'alert' : ''}`;
+      }
+
+      // Filter leads based on selected filter pill
+      const filteredLeads = allLeads.filter(l => {
+        if (activeLeadFilter === 'all') return true;
+        return l.status === activeLeadFilter;
+      });
+
+      space.innerHTML = `
+        <!-- Partner Center Selector Bar -->
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.25rem; background: var(--bg-surface); padding: 0.85rem 1.2rem; border-radius: var(--radius-md); border: 1px solid var(--border-subtle);">
+          <div style="display: flex; align-items: center; gap: 0.6rem;">
+            <span style="font-size: 0.85rem; font-weight: 700; color: var(--text-secondary);">Logged in as Partner:</span>
+            <select id="bizPartnerSelect" style="padding: 0.4rem 0.75rem; border-radius: 6px; border: 1px solid var(--border-subtle); background: var(--bg-card); font-weight: 600; font-size: 0.88rem; color: var(--text-primary); cursor: pointer;">
+              ${businesses.slice(0, 15).map(b => `
+                <option value="${b.id}" ${b.id === activePartnerId ? 'selected' : ''}>
+                  ${b.name} (${(b.category_id || b.category || '').toUpperCase()} • ${b.city || 'BLR'})
+                </option>
+              `).join('')}
+            </select>
+          </div>
+          <div style="display: flex; align-items: center; gap: 0.75rem;">
+            <span class="bid-badge" style="background: rgba(16, 185, 129, 0.1); color: #059669; border: 1px solid rgba(16, 185, 129, 0.2); font-weight: 700;">
+              ⚖️ Fair Round-Robin Active
+            </span>
+            <span class="bid-badge" style="background: rgba(239, 68, 68, 0.1); color: #dc2626; border: 1px solid rgba(239, 68, 68, 0.2); font-weight: 700;">
+              ⏱️ 5-Min SLA Cascade
+            </span>
           </div>
         </div>
 
-        <div class="dash-booking-card" style="padding: 1.25rem;">
-          <div style="display: flex; justify-content: space-between;">
-            <div>
-              <span class="bid-badge">⚡ Full Copper Piping & Installation</span>
-              <h5 style="margin: 0.4rem 0 0.2rem 0; font-size: 1rem;">Customer in Koramangala 4th Block</h5>
-              <p style="font-size: 0.88rem; color: var(--text-secondary);">"New 1.5 ton Inverter AC installation with 5 meters copper piping."</p>
-              <small style="color: var(--text-muted);">Urgency: Tomorrow • Budget: ₹1,500 - ₹2,000 • Received 45m ago</small>
+        <!-- Metrics Ribbon -->
+        <div class="biz-metrics-grid" style="grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 0.75rem; margin-bottom: 1.25rem;">
+          <div class="biz-metric-card" style="padding: 0.85rem;">
+            <div class="metric-top"><span class="metric-title">Total Allocated</span><span>📥</span></div>
+            <div class="metric-value" style="font-size: 1.4rem;">${metrics.total_received}</div>
+          </div>
+          <div class="biz-metric-card" style="padding: 0.85rem; border-color: rgba(255, 104, 0, 0.4); background: rgba(255, 104, 0, 0.03);">
+            <div class="metric-top"><span class="metric-title">Action Required</span><span>⚡</span></div>
+            <div class="metric-value" style="font-size: 1.4rem; color: var(--primary);">${metrics.active_count}</div>
+          </div>
+          <div class="biz-metric-card" style="padding: 0.85rem; border-color: rgba(16, 185, 129, 0.4); background: rgba(16, 185, 129, 0.03);">
+            <div class="metric-top"><span class="metric-title">Accepted</span><span>✅</span></div>
+            <div class="metric-value" style="font-size: 1.4rem; color: #059669;">${metrics.accepted_count}</div>
+          </div>
+          <div class="biz-metric-card" style="padding: 0.85rem; border-color: rgba(239, 68, 68, 0.3);">
+            <div class="metric-top"><span class="metric-title">Passed / Rejected</span><span>❌</span></div>
+            <div class="metric-value" style="font-size: 1.4rem; color: #dc2626;">${metrics.rejected_count}</div>
+          </div>
+          <div class="biz-metric-card" style="padding: 0.85rem;">
+            <div class="metric-top"><span class="metric-title">Expired (SLA)</span><span>⌛</span></div>
+            <div class="metric-value" style="font-size: 1.4rem; color: var(--text-muted);">${metrics.expired_count}</div>
+          </div>
+          <div class="biz-metric-card" style="padding: 0.85rem;">
+            <div class="metric-top"><span class="metric-title">Accept Rate</span><span>📈</span></div>
+            <div class="metric-value" style="font-size: 1.4rem; color: #2563eb;">${metrics.acceptance_rate}%</div>
+          </div>
+        </div>
+
+        <!-- Filter Pills Bar -->
+        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem;">
+          <button class="action-btn ${activeLeadFilter === 'all' ? 'action-btn-primary' : 'action-btn-outline'}" style="font-size: 0.8rem; padding: 0.35rem 0.8rem;" onclick="window.BusinessDashboard.setLeadFilter('all')">
+            All Leads (${allLeads.length})
+          </button>
+          <button class="action-btn ${activeLeadFilter === 'active' ? 'action-btn-primary' : 'action-btn-outline'}" style="font-size: 0.8rem; padding: 0.35rem 0.8rem;" onclick="window.BusinessDashboard.setLeadFilter('active')">
+            ⚡ Action Pending (${metrics.active_count})
+          </button>
+          <button class="action-btn ${activeLeadFilter === 'accepted' ? 'action-btn-primary' : 'action-btn-outline'}" style="font-size: 0.8rem; padding: 0.35rem 0.8rem;" onclick="window.BusinessDashboard.setLeadFilter('accepted')">
+            ✅ Accepted (${metrics.accepted_count})
+          </button>
+          <button class="action-btn ${activeLeadFilter === 'rejected' ? 'action-btn-primary' : 'action-btn-outline'}" style="font-size: 0.8rem; padding: 0.35rem 0.8rem;" onclick="window.BusinessDashboard.setLeadFilter('rejected')">
+            ❌ Passed (${metrics.rejected_count})
+          </button>
+          <button class="action-btn ${activeLeadFilter === 'expired' ? 'action-btn-primary' : 'action-btn-outline'}" style="font-size: 0.8rem; padding: 0.35rem 0.8rem;" onclick="window.BusinessDashboard.setLeadFilter('expired')">
+            ⌛ Expired (${metrics.expired_count})
+          </button>
+        </div>
+
+        <!-- Lead Cards List -->
+        <div class="dash-cards-list" id="bizLeadCardsList">
+          ${filteredLeads.length === 0 ? `
+            <div style="text-align: center; padding: 3rem 1.5rem; background: var(--bg-surface); border-radius: var(--radius-lg); border: 1px dashed var(--border-subtle);">
+              <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">📭</div>
+              <h5 style="margin-bottom: 0.35rem;">No leads in this filter</h5>
+              <p style="color: var(--text-secondary); font-size: 0.85rem; max-width: 400px; margin: 0 auto;">
+                New customer leads are sequentially distributed in real-time when customers request services in your category and city.
+              </p>
             </div>
-            <div style="text-align: right;">
-              <button class="action-btn action-btn-primary" onclick="window.LocalCare.showToast('Quote sent to customer!', 'success')">Submit Quote</button>
+          ` : filteredLeads.map(lead => renderLeadCardHtml(lead)).join('')}
+        </div>
+      `;
+
+      // Attach Partner switch handler
+      const select = document.getElementById('bizPartnerSelect');
+      if (select) {
+        select.addEventListener('change', (e) => {
+          activePartnerId = e.target.value;
+          localStorage.setItem('localcare_partner_id', activePartnerId);
+          renderLeadsTab(space);
+        });
+      }
+
+      // Start 1-second countdown ticker for active leads
+      startLeadCountdownTicker();
+
+    } catch (err) {
+      space.innerHTML = `
+        <div style="padding: 2rem; text-align: center; color: var(--error);">
+          <h5>Failed to load lead stream</h5>
+          <p>${err.message}</p>
+          <button class="action-btn action-btn-primary" onclick="window.BusinessDashboard.switchTab('leads')">Retry</button>
+        </div>
+      `;
+    }
+  }
+
+  function renderLeadCardHtml(lead) {
+    const isActive = lead.status === 'active';
+    const isAccepted = lead.status === 'accepted';
+    const isExpired = lead.status === 'expired';
+    const isRejected = lead.status === 'rejected';
+
+    let cardBorder = 'var(--border-subtle)';
+    let cardBg = 'var(--bg-card)';
+    if (isActive) {
+      cardBorder = 'var(--primary)';
+      cardBg = 'rgba(255, 104, 0, 0.02)';
+    } else if (isAccepted) {
+      cardBorder = '#10b981';
+      cardBg = 'rgba(16, 185, 129, 0.02)';
+    } else if (isExpired || isRejected) {
+      cardBorder = 'rgba(156, 163, 175, 0.4)';
+      cardBg = 'var(--bg-surface)';
+    }
+
+    return `
+      <div class="dash-booking-card" style="padding: 1.25rem; border: 1.5px solid ${cardBorder}; background: ${cardBg}; border-radius: var(--radius-lg); position: relative; margin-bottom: 1rem; transition: transform 0.2s ease;">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.75rem;">
+          <div style="flex: 1; min-width: 260px;">
+            <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.4rem;">
+              <span class="bid-badge" style="background: ${isActive ? 'var(--primary)' : (isAccepted ? '#059669' : '#6b7280')}; color: white; font-weight: 700;">
+                ${isActive ? '🔥 EXCLUSIVE ASSIGNMENT' : (isAccepted ? '✅ BOOKING ACCEPTED' : (isRejected ? '❌ REJECTED / PASSED' : '⌛ 5-MIN SLA EXPIRED'))}
+              </span>
+              <span style="font-size: 0.78rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">
+                ${lead.category} • ${lead.locality || lead.city}
+              </span>
+              ${lead.urgency === 'express' ? '<span class="bid-badge" style="background: #fef3c7; color: #b45309; font-weight: 700;">⚡ Express Arrival</span>' : ''}
             </div>
+
+            <h4 style="margin: 0.25rem 0 0.4rem 0; font-size: 1.05rem; color: var(--text-primary); font-weight: 700;">
+              ${lead.service_name}
+            </h4>
+
+            <p style="font-size: 0.88rem; color: var(--text-secondary); margin: 0.3rem 0 0.5rem 0; line-height: 1.45;">
+              "${lead.service_details || 'Customer requires urgent assistance for service troubleshooting and inspection.'}"
+            </p>
+
+            <div style="display: flex; gap: 1.25rem; flex-wrap: wrap; font-size: 0.82rem; color: var(--text-muted); margin-top: 0.4rem;">
+              <span>💰 Budget: <strong style="color: var(--text-primary);">₹${lead.budget || 499}</strong></span>
+              <span>📍 Location: <strong>${lead.locality ? `${lead.locality}, ${lead.city}` : lead.city}</strong></span>
+              <span>📅 Assigned: <strong>${new Date(lead.assigned_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</strong></span>
+            </div>
+
+            <!-- Customer Contact Information Section -->
+            ${isAccepted ? `
+              <div style="margin-top: 0.85rem; padding: 0.75rem 1rem; background: rgba(16, 185, 129, 0.08); border-radius: 8px; border: 1px solid rgba(16, 185, 129, 0.25);">
+                <div style="font-size: 0.78rem; font-weight: 800; color: #047857; text-transform: uppercase; margin-bottom: 0.3rem;">
+                  🔓 Customer Contact Unlocked:
+                </div>
+                <div style="font-size: 0.92rem; font-weight: 700; color: var(--text-primary);">
+                  ${lead.customer_name} • <a href="tel:${(lead.customer_phone || '').replace(/\s+/g, '')}" style="color: var(--primary); text-decoration: underline;">${lead.customer_phone}</a>
+                </div>
+                <div style="margin-top: 0.5rem; display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                  <a href="tel:${(lead.customer_phone || '').replace(/\s+/g, '')}" class="action-btn action-btn-primary" style="padding: 0.35rem 0.85rem; font-size: 0.82rem; text-decoration: none;">📞 Call Customer</a>
+                  <a href="https://wa.me/${(lead.customer_phone || '').replace(/\D/g, '')}" target="_blank" class="action-btn action-btn-outline" style="padding: 0.35rem 0.85rem; font-size: 0.82rem; text-decoration: none;">💬 WhatsApp Direct</a>
+                </div>
+              </div>
+            ` : ''}
+
+            ${isExpired ? `
+              <div style="margin-top: 0.6rem; font-size: 0.8rem; color: var(--text-muted); font-style: italic;">
+                ⚠️ The 5-minute response SLA expired. This lead was automatically cascaded to the next eligible partner in the rotation.
+              </div>
+            ` : ''}
+          </div>
+
+          <!-- Right Column: Countdown Timer & CTA Buttons -->
+          <div style="text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 0.6rem; min-width: 180px;">
+            ${isActive ? `
+              <div style="background: rgba(239, 68, 68, 0.08); border: 1.5px solid rgba(239, 68, 68, 0.3); border-radius: 8px; padding: 0.5rem 0.85rem; text-align: center; width: 100%;">
+                <div style="font-size: 0.72rem; font-weight: 800; color: #dc2626; text-transform: uppercase; letter-spacing: 0.5px;">
+                  SLA Acceptance Window
+                </div>
+                <div class="lead-countdown-timer" data-expires-at="${lead.expires_at}" data-asg-id="${lead.assignment_id}" style="font-size: 1.4rem; font-weight: 900; color: #dc2626; font-family: monospace;">
+                  ${formatRemainingSeconds(lead.remaining_seconds)}
+                </div>
+                <div style="font-size: 0.7rem; color: var(--text-muted);">auto-cascades on zero</div>
+              </div>
+
+              <button class="action-btn action-btn-primary" style="width: 100%; padding: 0.55rem 1rem; font-size: 0.88rem; font-weight: 700; background: #059669; border-color: #059669;" onclick="window.BusinessDashboard.acceptLead('${lead.assignment_id}')">
+                ✅ Accept Lead Now
+              </button>
+
+              <button class="action-btn action-btn-outline" style="width: 100%; padding: 0.45rem 1rem; font-size: 0.82rem; color: #dc2626; border-color: rgba(239, 68, 68, 0.4);" onclick="window.BusinessDashboard.rejectLead('${lead.assignment_id}')">
+                ❌ Pass to Next Partner
+              </button>
+            ` : ''}
+
+            ${isAccepted ? `
+              <div style="text-align: right;">
+                <span class="bid-badge" style="background: rgba(16, 185, 129, 0.15); color: #047857; font-weight: 800; font-size: 0.85rem;">
+                  ⭐ Active Booking
+                </span>
+                <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.3rem;">
+                  Responded in ${lead.response_time_seconds || 15}s
+                </div>
+              </div>
+            ` : ''}
           </div>
         </div>
       </div>
     `;
+  }
+
+  function formatRemainingSeconds(sec) {
+    if (sec <= 0) return '00:00';
+    const m = Math.floor(sec / 60);
+    const s = sec % 60;
+    return `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+  }
+
+  function startLeadCountdownTicker() {
+    leadCountdownTimer = setInterval(() => {
+      const timerEls = document.querySelectorAll('.lead-countdown-timer');
+      if (timerEls.length === 0) {
+        clearInterval(leadCountdownTimer);
+        leadCountdownTimer = null;
+        return;
+      }
+
+      const now = Date.now();
+      timerEls.forEach(el => {
+        const expiresAt = new Date(el.getAttribute('data-expires-at')).getTime();
+        const diff = Math.max(0, Math.round((expiresAt - now) / 1000));
+        el.textContent = formatRemainingSeconds(diff);
+
+        if (diff <= 60) {
+          el.style.color = '#ef4444';
+          el.style.animation = 'pulse 1s infinite';
+        } else if (diff <= 180) {
+          el.style.color = '#f59e0b';
+        }
+
+        if (diff <= 0) {
+          el.textContent = 'Cascading...';
+          el.style.color = 'var(--text-muted)';
+        }
+      });
+    }, 1000);
+  }
+
+  async function acceptLead(assignmentId) {
+    if (window.SoundFX) window.SoundFX.playClick();
+    try {
+      const res = await fetch(`/api/partner/leads/${assignmentId}/accept`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ partnerId: activePartnerId })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Failed to accept lead');
+
+      if (window.LocalCare && window.LocalCare.showToast) {
+        window.LocalCare.showToast('🎉 Lead Accepted! Customer Contact Unlocked.', 'success');
+      }
+      if (window.SoundFX) window.SoundFX.playSuccess();
+
+      // Refresh leads tab
+      const space = document.getElementById('bizMainWorkspace');
+      if (space) renderLeadsTab(space);
+    } catch (err) {
+      if (window.LocalCare && window.LocalCare.showToast) {
+        window.LocalCare.showToast(err.message, 'error');
+      }
+    }
+  }
+
+  async function rejectLead(assignmentId) {
+    const reason = prompt('Please select a reason for passing this lead:', 'Busy on another job') || 'Partner unavailable';
+    try {
+      const res = await fetch(`/api/partner/leads/${assignmentId}/reject`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ partnerId: activePartnerId, reason })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Failed to pass lead');
+
+      if (window.LocalCare && window.LocalCare.showToast) {
+        window.LocalCare.showToast('Lead passed to the next eligible technician in rotation.', 'info');
+      }
+
+      // Refresh leads tab
+      const space = document.getElementById('bizMainWorkspace');
+      if (space) renderLeadsTab(space);
+    } catch (err) {
+      if (window.LocalCare && window.LocalCare.showToast) {
+        window.LocalCare.showToast(err.message, 'error');
+      }
+    }
+  }
+
+  function setLeadFilter(filter) {
+    activeLeadFilter = filter;
+    const space = document.getElementById('bizMainWorkspace');
+    if (space) renderLeadsTab(space);
   }
 
   function renderBookingsTab(space) {
@@ -997,6 +1287,9 @@ window.BusinessDashboard = (function () {
     postAiReviewReply,
     toggleSurgePricing,
     broadcastPartnerAvailability,
-    upgradePlan
+    upgradePlan,
+    acceptLead,
+    rejectLead,
+    setLeadFilter
   };
 })();

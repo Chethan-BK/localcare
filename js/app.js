@@ -4254,8 +4254,23 @@
       localStorage.setItem('localcare_enquiries', JSON.stringify(stored));
     } catch (err) {}
 
-    // Send to backend quote/enquiry API if available
+    // Send to backend quote/enquiry and Round-Robin Lead API
     try {
+      await fetch('/api/leads/request', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          category_id: biz.category || 'home',
+          service_name: `Enquiry: ${notes.slice(0, 50)}`,
+          service_details: notes,
+          customer_name: name,
+          customer_phone: phone,
+          locality: biz.locality || 'Bengaluru',
+          city: biz.city || 'Bengaluru',
+          budget: biz.startingPrice || 399,
+          urgency
+        })
+      });
       await fetch('/api/quotes', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },

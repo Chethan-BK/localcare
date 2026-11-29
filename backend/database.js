@@ -33,7 +33,10 @@ class RelationalDatabase {
       transactions: new Map(),
       ai_interaction_logs: new Map(),
       admin_activity_logs: new Map(),
-      user_history: new Map()
+      user_history: new Map(),
+      leads: new Map(),
+      lead_assignments: new Map(),
+      partner_rotation_state: new Map()
     };
 
     // Indices for O(1) lookups
@@ -43,7 +46,8 @@ class RelationalDatabase {
       customer_user_id: new Map(),
       bookings_conflict: new Map(), // key: `${business_id}_${date}_${slot}`
       services_biz: new Map(),
-      reviews_biz: new Map()
+      reviews_biz: new Map(),
+      partner_active_leads: new Map() // key: partner_id -> Array of active assignment IDs
     };
 
     this.inTransaction = false;
@@ -84,6 +88,7 @@ class RelationalDatabase {
     this.indices.bookings_conflict.clear();
     this.indices.services_biz.clear();
     this.indices.reviews_biz.clear();
+    this.indices.partner_active_leads.clear();
 
     for (const u of this.tables.users.values()) {
       if (u.email) this.indices.users_email.set(u.email.toLowerCase(), u.id);
@@ -109,6 +114,14 @@ class RelationalDatabase {
         this.indices.reviews_biz.set(r.business_id, []);
       }
       this.indices.reviews_biz.get(r.business_id).push(r.id);
+    }
+    for (const asg of this.tables.lead_assignments.values()) {
+      if (asg.status === 'active' || asg.status === 'pending') {
+        if (!this.indices.partner_active_leads.has(asg.partner_id)) {
+          this.indices.partner_active_leads.set(asg.partner_id, []);
+        }
+        this.indices.partner_active_leads.get(asg.partner_id).push(asg.id);
+      }
     }
   }
 
@@ -207,6 +220,11 @@ class RelationalDatabase {
     if (tableName === 'user_history' && row.user_id) {
       if (!this.tables.users.has(row.user_id)) {
         throw new Error(`Foreign Key Violation: User ID ${row.user_id} does not exist.`);
+      }
+    }
+    if (tableName === 'lead_assignments' && row.lead_id) {
+      if (!this.tables.leads.has(row.lead_id)) {
+        throw new Error(`Foreign Key Violation: Lead ${row.lead_id} does not exist.`);
       }
     }
 
