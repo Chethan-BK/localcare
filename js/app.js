@@ -33,7 +33,7 @@
     filterB2B: false,
     userCoordinates: null,
     sortBy: 'rating',
-    viewMode: 'grid',
+    viewMode: localStorage.getItem('localcare_view_mode') || 'split',
     currentPage: 1,
     itemsPerPage: 6,
     totalFilteredResults: 0,
@@ -1426,6 +1426,10 @@
      ========================================================================== */
   function setViewMode(mode) {
     state.viewMode = mode;
+    try {
+      localStorage.setItem('localcare_view_mode', mode);
+    } catch (e) {}
+
     if (DOM.resultsSplitContainer) {
       DOM.resultsSplitContainer.classList.toggle('view-grid', mode === 'grid');
       DOM.resultsSplitContainer.classList.toggle('view-list', mode === 'list');
@@ -4665,8 +4669,8 @@
     try { initKeyboardShortcuts(); } catch (e) {}
     try { startPulseTickerCycle(); } catch (e) {}
 
-    // Guaranteed Render of Listings & Layout (Zero Empty Space)
-    setViewMode(state.viewMode || 'grid');
+    // Guaranteed Render of Listings & Layout (Default to Split View for Live Map)
+    setViewMode(state.viewMode || 'split');
     renderListings();
     loadBackendData();
 

@@ -45079,6 +45079,806 @@
       "is_read": false,
       "created_at": "2026-11-29T06:10:47.936Z",
       "updated_at": "2026-11-29T06:10:47.936Z"
+    },
+    {
+      "id": "notif_1795932933174_95dc29",
+      "user_id": "own_plumb_8",
+      "business_id": "b-plumb-08",
+      "type": "lead_assigned",
+      "title": "🔥 New Exclusive Lead Assigned!",
+      "message": "New Plumbing Issue #1: Pipe Leakage & Tap Fix lead in Koramangala, Bengaluru. Budget: ₹460. You have 5 minutes to accept.",
+      "data": {
+        "lead_id": "lead_1795928423427_6bb5e32d",
+        "assignment_id": "asg_1795932933174_44b979",
+        "expires_at": "2026-11-29T06:20:33.174Z"
+      },
+      "is_read": false,
+      "created_at": "2026-11-29T06:15:33.208Z",
+      "updated_at": "2026-11-29T06:15:33.208Z"
+    },
+    {
+      "id": "notif_1795932933249_f5ba5f",
+      "user_id": "own_plumb_9",
+      "business_id": "b-plumb-09",
+      "type": "lead_assigned",
+      "title": "🔥 New Exclusive Lead Assigned!",
+      "message": "New Plumbing Issue #2: Pipe Leakage & Tap Fix lead in Koramangala, Bengaluru. Budget: ₹470. You have 5 minutes to accept.",
+      "data": {
+        "lead_id": "lead_1795928423473_f685a3ce",
+        "assignment_id": "asg_1795932933249_b7f246",
+        "expires_at": "2026-11-29T06:20:33.249Z"
+      },
+      "is_read": false,
+      "created_at": "2026-11-29T06:15:33.276Z",
+      "updated_at": "2026-11-29T06:15:33.276Z"
+    },
+    {
+      "id": "notif_1795932933330_8123e3",
+      "user_id": "own_plumb_10",
+      "business_id": "b-plumb-10",
+      "type": "lead_assigned",
+      "title": "🔥 New Exclusive Lead Assigned!",
+      "message": "New Plumbing Issue #3: Pipe Leakage & Tap Fix lead in Koramangala, Bengaluru. Budget: ₹480. You have 5 minutes to accept.",
+      "data": {
+        "lead_id": "lead_1795928423513_65101cf4",
+        "assignment_id": "asg_1795932933330_ce86e3",
+        "expires_at": "2026-11-29T06:20:33.330Z"
+      },
+      "is_read": false,
+      "created_at": "2026-11-29T06:15:33.358Z",
+      "updated_at": "2026-11-29T06:15:33.358Z"
+    },
+    {
+      "id": "notif_1795932933398_b267e2",
+      "user_id": "own_plumb_1",
+      "business_id": "b-plumb-01",
+      "type": "lead_assigned",
+      "title": "🔥 New Exclusive Lead Assigned!",
+      "message": "New Plumbing Issue #4: Pipe Leakage & Tap Fix lead in Koramangala, Bengaluru. Budget: ₹490. You have 5 minutes to accept.",
+      "data": {
+        "lead_id": "lead_1795928423554_9b0aaac0",
+        "assignment_id": "asg_1795932933398_c4693a",
+        "expires_at": "2026-11-29T06:20:33.398Z"
+      },
+      "is_read": false,
+      "created_at": "2026-11-29T06:15:33.421Z",
+      "updated_at": "2026-11-29T06:15:33.421Z"
+    },
+    {
+      "id": "notif_1795932938178_0d1705",
+      "user_id": "own_plumb_2",
+      "business_id": "b-plumb-02",
+      "type": "lead_assigned",
+      "title": "🔥 New Exclusive Lead Assigned!",
+      "message": "New Plumbing Issue #5: Pipe Leakage & Tap Fix lead in Koramangala, Bengaluru. Budget: ₹500. You have 5 minutes to accept.",
+      "data": {
+        "lead_id": "lead_1795928423592_01699b37",
+        "assignment_id": "asg_1795932938178_748b9d",
+        "expires_at": "2026-11-29T06:20:38.178Z"
+      },
+      "is_read": false,
+      "created_at": "2026-11-29T06:15:38.203Z",
+      "updated_at": "2026-11-29T06:15:38.203Z"
+    },
+    {
+      "id": "notif_1795932938240_b72772",
+      "user_id": "own_plumb_3",
+      "business_id": "b-plumb-03",
+      "type": "lead_assigned",
+      "title": "🔥 New Exclusive Lead Assigned!",
+      "message": "New Plumbing Issue #6: Pipe Leakage & Tap Fix lead in Koramangala, Bengaluru. Budget: ₹510. You have 5 minutes to accept.",
+      "data": {
+        "lead_id": "lead_1795928423631_930268d1",
+        "assignment_id": "asg_1795932938240_5b2fe6",
+        "expires_at": "2026-11-29T06:20:38.240Z"
+      },
+      "is_read": false,
+      "created_at": "2026-11-29T06:15:38.267Z",
+      "updated_at": "2026-11-29T06:15:38.267Z"
+    },
+    {
+      "id": "notif_1795932938302_01bb67",
+      "user_id": "own_plumb_4",
+      "business_id": "b-plumb-04",
+      "type": "lead_assigned",
+      "title": "🔥 New Exclusive Lead Assigned!",
+      "message": "New Plumbing Issue #7: Pipe Leakage & Tap Fix lead in Koramangala, Bengaluru. Budget: ₹520. You have 5 minutes to accept.",
+      "data": {
+        "lead_id": "lead_1795928423670_db0c3de7",
+        "assignment_id": "asg_1795932938302_7c0652",
+        "expires_at": "2026-11-29T06:20:38.302Z"
+      },
+      "is_read": false,
+      "created_at": "2026-11-29T06:15:38.329Z",
+      "updated_at": "2026-11-29T06:15:38.329Z"
+    },
+    {
+      "id": "notif_1795932938369_a3562b",
+      "user_id": "own_plumb_5",
+      "business_id": "b-plumb-05",
+      "type": "lead_assigned",
+      "title": "🔥 New Exclusive Lead Assigned!",
+      "message": "New Plumbing Issue #8: Pipe Leakage & Tap Fix lead in Koramangala, Bengaluru. Budget: ₹530. You have 5 minutes to accept.",
+      "data": {
+        "lead_id": "lead_1795928423708_4eef23bb",
+        "assignment_id": "asg_1795932938369_959256",
+        "expires_at": "2026-11-29T06:20:38.369Z"
+      },
+      "is_read": false,
+      "created_at": "2026-11-29T06:15:38.396Z",
+      "updated_at": "2026-11-29T06:15:38.396Z"
+    },
+    {
+      "id": "notif_1795932938434_b67a0c",
+      "user_id": "own_plumb_6",
+      "business_id": "b-plumb-06",
+      "type": "lead_assigned",
+      "title": "🔥 New Exclusive Lead Assigned!",
+      "message": "New Plumbing Issue #9: Pipe Leakage & Tap Fix lead in Koramangala, Bengaluru. Budget: ₹540. You have 5 minutes to accept.",
+      "data": {
+        "lead_id": "lead_1795928423749_4f94233c",
+        "assignment_id": "asg_1795932938434_10f6c2",
+        "expires_at": "2026-11-29T06:20:38.434Z"
+      },
+      "is_read": false,
+      "created_at": "2026-11-29T06:15:38.462Z",
+      "updated_at": "2026-11-29T06:15:38.462Z"
+    },
+    {
+      "id": "notif_1795932938499_5369c9",
+      "user_id": "own_plumb_7",
+      "business_id": "b-plumb-07",
+      "type": "lead_assigned",
+      "title": "🔥 New Exclusive Lead Assigned!",
+      "message": "New Plumbing Issue #10: Pipe Leakage & Tap Fix lead in Koramangala, Bengaluru. Budget: ₹550. You have 5 minutes to accept.",
+      "data": {
+        "lead_id": "lead_1795928423788_79247da9",
+        "assignment_id": "asg_1795932938499_ca5ff7",
+        "expires_at": "2026-11-29T06:20:38.499Z"
+      },
+      "is_read": false,
+      "created_at": "2026-11-29T06:15:38.526Z",
+      "updated_at": "2026-11-29T06:15:38.526Z"
+    },
+    {
+      "id": "notif_1795932938566_29f53b",
+      "user_id": "own_plumb_8",
+      "business_id": "b-plumb-08",
+      "type": "lead_assigned",
+      "title": "🔥 New Exclusive Lead Assigned!",
+      "message": "New Plumbing Issue #11: Water Tank Cleaning lead in HSR Layout, Bengaluru. Budget: ₹800. You have 5 minutes to accept.",
+      "data": {
+        "lead_id": "lead_1795928423826_4187a4ee",
+        "assignment_id": "asg_1795932938566_5ca29c",
+        "expires_at": "2026-11-29T06:20:38.566Z"
+      },
+      "is_read": false,
+      "created_at": "2026-11-29T06:15:38.594Z",
+      "updated_at": "2026-11-29T06:15:38.594Z"
+    },
+    {
+      "id": "notif_1795932943179_9db4ba",
+      "user_id": "own_plumb_9",
+      "business_id": "b-plumb-09",
+      "type": "lead_assigned",
+      "title": "🔥 New Exclusive Lead Assigned!",
+      "message": "New Plumbing Issue #12: Water Tank Cleaning lead in HSR Layout, Bengaluru. Budget: ₹800. You have 5 minutes to accept.",
+      "data": {
+        "lead_id": "lead_1795928423865_889d3070",
+        "assignment_id": "asg_1795932943179_81f751",
+        "expires_at": "2026-11-29T06:20:43.179Z"
+      },
+      "is_read": false,
+      "created_at": "2026-11-29T06:15:43.203Z",
+      "updated_at": "2026-11-29T06:15:43.203Z"
+    },
+    {
+      "id": "notif_1795932943243_a1c760",
+      "user_id": "own_plumb_10",
+      "business_id": "b-plumb-10",
+      "type": "lead_assigned",
+      "title": "🔥 New Exclusive Lead Assigned!",
+      "message": "New Plumbing Issue #13: Water Tank Cleaning lead in HSR Layout, Bengaluru. Budget: ₹800. You have 5 minutes to accept.",
+      "data": {
+        "lead_id": "lead_1795928423905_12b7b8ba",
+        "assignment_id": "asg_1795932943243_7d9aca",
+        "expires_at": "2026-11-29T06:20:43.243Z"
+      },
+      "is_read": false,
+      "created_at": "2026-11-29T06:15:43.269Z",
+      "updated_at": "2026-11-29T06:15:43.269Z"
+    },
+    {
+      "id": "notif_1795932943303_ee0aef",
+      "user_id": "own_plumb_1",
+      "business_id": "b-plumb-01",
+      "type": "lead_assigned",
+      "title": "🔥 New Exclusive Lead Assigned!",
+      "message": "New Plumbing Issue #14: Water Tank Cleaning lead in HSR Layout, Bengaluru. Budget: ₹800. You have 5 minutes to accept.",
+      "data": {
+        "lead_id": "lead_1795928423944_36793235",
+        "assignment_id": "asg_1795932943303_9ddf86",
+        "expires_at": "2026-11-29T06:20:43.303Z"
+      },
+      "is_read": false,
+      "created_at": "2026-11-29T06:15:43.329Z",
+      "updated_at": "2026-11-29T06:15:43.329Z"
+    },
+    {
+      "id": "notif_1795932943370_e270de",
+      "user_id": "own_plumb_2",
+      "business_id": "b-plumb-02",
+      "type": "lead_assigned",
+      "title": "🔥 New Exclusive Lead Assigned!",
+      "message": "New Plumbing Issue #15: Water Tank Cleaning lead in HSR Layout, Bengaluru. Budget: ₹800. You have 5 minutes to accept.",
+      "data": {
+        "lead_id": "lead_1795928423982_b11e66b5",
+        "assignment_id": "asg_1795932943370_b087b2",
+        "expires_at": "2026-11-29T06:20:43.370Z"
+      },
+      "is_read": false,
+      "created_at": "2026-11-29T06:15:43.397Z",
+      "updated_at": "2026-11-29T06:15:43.397Z"
+    },
+    {
+      "id": "notif_1795932943435_9bfcf1",
+      "user_id": "own_plumb_3",
+      "business_id": "b-plumb-03",
+      "type": "lead_assigned",
+      "title": "🔥 New Exclusive Lead Assigned!",
+      "message": "New Plumbing Issue #16: Water Tank Cleaning lead in HSR Layout, Bengaluru. Budget: ₹800. You have 5 minutes to accept.",
+      "data": {
+        "lead_id": "lead_1795928424021_315b7384",
+        "assignment_id": "asg_1795932943435_e5a888",
+        "expires_at": "2026-11-29T06:20:43.435Z"
+      },
+      "is_read": false,
+      "created_at": "2026-11-29T06:15:43.463Z",
+      "updated_at": "2026-11-29T06:15:43.463Z"
+    },
+    {
+      "id": "notif_1795932943500_e1ef1d",
+      "user_id": "own_plumb_4",
+      "business_id": "b-plumb-04",
+      "type": "lead_assigned",
+      "title": "🔥 New Exclusive Lead Assigned!",
+      "message": "New Plumbing Issue #17: Water Tank Cleaning lead in HSR Layout, Bengaluru. Budget: ₹800. You have 5 minutes to accept.",
+      "data": {
+        "lead_id": "lead_1795928424059_cc243657",
+        "assignment_id": "asg_1795932943500_55c366",
+        "expires_at": "2026-11-29T06:20:43.500Z"
+      },
+      "is_read": false,
+      "created_at": "2026-11-29T06:15:43.528Z",
+      "updated_at": "2026-11-29T06:15:43.528Z"
+    },
+    {
+      "id": "notif_1795932943569_26fe99",
+      "user_id": "own_plumb_5",
+      "business_id": "b-plumb-05",
+      "type": "lead_assigned",
+      "title": "🔥 New Exclusive Lead Assigned!",
+      "message": "New Plumbing Issue #18: Water Tank Cleaning lead in HSR Layout, Bengaluru. Budget: ₹800. You have 5 minutes to accept.",
+      "data": {
+        "lead_id": "lead_1795928424102_0844440b",
+        "assignment_id": "asg_1795932943569_76c493",
+        "expires_at": "2026-11-29T06:20:43.569Z"
+      },
+      "is_read": false,
+      "created_at": "2026-11-29T06:15:43.598Z",
+      "updated_at": "2026-11-29T06:15:43.598Z"
+    },
+    {
+      "id": "notif_1795932943638_86276b",
+      "user_id": "own_plumb_6",
+      "business_id": "b-plumb-06",
+      "type": "lead_assigned",
+      "title": "🔥 New Exclusive Lead Assigned!",
+      "message": "New Plumbing Issue #19: Water Tank Cleaning lead in HSR Layout, Bengaluru. Budget: ₹800. You have 5 minutes to accept.",
+      "data": {
+        "lead_id": "lead_1795928424140_8703d621",
+        "assignment_id": "asg_1795932943638_668b9e",
+        "expires_at": "2026-11-29T06:20:43.638Z"
+      },
+      "is_read": false,
+      "created_at": "2026-11-29T06:15:43.666Z",
+      "updated_at": "2026-11-29T06:15:43.666Z"
+    },
+    {
+      "id": "notif_1795932943707_e723f9",
+      "user_id": "own_plumb_7",
+      "business_id": "b-plumb-07",
+      "type": "lead_assigned",
+      "title": "🔥 New Exclusive Lead Assigned!",
+      "message": "New Plumbing Issue #20: Water Tank Cleaning lead in HSR Layout, Bengaluru. Budget: ₹800. You have 5 minutes to accept.",
+      "data": {
+        "lead_id": "lead_1795928424179_ba316d28",
+        "assignment_id": "asg_1795932943707_75a95a",
+        "expires_at": "2026-11-29T06:20:43.707Z"
+      },
+      "is_read": false,
+      "created_at": "2026-11-29T06:15:43.733Z",
+      "updated_at": "2026-11-29T06:15:43.733Z"
+    },
+    {
+      "id": "notif_1795932943787_4e6591",
+      "user_id": "own_plumb_8",
+      "business_id": "b-plumb-08",
+      "type": "lead_assigned",
+      "title": "🔥 New Exclusive Lead Assigned!",
+      "message": "New Concurrent Lead 1 lead in General, Bengaluru. Budget: ₹500. You have 5 minutes to accept.",
+      "data": {
+        "lead_id": "lead_1795928424365_8f0bc8ad",
+        "assignment_id": "asg_1795932943787_d08d8c",
+        "expires_at": "2026-11-29T06:20:43.787Z"
+      },
+      "is_read": false,
+      "created_at": "2026-11-29T06:15:43.814Z",
+      "updated_at": "2026-11-29T06:15:43.814Z"
+    },
+    {
+      "id": "notif_1795932948179_c55f41",
+      "user_id": "own_plumb_9",
+      "business_id": "b-plumb-09",
+      "type": "lead_assigned",
+      "title": "🔥 New Exclusive Lead Assigned!",
+      "message": "New Concurrent Lead 2 lead in General, Bengaluru. Budget: ₹500. You have 5 minutes to accept.",
+      "data": {
+        "lead_id": "lead_1795928424380_adab3bdb",
+        "assignment_id": "asg_1795932948179_4c815b",
+        "expires_at": "2026-11-29T06:20:48.179Z"
+      },
+      "is_read": false,
+      "created_at": "2026-11-29T06:15:48.205Z",
+      "updated_at": "2026-11-29T06:15:48.205Z"
+    },
+    {
+      "id": "notif_1795932948244_be5854",
+      "user_id": "own_plumb_10",
+      "business_id": "b-plumb-10",
+      "type": "lead_assigned",
+      "title": "🔥 New Exclusive Lead Assigned!",
+      "message": "New Concurrent Lead 3 lead in General, Bengaluru. Budget: ₹500. You have 5 minutes to accept.",
+      "data": {
+        "lead_id": "lead_1795928424388_856d01c8",
+        "assignment_id": "asg_1795932948244_1433ad",
+        "expires_at": "2026-11-29T06:20:48.244Z"
+      },
+      "is_read": false,
+      "created_at": "2026-11-29T06:15:48.271Z",
+      "updated_at": "2026-11-29T06:15:48.271Z"
+    },
+    {
+      "id": "notif_1795932948309_415326",
+      "user_id": "own_plumb_1",
+      "business_id": "b-plumb-01",
+      "type": "lead_assigned",
+      "title": "🔥 New Exclusive Lead Assigned!",
+      "message": "New Concurrent Lead 4 lead in General, Bengaluru. Budget: ₹500. You have 5 minutes to accept.",
+      "data": {
+        "lead_id": "lead_1795928424395_1d6c150c",
+        "assignment_id": "asg_1795932948309_9ac7b7",
+        "expires_at": "2026-11-29T06:20:48.309Z"
+      },
+      "is_read": false,
+      "created_at": "2026-11-29T06:15:48.334Z",
+      "updated_at": "2026-11-29T06:15:48.334Z"
+    },
+    {
+      "id": "notif_1795932948375_2876cc",
+      "user_id": "own_plumb_2",
+      "business_id": "b-plumb-02",
+      "type": "lead_assigned",
+      "title": "🔥 New Exclusive Lead Assigned!",
+      "message": "New Concurrent Lead 5 lead in General, Bengaluru. Budget: ₹500. You have 5 minutes to accept.",
+      "data": {
+        "lead_id": "lead_1795928424403_ccb3a404",
+        "assignment_id": "asg_1795932948375_882ce3",
+        "expires_at": "2026-11-29T06:20:48.375Z"
+      },
+      "is_read": false,
+      "created_at": "2026-11-29T06:15:48.399Z",
+      "updated_at": "2026-11-29T06:15:48.399Z"
+    },
+    {
+      "id": "notif_1795933233476_7c0ac6",
+      "user_id": "own_plumb_6",
+      "business_id": "b-plumb-06",
+      "type": "lead_assigned",
+      "title": "🔥 New Exclusive Lead Assigned!",
+      "message": "New Plumbing Issue #1: Pipe Leakage & Tap Fix lead in Koramangala, Bengaluru. Budget: ₹460. You have 5 minutes to accept.",
+      "data": {
+        "lead_id": "lead_1795928423427_6bb5e32d",
+        "assignment_id": "asg_1795933233476_8c56d6",
+        "expires_at": "2026-11-29T06:25:33.476Z"
+      },
+      "is_read": false,
+      "created_at": "2026-11-29T06:20:33.500Z",
+      "updated_at": "2026-11-29T06:20:33.500Z"
+    },
+    {
+      "id": "notif_1795933233537_d6c0e2",
+      "user_id": "own_plumb_7",
+      "business_id": "b-plumb-07",
+      "type": "lead_assigned",
+      "title": "🔥 New Exclusive Lead Assigned!",
+      "message": "New Plumbing Issue #2: Pipe Leakage & Tap Fix lead in Koramangala, Bengaluru. Budget: ₹470. You have 5 minutes to accept.",
+      "data": {
+        "lead_id": "lead_1795928423473_f685a3ce",
+        "assignment_id": "asg_1795933233537_6c59b0",
+        "expires_at": "2026-11-29T06:25:33.537Z"
+      },
+      "is_read": false,
+      "created_at": "2026-11-29T06:20:33.562Z",
+      "updated_at": "2026-11-29T06:20:33.562Z"
+    },
+    {
+      "id": "notif_1795933233600_3d7b97",
+      "user_id": "own_plumb_8",
+      "business_id": "b-plumb-08",
+      "type": "lead_assigned",
+      "title": "🔥 New Exclusive Lead Assigned!",
+      "message": "New Plumbing Issue #3: Pipe Leakage & Tap Fix lead in Koramangala, Bengaluru. Budget: ₹480. You have 5 minutes to accept.",
+      "data": {
+        "lead_id": "lead_1795928423513_65101cf4",
+        "assignment_id": "asg_1795933233600_b50ea2",
+        "expires_at": "2026-11-29T06:25:33.600Z"
+      },
+      "is_read": false,
+      "created_at": "2026-11-29T06:20:33.625Z",
+      "updated_at": "2026-11-29T06:20:33.625Z"
+    },
+    {
+      "id": "notif_1795933233662_1b3689",
+      "user_id": "own_plumb_9",
+      "business_id": "b-plumb-09",
+      "type": "lead_assigned",
+      "title": "🔥 New Exclusive Lead Assigned!",
+      "message": "New Plumbing Issue #4: Pipe Leakage & Tap Fix lead in Koramangala, Bengaluru. Budget: ₹490. You have 5 minutes to accept.",
+      "data": {
+        "lead_id": "lead_1795928423554_9b0aaac0",
+        "assignment_id": "asg_1795933233662_9e5e99",
+        "expires_at": "2026-11-29T06:25:33.662Z"
+      },
+      "is_read": false,
+      "created_at": "2026-11-29T06:20:33.686Z",
+      "updated_at": "2026-11-29T06:20:33.686Z"
+    },
+    {
+      "id": "notif_1795933238490_e62d14",
+      "user_id": "own_plumb_10",
+      "business_id": "b-plumb-10",
+      "type": "lead_assigned",
+      "title": "🔥 New Exclusive Lead Assigned!",
+      "message": "New Plumbing Issue #5: Pipe Leakage & Tap Fix lead in Koramangala, Bengaluru. Budget: ₹500. You have 5 minutes to accept.",
+      "data": {
+        "lead_id": "lead_1795928423592_01699b37",
+        "assignment_id": "asg_1795933238490_5144d9",
+        "expires_at": "2026-11-29T06:25:38.490Z"
+      },
+      "is_read": false,
+      "created_at": "2026-11-29T06:20:38.513Z",
+      "updated_at": "2026-11-29T06:20:38.513Z"
+    },
+    {
+      "id": "notif_1795933238550_7ad7cd",
+      "user_id": "own_plumb_1",
+      "business_id": "b-plumb-01",
+      "type": "lead_assigned",
+      "title": "🔥 New Exclusive Lead Assigned!",
+      "message": "New Plumbing Issue #6: Pipe Leakage & Tap Fix lead in Koramangala, Bengaluru. Budget: ₹510. You have 5 minutes to accept.",
+      "data": {
+        "lead_id": "lead_1795928423631_930268d1",
+        "assignment_id": "asg_1795933238550_c0c451",
+        "expires_at": "2026-11-29T06:25:38.550Z"
+      },
+      "is_read": false,
+      "created_at": "2026-11-29T06:20:38.574Z",
+      "updated_at": "2026-11-29T06:20:38.574Z"
+    },
+    {
+      "id": "notif_1795933238606_4909c0",
+      "user_id": "own_plumb_2",
+      "business_id": "b-plumb-02",
+      "type": "lead_assigned",
+      "title": "🔥 New Exclusive Lead Assigned!",
+      "message": "New Plumbing Issue #7: Pipe Leakage & Tap Fix lead in Koramangala, Bengaluru. Budget: ₹520. You have 5 minutes to accept.",
+      "data": {
+        "lead_id": "lead_1795928423670_db0c3de7",
+        "assignment_id": "asg_1795933238606_b8e3d5",
+        "expires_at": "2026-11-29T06:25:38.606Z"
+      },
+      "is_read": false,
+      "created_at": "2026-11-29T06:20:38.631Z",
+      "updated_at": "2026-11-29T06:20:38.631Z"
+    },
+    {
+      "id": "notif_1795933238668_585e33",
+      "user_id": "own_plumb_3",
+      "business_id": "b-plumb-03",
+      "type": "lead_assigned",
+      "title": "🔥 New Exclusive Lead Assigned!",
+      "message": "New Plumbing Issue #8: Pipe Leakage & Tap Fix lead in Koramangala, Bengaluru. Budget: ₹530. You have 5 minutes to accept.",
+      "data": {
+        "lead_id": "lead_1795928423708_4eef23bb",
+        "assignment_id": "asg_1795933238668_ec9337",
+        "expires_at": "2026-11-29T06:25:38.668Z"
+      },
+      "is_read": false,
+      "created_at": "2026-11-29T06:20:38.692Z",
+      "updated_at": "2026-11-29T06:20:38.692Z"
+    },
+    {
+      "id": "notif_1795933238729_72d606",
+      "user_id": "own_plumb_4",
+      "business_id": "b-plumb-04",
+      "type": "lead_assigned",
+      "title": "🔥 New Exclusive Lead Assigned!",
+      "message": "New Plumbing Issue #9: Pipe Leakage & Tap Fix lead in Koramangala, Bengaluru. Budget: ₹540. You have 5 minutes to accept.",
+      "data": {
+        "lead_id": "lead_1795928423749_4f94233c",
+        "assignment_id": "asg_1795933238729_39331e",
+        "expires_at": "2026-11-29T06:25:38.729Z"
+      },
+      "is_read": false,
+      "created_at": "2026-11-29T06:20:38.753Z",
+      "updated_at": "2026-11-29T06:20:38.753Z"
+    },
+    {
+      "id": "notif_1795933243497_6794fa",
+      "user_id": "own_plumb_5",
+      "business_id": "b-plumb-05",
+      "type": "lead_assigned",
+      "title": "🔥 New Exclusive Lead Assigned!",
+      "message": "New Plumbing Issue #10: Pipe Leakage & Tap Fix lead in Koramangala, Bengaluru. Budget: ₹550. You have 5 minutes to accept.",
+      "data": {
+        "lead_id": "lead_1795928423788_79247da9",
+        "assignment_id": "asg_1795933243497_696884",
+        "expires_at": "2026-11-29T06:25:43.497Z"
+      },
+      "is_read": false,
+      "created_at": "2026-11-29T06:20:43.523Z",
+      "updated_at": "2026-11-29T06:20:43.523Z"
+    },
+    {
+      "id": "notif_1795933243559_db24f7",
+      "user_id": "own_plumb_6",
+      "business_id": "b-plumb-06",
+      "type": "lead_assigned",
+      "title": "🔥 New Exclusive Lead Assigned!",
+      "message": "New Plumbing Issue #11: Water Tank Cleaning lead in HSR Layout, Bengaluru. Budget: ₹800. You have 5 minutes to accept.",
+      "data": {
+        "lead_id": "lead_1795928423826_4187a4ee",
+        "assignment_id": "asg_1795933243559_3ba624",
+        "expires_at": "2026-11-29T06:25:43.559Z"
+      },
+      "is_read": false,
+      "created_at": "2026-11-29T06:20:43.584Z",
+      "updated_at": "2026-11-29T06:20:43.584Z"
+    },
+    {
+      "id": "notif_1795933243621_c837a7",
+      "user_id": "own_plumb_7",
+      "business_id": "b-plumb-07",
+      "type": "lead_assigned",
+      "title": "🔥 New Exclusive Lead Assigned!",
+      "message": "New Plumbing Issue #12: Water Tank Cleaning lead in HSR Layout, Bengaluru. Budget: ₹800. You have 5 minutes to accept.",
+      "data": {
+        "lead_id": "lead_1795928423865_889d3070",
+        "assignment_id": "asg_1795933243621_d91e10",
+        "expires_at": "2026-11-29T06:25:43.621Z"
+      },
+      "is_read": false,
+      "created_at": "2026-11-29T06:20:43.645Z",
+      "updated_at": "2026-11-29T06:20:43.645Z"
+    },
+    {
+      "id": "notif_1795933243681_98efcd",
+      "user_id": "own_plumb_8",
+      "business_id": "b-plumb-08",
+      "type": "lead_assigned",
+      "title": "🔥 New Exclusive Lead Assigned!",
+      "message": "New Plumbing Issue #13: Water Tank Cleaning lead in HSR Layout, Bengaluru. Budget: ₹800. You have 5 minutes to accept.",
+      "data": {
+        "lead_id": "lead_1795928423905_12b7b8ba",
+        "assignment_id": "asg_1795933243681_b90b93",
+        "expires_at": "2026-11-29T06:25:43.681Z"
+      },
+      "is_read": false,
+      "created_at": "2026-11-29T06:20:43.704Z",
+      "updated_at": "2026-11-29T06:20:43.704Z"
+    },
+    {
+      "id": "notif_1795933243742_f4c2d0",
+      "user_id": "own_plumb_9",
+      "business_id": "b-plumb-09",
+      "type": "lead_assigned",
+      "title": "🔥 New Exclusive Lead Assigned!",
+      "message": "New Plumbing Issue #14: Water Tank Cleaning lead in HSR Layout, Bengaluru. Budget: ₹800. You have 5 minutes to accept.",
+      "data": {
+        "lead_id": "lead_1795928423944_36793235",
+        "assignment_id": "asg_1795933243742_8c07b8",
+        "expires_at": "2026-11-29T06:25:43.742Z"
+      },
+      "is_read": false,
+      "created_at": "2026-11-29T06:20:43.765Z",
+      "updated_at": "2026-11-29T06:20:43.765Z"
+    },
+    {
+      "id": "notif_1795933243801_bd204b",
+      "user_id": "own_plumb_10",
+      "business_id": "b-plumb-10",
+      "type": "lead_assigned",
+      "title": "🔥 New Exclusive Lead Assigned!",
+      "message": "New Plumbing Issue #15: Water Tank Cleaning lead in HSR Layout, Bengaluru. Budget: ₹800. You have 5 minutes to accept.",
+      "data": {
+        "lead_id": "lead_1795928423982_b11e66b5",
+        "assignment_id": "asg_1795933243801_db18df",
+        "expires_at": "2026-11-29T06:25:43.801Z"
+      },
+      "is_read": false,
+      "created_at": "2026-11-29T06:20:43.826Z",
+      "updated_at": "2026-11-29T06:20:43.826Z"
+    },
+    {
+      "id": "notif_1795933243864_3dbb45",
+      "user_id": "own_plumb_1",
+      "business_id": "b-plumb-01",
+      "type": "lead_assigned",
+      "title": "🔥 New Exclusive Lead Assigned!",
+      "message": "New Plumbing Issue #16: Water Tank Cleaning lead in HSR Layout, Bengaluru. Budget: ₹800. You have 5 minutes to accept.",
+      "data": {
+        "lead_id": "lead_1795928424021_315b7384",
+        "assignment_id": "asg_1795933243864_9c35a8",
+        "expires_at": "2026-11-29T06:25:43.864Z"
+      },
+      "is_read": false,
+      "created_at": "2026-11-29T06:20:43.889Z",
+      "updated_at": "2026-11-29T06:20:43.889Z"
+    },
+    {
+      "id": "notif_1795933248491_bd7169",
+      "user_id": "own_plumb_2",
+      "business_id": "b-plumb-02",
+      "type": "lead_assigned",
+      "title": "🔥 New Exclusive Lead Assigned!",
+      "message": "New Plumbing Issue #17: Water Tank Cleaning lead in HSR Layout, Bengaluru. Budget: ₹800. You have 5 minutes to accept.",
+      "data": {
+        "lead_id": "lead_1795928424059_cc243657",
+        "assignment_id": "asg_1795933248491_0302e8",
+        "expires_at": "2026-11-29T06:25:48.491Z"
+      },
+      "is_read": false,
+      "created_at": "2026-11-29T06:20:48.516Z",
+      "updated_at": "2026-11-29T06:20:48.516Z"
+    },
+    {
+      "id": "notif_1795933248553_df6534",
+      "user_id": "own_plumb_3",
+      "business_id": "b-plumb-03",
+      "type": "lead_assigned",
+      "title": "🔥 New Exclusive Lead Assigned!",
+      "message": "New Plumbing Issue #18: Water Tank Cleaning lead in HSR Layout, Bengaluru. Budget: ₹800. You have 5 minutes to accept.",
+      "data": {
+        "lead_id": "lead_1795928424102_0844440b",
+        "assignment_id": "asg_1795933248553_ced533",
+        "expires_at": "2026-11-29T06:25:48.553Z"
+      },
+      "is_read": false,
+      "created_at": "2026-11-29T06:20:48.576Z",
+      "updated_at": "2026-11-29T06:20:48.576Z"
+    },
+    {
+      "id": "notif_1795933248612_6d7dcb",
+      "user_id": "own_plumb_4",
+      "business_id": "b-plumb-04",
+      "type": "lead_assigned",
+      "title": "🔥 New Exclusive Lead Assigned!",
+      "message": "New Plumbing Issue #19: Water Tank Cleaning lead in HSR Layout, Bengaluru. Budget: ₹800. You have 5 minutes to accept.",
+      "data": {
+        "lead_id": "lead_1795928424140_8703d621",
+        "assignment_id": "asg_1795933248612_e2932b",
+        "expires_at": "2026-11-29T06:25:48.612Z"
+      },
+      "is_read": false,
+      "created_at": "2026-11-29T06:20:48.637Z",
+      "updated_at": "2026-11-29T06:20:48.637Z"
+    },
+    {
+      "id": "notif_1795933248672_84ff1f",
+      "user_id": "own_plumb_5",
+      "business_id": "b-plumb-05",
+      "type": "lead_assigned",
+      "title": "🔥 New Exclusive Lead Assigned!",
+      "message": "New Plumbing Issue #20: Water Tank Cleaning lead in HSR Layout, Bengaluru. Budget: ₹800. You have 5 minutes to accept.",
+      "data": {
+        "lead_id": "lead_1795928424179_ba316d28",
+        "assignment_id": "asg_1795933248672_5fbe72",
+        "expires_at": "2026-11-29T06:25:48.672Z"
+      },
+      "is_read": false,
+      "created_at": "2026-11-29T06:20:48.696Z",
+      "updated_at": "2026-11-29T06:20:48.696Z"
+    },
+    {
+      "id": "notif_1795933248733_139485",
+      "user_id": "own_plumb_1",
+      "business_id": "b-plumb-01",
+      "type": "lead_assigned",
+      "title": "🔥 New Exclusive Lead Assigned!",
+      "message": "New Concurrent Lead 1 lead in General, Bengaluru. Budget: ₹500. You have 5 minutes to accept.",
+      "data": {
+        "lead_id": "lead_1795928424365_8f0bc8ad",
+        "assignment_id": "asg_1795933248733_a58ab2",
+        "expires_at": "2026-11-29T06:25:48.733Z"
+      },
+      "is_read": false,
+      "created_at": "2026-11-29T06:20:48.758Z",
+      "updated_at": "2026-11-29T06:20:48.758Z"
+    },
+    {
+      "id": "notif_1795933248797_8e6fa6",
+      "user_id": "own_plumb_2",
+      "business_id": "b-plumb-02",
+      "type": "lead_assigned",
+      "title": "🔥 New Exclusive Lead Assigned!",
+      "message": "New Concurrent Lead 2 lead in General, Bengaluru. Budget: ₹500. You have 5 minutes to accept.",
+      "data": {
+        "lead_id": "lead_1795928424380_adab3bdb",
+        "assignment_id": "asg_1795933248797_52b8c6",
+        "expires_at": "2026-11-29T06:25:48.797Z"
+      },
+      "is_read": false,
+      "created_at": "2026-11-29T06:20:48.822Z",
+      "updated_at": "2026-11-29T06:20:48.822Z"
+    },
+    {
+      "id": "notif_1795933248856_029048",
+      "user_id": "own_plumb_3",
+      "business_id": "b-plumb-03",
+      "type": "lead_assigned",
+      "title": "🔥 New Exclusive Lead Assigned!",
+      "message": "New Concurrent Lead 3 lead in General, Bengaluru. Budget: ₹500. You have 5 minutes to accept.",
+      "data": {
+        "lead_id": "lead_1795928424388_856d01c8",
+        "assignment_id": "asg_1795933248856_8072a4",
+        "expires_at": "2026-11-29T06:25:48.856Z"
+      },
+      "is_read": false,
+      "created_at": "2026-11-29T06:20:48.881Z",
+      "updated_at": "2026-11-29T06:20:48.881Z"
+    },
+    {
+      "id": "notif_1795933248916_3c0695",
+      "user_id": "own_plumb_4",
+      "business_id": "b-plumb-04",
+      "type": "lead_assigned",
+      "title": "🔥 New Exclusive Lead Assigned!",
+      "message": "New Concurrent Lead 4 lead in General, Bengaluru. Budget: ₹500. You have 5 minutes to accept.",
+      "data": {
+        "lead_id": "lead_1795928424395_1d6c150c",
+        "assignment_id": "asg_1795933248916_e78e23",
+        "expires_at": "2026-11-29T06:25:48.916Z"
+      },
+      "is_read": false,
+      "created_at": "2026-11-29T06:20:48.941Z",
+      "updated_at": "2026-11-29T06:20:48.941Z"
+    },
+    {
+      "id": "notif_1795933248978_f4e1a6",
+      "user_id": "own_plumb_5",
+      "business_id": "b-plumb-05",
+      "type": "lead_assigned",
+      "title": "🔥 New Exclusive Lead Assigned!",
+      "message": "New Concurrent Lead 5 lead in General, Bengaluru. Budget: ₹500. You have 5 minutes to accept.",
+      "data": {
+        "lead_id": "lead_1795928424403_ccb3a404",
+        "assignment_id": "asg_1795933248978_99942c",
+        "expires_at": "2026-11-29T06:25:48.978Z"
+      },
+      "is_read": false,
+      "created_at": "2026-11-29T06:20:49.002Z",
+      "updated_at": "2026-11-29T06:20:49.002Z"
     }
   ],
   "subscriptions": [],
@@ -55834,13 +56634,14 @@
       "pincode": "560034",
       "budget": 460,
       "urgency": "standard",
-      "status": "assigned",
-      "current_partner_id": "b-plumb-03",
-      "current_assignment_id": "asg_1795932632928_00b035",
-      "distribution_attempts": 8,
+      "status": "exhausted",
+      "current_partner_id": "b-plumb-06",
+      "current_assignment_id": "asg_1795933233476_8c56d6",
+      "distribution_attempts": 10,
       "created_at": "2026-11-29T05:00:23.427Z",
-      "updated_at": "2026-11-29T06:10:32.938Z",
-      "expires_at": "2026-11-29T06:15:32.928Z"
+      "updated_at": "2026-11-29T06:25:33.787Z",
+      "expires_at": "2026-11-29T06:25:33.476Z",
+      "notes": "Lead was rotated across all 10 eligible partners without acceptance."
     },
     {
       "id": "lead_1795928423473_f685a3ce",
@@ -55857,13 +56658,14 @@
       "pincode": "560034",
       "budget": 470,
       "urgency": "standard",
-      "status": "assigned",
-      "current_partner_id": "b-plumb-04",
-      "current_assignment_id": "asg_1795932632985_1236df",
-      "distribution_attempts": 8,
+      "status": "exhausted",
+      "current_partner_id": "b-plumb-07",
+      "current_assignment_id": "asg_1795933233537_6c59b0",
+      "distribution_attempts": 10,
       "created_at": "2026-11-29T05:00:23.473Z",
-      "updated_at": "2026-11-29T06:10:32.996Z",
-      "expires_at": "2026-11-29T06:15:32.985Z"
+      "updated_at": "2026-11-29T06:25:33.815Z",
+      "expires_at": "2026-11-29T06:25:33.537Z",
+      "notes": "Lead was rotated across all 10 eligible partners without acceptance."
     },
     {
       "id": "lead_1795928423513_65101cf4",
@@ -55880,13 +56682,14 @@
       "pincode": "560034",
       "budget": 480,
       "urgency": "standard",
-      "status": "assigned",
-      "current_partner_id": "b-plumb-05",
-      "current_assignment_id": "asg_1795932633044_6d904b",
-      "distribution_attempts": 8,
+      "status": "exhausted",
+      "current_partner_id": "b-plumb-08",
+      "current_assignment_id": "asg_1795933233600_b50ea2",
+      "distribution_attempts": 10,
       "created_at": "2026-11-29T05:00:23.513Z",
-      "updated_at": "2026-11-29T06:10:33.054Z",
-      "expires_at": "2026-11-29T06:15:33.044Z"
+      "updated_at": "2026-11-29T06:25:33.842Z",
+      "expires_at": "2026-11-29T06:25:33.600Z",
+      "notes": "Lead was rotated across all 10 eligible partners without acceptance."
     },
     {
       "id": "lead_1795928423554_9b0aaac0",
@@ -55903,13 +56706,14 @@
       "pincode": "560034",
       "budget": 490,
       "urgency": "standard",
-      "status": "assigned",
-      "current_partner_id": "b-plumb-06",
-      "current_assignment_id": "asg_1795932633098_71e9a2",
-      "distribution_attempts": 8,
+      "status": "exhausted",
+      "current_partner_id": "b-plumb-09",
+      "current_assignment_id": "asg_1795933233662_9e5e99",
+      "distribution_attempts": 10,
       "created_at": "2026-11-29T05:00:23.554Z",
-      "updated_at": "2026-11-29T06:10:33.108Z",
-      "expires_at": "2026-11-29T06:15:33.098Z"
+      "updated_at": "2026-11-29T06:25:33.868Z",
+      "expires_at": "2026-11-29T06:25:33.662Z",
+      "notes": "Lead was rotated across all 10 eligible partners without acceptance."
     },
     {
       "id": "lead_1795928423592_01699b37",
@@ -55926,13 +56730,14 @@
       "pincode": "560034",
       "budget": 500,
       "urgency": "standard",
-      "status": "assigned",
-      "current_partner_id": "b-plumb-07",
-      "current_assignment_id": "asg_1795932633155_94c584",
-      "distribution_attempts": 8,
+      "status": "exhausted",
+      "current_partner_id": "b-plumb-10",
+      "current_assignment_id": "asg_1795933238490_5144d9",
+      "distribution_attempts": 10,
       "created_at": "2026-11-29T05:00:23.592Z",
-      "updated_at": "2026-11-29T06:10:33.168Z",
-      "expires_at": "2026-11-29T06:15:33.155Z"
+      "updated_at": "2026-11-29T06:25:38.786Z",
+      "expires_at": "2026-11-29T06:25:38.490Z",
+      "notes": "Lead was rotated across all 10 eligible partners without acceptance."
     },
     {
       "id": "lead_1795928423631_930268d1",
@@ -55949,13 +56754,14 @@
       "pincode": "560034",
       "budget": 510,
       "urgency": "standard",
-      "status": "assigned",
-      "current_partner_id": "b-plumb-08",
-      "current_assignment_id": "asg_1795932637821_225c05",
-      "distribution_attempts": 8,
+      "status": "exhausted",
+      "current_partner_id": "b-plumb-01",
+      "current_assignment_id": "asg_1795933238550_c0c451",
+      "distribution_attempts": 10,
       "created_at": "2026-11-29T05:00:23.631Z",
-      "updated_at": "2026-11-29T06:10:37.833Z",
-      "expires_at": "2026-11-29T06:15:37.821Z"
+      "updated_at": "2026-11-29T06:25:38.810Z",
+      "expires_at": "2026-11-29T06:25:38.550Z",
+      "notes": "Lead was rotated across all 10 eligible partners without acceptance."
     },
     {
       "id": "lead_1795928423670_db0c3de7",
@@ -55972,13 +56778,14 @@
       "pincode": "560034",
       "budget": 520,
       "urgency": "standard",
-      "status": "assigned",
-      "current_partner_id": "b-plumb-09",
-      "current_assignment_id": "asg_1795932637879_a9c033",
-      "distribution_attempts": 8,
+      "status": "exhausted",
+      "current_partner_id": "b-plumb-02",
+      "current_assignment_id": "asg_1795933238606_b8e3d5",
+      "distribution_attempts": 10,
       "created_at": "2026-11-29T05:00:23.670Z",
-      "updated_at": "2026-11-29T06:10:37.895Z",
-      "expires_at": "2026-11-29T06:15:37.879Z"
+      "updated_at": "2026-11-29T06:25:38.832Z",
+      "expires_at": "2026-11-29T06:25:38.606Z",
+      "notes": "Lead was rotated across all 10 eligible partners without acceptance."
     },
     {
       "id": "lead_1795928423708_4eef23bb",
@@ -55995,13 +56802,14 @@
       "pincode": "560034",
       "budget": 530,
       "urgency": "standard",
-      "status": "assigned",
-      "current_partner_id": "b-plumb-10",
-      "current_assignment_id": "asg_1795932637943_23f8af",
-      "distribution_attempts": 8,
+      "status": "exhausted",
+      "current_partner_id": "b-plumb-03",
+      "current_assignment_id": "asg_1795933238668_ec9337",
+      "distribution_attempts": 10,
       "created_at": "2026-11-29T05:00:23.708Z",
-      "updated_at": "2026-11-29T06:10:37.955Z",
-      "expires_at": "2026-11-29T06:15:37.943Z"
+      "updated_at": "2026-11-29T06:25:38.858Z",
+      "expires_at": "2026-11-29T06:25:38.668Z",
+      "notes": "Lead was rotated across all 10 eligible partners without acceptance."
     },
     {
       "id": "lead_1795928423749_4f94233c",
@@ -56018,13 +56826,14 @@
       "pincode": "560034",
       "budget": 540,
       "urgency": "standard",
-      "status": "assigned",
-      "current_partner_id": "b-plumb-01",
-      "current_assignment_id": "asg_1795932638007_82ce1c",
-      "distribution_attempts": 8,
+      "status": "exhausted",
+      "current_partner_id": "b-plumb-04",
+      "current_assignment_id": "asg_1795933238729_39331e",
+      "distribution_attempts": 10,
       "created_at": "2026-11-29T05:00:23.749Z",
-      "updated_at": "2026-11-29T06:10:38.018Z",
-      "expires_at": "2026-11-29T06:15:38.007Z"
+      "updated_at": "2026-11-29T06:25:38.883Z",
+      "expires_at": "2026-11-29T06:25:38.729Z",
+      "notes": "Lead was rotated across all 10 eligible partners without acceptance."
     },
     {
       "id": "lead_1795928423788_79247da9",
@@ -56041,13 +56850,14 @@
       "pincode": "560034",
       "budget": 550,
       "urgency": "standard",
-      "status": "assigned",
-      "current_partner_id": "b-plumb-02",
-      "current_assignment_id": "asg_1795932638064_1d4ae2",
-      "distribution_attempts": 8,
+      "status": "exhausted",
+      "current_partner_id": "b-plumb-05",
+      "current_assignment_id": "asg_1795933243497_696884",
+      "distribution_attempts": 10,
       "created_at": "2026-11-29T05:00:23.788Z",
-      "updated_at": "2026-11-29T06:10:38.078Z",
-      "expires_at": "2026-11-29T06:15:38.064Z"
+      "updated_at": "2026-11-29T06:25:43.805Z",
+      "expires_at": "2026-11-29T06:25:43.497Z",
+      "notes": "Lead was rotated across all 10 eligible partners without acceptance."
     },
     {
       "id": "lead_1795928423826_4187a4ee",
@@ -56064,13 +56874,14 @@
       "pincode": "560034",
       "budget": 800,
       "urgency": "standard",
-      "status": "assigned",
-      "current_partner_id": "b-plumb-03",
-      "current_assignment_id": "asg_1795932638125_20bdd3",
-      "distribution_attempts": 8,
+      "status": "exhausted",
+      "current_partner_id": "b-plumb-06",
+      "current_assignment_id": "asg_1795933243559_3ba624",
+      "distribution_attempts": 10,
       "created_at": "2026-11-29T05:00:23.826Z",
-      "updated_at": "2026-11-29T06:10:38.135Z",
-      "expires_at": "2026-11-29T06:15:38.125Z"
+      "updated_at": "2026-11-29T06:25:43.831Z",
+      "expires_at": "2026-11-29T06:25:43.559Z",
+      "notes": "Lead was rotated across all 10 eligible partners without acceptance."
     },
     {
       "id": "lead_1795928423865_889d3070",
@@ -56087,13 +56898,14 @@
       "pincode": "560034",
       "budget": 800,
       "urgency": "standard",
-      "status": "assigned",
-      "current_partner_id": "b-plumb-04",
-      "current_assignment_id": "asg_1795932638201_1bdba9",
-      "distribution_attempts": 8,
+      "status": "exhausted",
+      "current_partner_id": "b-plumb-07",
+      "current_assignment_id": "asg_1795933243621_d91e10",
+      "distribution_attempts": 10,
       "created_at": "2026-11-29T05:00:23.865Z",
-      "updated_at": "2026-11-29T06:10:38.213Z",
-      "expires_at": "2026-11-29T06:15:38.201Z"
+      "updated_at": "2026-11-29T06:25:43.854Z",
+      "expires_at": "2026-11-29T06:25:43.621Z",
+      "notes": "Lead was rotated across all 10 eligible partners without acceptance."
     },
     {
       "id": "lead_1795928423905_12b7b8ba",
@@ -56110,13 +56922,14 @@
       "pincode": "560034",
       "budget": 800,
       "urgency": "standard",
-      "status": "assigned",
-      "current_partner_id": "b-plumb-05",
-      "current_assignment_id": "asg_1795932638262_03f292",
-      "distribution_attempts": 8,
+      "status": "exhausted",
+      "current_partner_id": "b-plumb-08",
+      "current_assignment_id": "asg_1795933243681_b90b93",
+      "distribution_attempts": 10,
       "created_at": "2026-11-29T05:00:23.905Z",
-      "updated_at": "2026-11-29T06:10:38.274Z",
-      "expires_at": "2026-11-29T06:15:38.262Z"
+      "updated_at": "2026-11-29T06:25:43.882Z",
+      "expires_at": "2026-11-29T06:25:43.681Z",
+      "notes": "Lead was rotated across all 10 eligible partners without acceptance."
     },
     {
       "id": "lead_1795928423944_36793235",
@@ -56133,13 +56946,14 @@
       "pincode": "560034",
       "budget": 800,
       "urgency": "standard",
-      "status": "assigned",
-      "current_partner_id": "b-plumb-06",
-      "current_assignment_id": "asg_1795932638325_e07c68",
-      "distribution_attempts": 8,
+      "status": "exhausted",
+      "current_partner_id": "b-plumb-09",
+      "current_assignment_id": "asg_1795933243742_8c07b8",
+      "distribution_attempts": 10,
       "created_at": "2026-11-29T05:00:23.944Z",
-      "updated_at": "2026-11-29T06:10:38.336Z",
-      "expires_at": "2026-11-29T06:15:38.325Z"
+      "updated_at": "2026-11-29T06:25:43.905Z",
+      "expires_at": "2026-11-29T06:25:43.742Z",
+      "notes": "Lead was rotated across all 10 eligible partners without acceptance."
     },
     {
       "id": "lead_1795928423982_b11e66b5",
@@ -56156,13 +56970,14 @@
       "pincode": "560034",
       "budget": 800,
       "urgency": "standard",
-      "status": "assigned",
-      "current_partner_id": "b-plumb-07",
-      "current_assignment_id": "asg_1795932638381_78e0d4",
-      "distribution_attempts": 8,
+      "status": "exhausted",
+      "current_partner_id": "b-plumb-10",
+      "current_assignment_id": "asg_1795933243801_db18df",
+      "distribution_attempts": 10,
       "created_at": "2026-11-29T05:00:23.982Z",
-      "updated_at": "2026-11-29T06:10:38.395Z",
-      "expires_at": "2026-11-29T06:15:38.381Z"
+      "updated_at": "2026-11-29T06:25:48.802Z",
+      "expires_at": "2026-11-29T06:25:43.801Z",
+      "notes": "Lead was rotated across all 10 eligible partners without acceptance."
     },
     {
       "id": "lead_1795928424021_315b7384",
@@ -56179,13 +56994,14 @@
       "pincode": "560034",
       "budget": 800,
       "urgency": "standard",
-      "status": "assigned",
-      "current_partner_id": "b-plumb-08",
-      "current_assignment_id": "asg_1795932642825_7c0218",
-      "distribution_attempts": 8,
+      "status": "exhausted",
+      "current_partner_id": "b-plumb-01",
+      "current_assignment_id": "asg_1795933243864_9c35a8",
+      "distribution_attempts": 10,
       "created_at": "2026-11-29T05:00:24.021Z",
-      "updated_at": "2026-11-29T06:10:42.836Z",
-      "expires_at": "2026-11-29T06:15:42.825Z"
+      "updated_at": "2026-11-29T06:25:48.827Z",
+      "expires_at": "2026-11-29T06:25:43.864Z",
+      "notes": "Lead was rotated across all 10 eligible partners without acceptance."
     },
     {
       "id": "lead_1795928424059_cc243657",
@@ -56202,13 +57018,14 @@
       "pincode": "560034",
       "budget": 800,
       "urgency": "standard",
-      "status": "assigned",
-      "current_partner_id": "b-plumb-09",
-      "current_assignment_id": "asg_1795932642878_d1860f",
-      "distribution_attempts": 8,
+      "status": "exhausted",
+      "current_partner_id": "b-plumb-02",
+      "current_assignment_id": "asg_1795933248491_0302e8",
+      "distribution_attempts": 10,
       "created_at": "2026-11-29T05:00:24.060Z",
-      "updated_at": "2026-11-29T06:10:42.889Z",
-      "expires_at": "2026-11-29T06:15:42.878Z"
+      "updated_at": "2026-11-29T06:25:48.855Z",
+      "expires_at": "2026-11-29T06:25:48.491Z",
+      "notes": "Lead was rotated across all 10 eligible partners without acceptance."
     },
     {
       "id": "lead_1795928424102_0844440b",
@@ -56225,13 +57042,14 @@
       "pincode": "560034",
       "budget": 800,
       "urgency": "standard",
-      "status": "assigned",
-      "current_partner_id": "b-plumb-10",
-      "current_assignment_id": "asg_1795932642934_dcd619",
-      "distribution_attempts": 8,
+      "status": "exhausted",
+      "current_partner_id": "b-plumb-03",
+      "current_assignment_id": "asg_1795933248553_ced533",
+      "distribution_attempts": 10,
       "created_at": "2026-11-29T05:00:24.102Z",
-      "updated_at": "2026-11-29T06:10:42.945Z",
-      "expires_at": "2026-11-29T06:15:42.934Z"
+      "updated_at": "2026-11-29T06:25:48.882Z",
+      "expires_at": "2026-11-29T06:25:48.553Z",
+      "notes": "Lead was rotated across all 10 eligible partners without acceptance."
     },
     {
       "id": "lead_1795928424140_8703d621",
@@ -56248,13 +57066,14 @@
       "pincode": "560034",
       "budget": 800,
       "urgency": "standard",
-      "status": "assigned",
-      "current_partner_id": "b-plumb-01",
-      "current_assignment_id": "asg_1795932642995_c01e7d",
-      "distribution_attempts": 8,
+      "status": "exhausted",
+      "current_partner_id": "b-plumb-04",
+      "current_assignment_id": "asg_1795933248612_e2932b",
+      "distribution_attempts": 10,
       "created_at": "2026-11-29T05:00:24.140Z",
-      "updated_at": "2026-11-29T06:10:43.009Z",
-      "expires_at": "2026-11-29T06:15:42.995Z"
+      "updated_at": "2026-11-29T06:25:48.906Z",
+      "expires_at": "2026-11-29T06:25:48.612Z",
+      "notes": "Lead was rotated across all 10 eligible partners without acceptance."
     },
     {
       "id": "lead_1795928424179_ba316d28",
@@ -56271,13 +57090,14 @@
       "pincode": "560034",
       "budget": 800,
       "urgency": "standard",
-      "status": "assigned",
-      "current_partner_id": "b-plumb-02",
-      "current_assignment_id": "asg_1795932643061_729dce",
-      "distribution_attempts": 8,
+      "status": "exhausted",
+      "current_partner_id": "b-plumb-05",
+      "current_assignment_id": "asg_1795933248672_5fbe72",
+      "distribution_attempts": 10,
       "created_at": "2026-11-29T05:00:24.179Z",
-      "updated_at": "2026-11-29T06:10:43.073Z",
-      "expires_at": "2026-11-29T06:15:43.061Z"
+      "updated_at": "2026-11-29T06:25:48.933Z",
+      "expires_at": "2026-11-29T06:25:48.672Z",
+      "notes": "Lead was rotated across all 10 eligible partners without acceptance."
     },
     {
       "id": "lead_1795928424222_bf00547c",
@@ -56320,13 +57140,14 @@
       "pincode": "560034",
       "budget": 500,
       "urgency": "standard",
-      "status": "assigned",
-      "current_partner_id": "b-plumb-03",
-      "current_assignment_id": "asg_1795932643128_12f801",
-      "distribution_attempts": 8,
+      "status": "exhausted",
+      "current_partner_id": "b-plumb-01",
+      "current_assignment_id": "asg_1795933248733_a58ab2",
+      "distribution_attempts": 10,
       "created_at": "2026-11-29T05:00:24.365Z",
-      "updated_at": "2026-11-29T06:10:43.140Z",
-      "expires_at": "2026-11-29T06:15:43.128Z"
+      "updated_at": "2026-11-29T06:25:48.956Z",
+      "expires_at": "2026-11-29T06:25:48.733Z",
+      "notes": "Lead was rotated across all 10 eligible partners without acceptance."
     },
     {
       "id": "lead_1795928424380_adab3bdb",
@@ -56343,13 +57164,14 @@
       "pincode": "560034",
       "budget": 500,
       "urgency": "standard",
-      "status": "assigned",
-      "current_partner_id": "b-plumb-04",
-      "current_assignment_id": "asg_1795932643193_970eda",
-      "distribution_attempts": 8,
+      "status": "exhausted",
+      "current_partner_id": "b-plumb-02",
+      "current_assignment_id": "asg_1795933248797_52b8c6",
+      "distribution_attempts": 10,
       "created_at": "2026-11-29T05:00:24.380Z",
-      "updated_at": "2026-11-29T06:10:43.205Z",
-      "expires_at": "2026-11-29T06:15:43.193Z"
+      "updated_at": "2026-11-29T06:25:53.804Z",
+      "expires_at": "2026-11-29T06:25:48.797Z",
+      "notes": "Lead was rotated across all 10 eligible partners without acceptance."
     },
     {
       "id": "lead_1795928424388_856d01c8",
@@ -56366,13 +57188,14 @@
       "pincode": "560034",
       "budget": 500,
       "urgency": "standard",
-      "status": "assigned",
-      "current_partner_id": "b-plumb-05",
-      "current_assignment_id": "asg_1795932643257_f12cb6",
-      "distribution_attempts": 8,
+      "status": "exhausted",
+      "current_partner_id": "b-plumb-03",
+      "current_assignment_id": "asg_1795933248856_8072a4",
+      "distribution_attempts": 10,
       "created_at": "2026-11-29T05:00:24.388Z",
-      "updated_at": "2026-11-29T06:10:43.269Z",
-      "expires_at": "2026-11-29T06:15:43.257Z"
+      "updated_at": "2026-11-29T06:25:53.830Z",
+      "expires_at": "2026-11-29T06:25:48.856Z",
+      "notes": "Lead was rotated across all 10 eligible partners without acceptance."
     },
     {
       "id": "lead_1795928424395_1d6c150c",
@@ -56389,13 +57212,14 @@
       "pincode": "560034",
       "budget": 500,
       "urgency": "standard",
-      "status": "assigned",
-      "current_partner_id": "b-plumb-06",
-      "current_assignment_id": "asg_1795932647845_f57b96",
-      "distribution_attempts": 8,
+      "status": "exhausted",
+      "current_partner_id": "b-plumb-04",
+      "current_assignment_id": "asg_1795933248916_e78e23",
+      "distribution_attempts": 10,
       "created_at": "2026-11-29T05:00:24.395Z",
-      "updated_at": "2026-11-29T06:10:47.857Z",
-      "expires_at": "2026-11-29T06:15:47.845Z"
+      "updated_at": "2026-11-29T06:25:53.855Z",
+      "expires_at": "2026-11-29T06:25:48.916Z",
+      "notes": "Lead was rotated across all 10 eligible partners without acceptance."
     },
     {
       "id": "lead_1795928424403_ccb3a404",
@@ -56412,13 +57236,14 @@
       "pincode": "560034",
       "budget": 500,
       "urgency": "standard",
-      "status": "assigned",
-      "current_partner_id": "b-plumb-07",
-      "current_assignment_id": "asg_1795932647909_55d7e2",
-      "distribution_attempts": 8,
+      "status": "exhausted",
+      "current_partner_id": "b-plumb-05",
+      "current_assignment_id": "asg_1795933248978_99942c",
+      "distribution_attempts": 10,
       "created_at": "2026-11-29T05:00:24.403Z",
-      "updated_at": "2026-11-29T06:10:47.922Z",
-      "expires_at": "2026-11-29T06:15:47.909Z"
+      "updated_at": "2026-11-29T06:25:53.879Z",
+      "expires_at": "2026-11-29T06:25:48.978Z",
+      "notes": "Lead was rotated across all 10 eligible partners without acceptance."
     }
   ],
   "lead_assignments": [
@@ -60150,11 +60975,12 @@
       "partner_phone": "+91 98450 10003",
       "assigned_at": "2026-11-29T06:10:32.928Z",
       "expires_at": "2026-11-29T06:15:32.928Z",
-      "status": "active",
+      "status": "expired",
       "response_time_seconds": null,
       "rejection_reason": null,
       "created_at": "2026-11-29T06:10:32.928Z",
-      "updated_at": "2026-11-29T06:10:32.928Z"
+      "updated_at": "2026-11-29T06:15:33.137Z",
+      "responded_at": "2026-11-29T06:15:33.137Z"
     },
     {
       "id": "asg_1795932632985_1236df",
@@ -60164,11 +60990,12 @@
       "partner_phone": "+91 98450 10004",
       "assigned_at": "2026-11-29T06:10:32.985Z",
       "expires_at": "2026-11-29T06:15:32.985Z",
-      "status": "active",
+      "status": "expired",
       "response_time_seconds": null,
       "rejection_reason": null,
       "created_at": "2026-11-29T06:10:32.985Z",
-      "updated_at": "2026-11-29T06:10:32.985Z"
+      "updated_at": "2026-11-29T06:15:33.220Z",
+      "responded_at": "2026-11-29T06:15:33.137Z"
     },
     {
       "id": "asg_1795932633044_6d904b",
@@ -60178,11 +61005,12 @@
       "partner_phone": "+91 98450 10005",
       "assigned_at": "2026-11-29T06:10:33.044Z",
       "expires_at": "2026-11-29T06:15:33.044Z",
-      "status": "active",
+      "status": "expired",
       "response_time_seconds": null,
       "rejection_reason": null,
       "created_at": "2026-11-29T06:10:33.044Z",
-      "updated_at": "2026-11-29T06:10:33.044Z"
+      "updated_at": "2026-11-29T06:15:33.296Z",
+      "responded_at": "2026-11-29T06:15:33.137Z"
     },
     {
       "id": "asg_1795932633098_71e9a2",
@@ -60192,11 +61020,12 @@
       "partner_phone": "+91 98450 10006",
       "assigned_at": "2026-11-29T06:10:33.098Z",
       "expires_at": "2026-11-29T06:15:33.098Z",
-      "status": "active",
+      "status": "expired",
       "response_time_seconds": null,
       "rejection_reason": null,
       "created_at": "2026-11-29T06:10:33.098Z",
-      "updated_at": "2026-11-29T06:10:33.098Z"
+      "updated_at": "2026-11-29T06:15:33.370Z",
+      "responded_at": "2026-11-29T06:15:33.137Z"
     },
     {
       "id": "asg_1795932633155_94c584",
@@ -60206,11 +61035,12 @@
       "partner_phone": "+91 98450 10007",
       "assigned_at": "2026-11-29T06:10:33.155Z",
       "expires_at": "2026-11-29T06:15:33.155Z",
-      "status": "active",
+      "status": "expired",
       "response_time_seconds": null,
       "rejection_reason": null,
       "created_at": "2026-11-29T06:10:33.155Z",
-      "updated_at": "2026-11-29T06:10:33.155Z"
+      "updated_at": "2026-11-29T06:15:38.152Z",
+      "responded_at": "2026-11-29T06:15:38.152Z"
     },
     {
       "id": "asg_1795932637821_225c05",
@@ -60220,11 +61050,12 @@
       "partner_phone": "+91 98450 10008",
       "assigned_at": "2026-11-29T06:10:37.821Z",
       "expires_at": "2026-11-29T06:15:37.821Z",
-      "status": "active",
+      "status": "expired",
       "response_time_seconds": null,
       "rejection_reason": null,
       "created_at": "2026-11-29T06:10:37.821Z",
-      "updated_at": "2026-11-29T06:10:37.821Z"
+      "updated_at": "2026-11-29T06:15:38.215Z",
+      "responded_at": "2026-11-29T06:15:38.152Z"
     },
     {
       "id": "asg_1795932637879_a9c033",
@@ -60234,11 +61065,12 @@
       "partner_phone": "+91 98450 10009",
       "assigned_at": "2026-11-29T06:10:37.879Z",
       "expires_at": "2026-11-29T06:15:37.879Z",
-      "status": "active",
+      "status": "expired",
       "response_time_seconds": null,
       "rejection_reason": null,
       "created_at": "2026-11-29T06:10:37.879Z",
-      "updated_at": "2026-11-29T06:10:37.879Z"
+      "updated_at": "2026-11-29T06:15:38.279Z",
+      "responded_at": "2026-11-29T06:15:38.152Z"
     },
     {
       "id": "asg_1795932637943_23f8af",
@@ -60248,11 +61080,12 @@
       "partner_phone": "+91 98450 10010",
       "assigned_at": "2026-11-29T06:10:37.943Z",
       "expires_at": "2026-11-29T06:15:37.943Z",
-      "status": "active",
+      "status": "expired",
       "response_time_seconds": null,
       "rejection_reason": null,
       "created_at": "2026-11-29T06:10:37.943Z",
-      "updated_at": "2026-11-29T06:10:37.943Z"
+      "updated_at": "2026-11-29T06:15:38.344Z",
+      "responded_at": "2026-11-29T06:15:38.152Z"
     },
     {
       "id": "asg_1795932638007_82ce1c",
@@ -60262,11 +61095,12 @@
       "partner_phone": "+91 98450 10001",
       "assigned_at": "2026-11-29T06:10:38.007Z",
       "expires_at": "2026-11-29T06:15:38.007Z",
-      "status": "active",
+      "status": "expired",
       "response_time_seconds": null,
       "rejection_reason": null,
       "created_at": "2026-11-29T06:10:38.007Z",
-      "updated_at": "2026-11-29T06:10:38.007Z"
+      "updated_at": "2026-11-29T06:15:38.409Z",
+      "responded_at": "2026-11-29T06:15:38.152Z"
     },
     {
       "id": "asg_1795932638064_1d4ae2",
@@ -60276,11 +61110,12 @@
       "partner_phone": "+91 98450 10002",
       "assigned_at": "2026-11-29T06:10:38.064Z",
       "expires_at": "2026-11-29T06:15:38.064Z",
-      "status": "active",
+      "status": "expired",
       "response_time_seconds": null,
       "rejection_reason": null,
       "created_at": "2026-11-29T06:10:38.064Z",
-      "updated_at": "2026-11-29T06:10:38.064Z"
+      "updated_at": "2026-11-29T06:15:38.474Z",
+      "responded_at": "2026-11-29T06:15:38.152Z"
     },
     {
       "id": "asg_1795932638125_20bdd3",
@@ -60290,11 +61125,12 @@
       "partner_phone": "+91 98450 10003",
       "assigned_at": "2026-11-29T06:10:38.125Z",
       "expires_at": "2026-11-29T06:15:38.125Z",
-      "status": "active",
+      "status": "expired",
       "response_time_seconds": null,
       "rejection_reason": null,
       "created_at": "2026-11-29T06:10:38.125Z",
-      "updated_at": "2026-11-29T06:10:38.125Z"
+      "updated_at": "2026-11-29T06:15:38.538Z",
+      "responded_at": "2026-11-29T06:15:38.152Z"
     },
     {
       "id": "asg_1795932638201_1bdba9",
@@ -60304,11 +61140,12 @@
       "partner_phone": "+91 98450 10004",
       "assigned_at": "2026-11-29T06:10:38.201Z",
       "expires_at": "2026-11-29T06:15:38.201Z",
-      "status": "active",
+      "status": "expired",
       "response_time_seconds": null,
       "rejection_reason": null,
       "created_at": "2026-11-29T06:10:38.201Z",
-      "updated_at": "2026-11-29T06:10:38.201Z"
+      "updated_at": "2026-11-29T06:15:43.152Z",
+      "responded_at": "2026-11-29T06:15:43.152Z"
     },
     {
       "id": "asg_1795932638262_03f292",
@@ -60318,11 +61155,12 @@
       "partner_phone": "+91 98450 10005",
       "assigned_at": "2026-11-29T06:10:38.262Z",
       "expires_at": "2026-11-29T06:15:38.262Z",
-      "status": "active",
+      "status": "expired",
       "response_time_seconds": null,
       "rejection_reason": null,
       "created_at": "2026-11-29T06:10:38.262Z",
-      "updated_at": "2026-11-29T06:10:38.262Z"
+      "updated_at": "2026-11-29T06:15:43.216Z",
+      "responded_at": "2026-11-29T06:15:43.152Z"
     },
     {
       "id": "asg_1795932638325_e07c68",
@@ -60332,11 +61170,12 @@
       "partner_phone": "+91 98450 10006",
       "assigned_at": "2026-11-29T06:10:38.325Z",
       "expires_at": "2026-11-29T06:15:38.325Z",
-      "status": "active",
+      "status": "expired",
       "response_time_seconds": null,
       "rejection_reason": null,
       "created_at": "2026-11-29T06:10:38.325Z",
-      "updated_at": "2026-11-29T06:10:38.325Z"
+      "updated_at": "2026-11-29T06:15:43.279Z",
+      "responded_at": "2026-11-29T06:15:43.152Z"
     },
     {
       "id": "asg_1795932638381_78e0d4",
@@ -60346,11 +61185,12 @@
       "partner_phone": "+91 98450 10007",
       "assigned_at": "2026-11-29T06:10:38.381Z",
       "expires_at": "2026-11-29T06:15:38.381Z",
-      "status": "active",
+      "status": "expired",
       "response_time_seconds": null,
       "rejection_reason": null,
       "created_at": "2026-11-29T06:10:38.381Z",
-      "updated_at": "2026-11-29T06:10:38.381Z"
+      "updated_at": "2026-11-29T06:15:43.345Z",
+      "responded_at": "2026-11-29T06:15:43.152Z"
     },
     {
       "id": "asg_1795932642825_7c0218",
@@ -60360,11 +61200,12 @@
       "partner_phone": "+91 98450 10008",
       "assigned_at": "2026-11-29T06:10:42.825Z",
       "expires_at": "2026-11-29T06:15:42.825Z",
-      "status": "active",
+      "status": "expired",
       "response_time_seconds": null,
       "rejection_reason": null,
       "created_at": "2026-11-29T06:10:42.825Z",
-      "updated_at": "2026-11-29T06:10:42.825Z"
+      "updated_at": "2026-11-29T06:15:43.409Z",
+      "responded_at": "2026-11-29T06:15:43.152Z"
     },
     {
       "id": "asg_1795932642878_d1860f",
@@ -60374,11 +61215,12 @@
       "partner_phone": "+91 98450 10009",
       "assigned_at": "2026-11-29T06:10:42.878Z",
       "expires_at": "2026-11-29T06:15:42.878Z",
-      "status": "active",
+      "status": "expired",
       "response_time_seconds": null,
       "rejection_reason": null,
       "created_at": "2026-11-29T06:10:42.878Z",
-      "updated_at": "2026-11-29T06:10:42.878Z"
+      "updated_at": "2026-11-29T06:15:43.476Z",
+      "responded_at": "2026-11-29T06:15:43.152Z"
     },
     {
       "id": "asg_1795932642934_dcd619",
@@ -60388,11 +61230,12 @@
       "partner_phone": "+91 98450 10010",
       "assigned_at": "2026-11-29T06:10:42.934Z",
       "expires_at": "2026-11-29T06:15:42.934Z",
-      "status": "active",
+      "status": "expired",
       "response_time_seconds": null,
       "rejection_reason": null,
       "created_at": "2026-11-29T06:10:42.934Z",
-      "updated_at": "2026-11-29T06:10:42.934Z"
+      "updated_at": "2026-11-29T06:15:43.544Z",
+      "responded_at": "2026-11-29T06:15:43.152Z"
     },
     {
       "id": "asg_1795932642995_c01e7d",
@@ -60402,11 +61245,12 @@
       "partner_phone": "+91 98450 10001",
       "assigned_at": "2026-11-29T06:10:42.995Z",
       "expires_at": "2026-11-29T06:15:42.995Z",
-      "status": "active",
+      "status": "expired",
       "response_time_seconds": null,
       "rejection_reason": null,
       "created_at": "2026-11-29T06:10:42.995Z",
-      "updated_at": "2026-11-29T06:10:42.995Z"
+      "updated_at": "2026-11-29T06:15:43.610Z",
+      "responded_at": "2026-11-29T06:15:43.152Z"
     },
     {
       "id": "asg_1795932643061_729dce",
@@ -60416,11 +61260,12 @@
       "partner_phone": "+91 98450 10002",
       "assigned_at": "2026-11-29T06:10:43.061Z",
       "expires_at": "2026-11-29T06:15:43.061Z",
-      "status": "active",
+      "status": "expired",
       "response_time_seconds": null,
       "rejection_reason": null,
       "created_at": "2026-11-29T06:10:43.061Z",
-      "updated_at": "2026-11-29T06:10:43.061Z"
+      "updated_at": "2026-11-29T06:15:43.680Z",
+      "responded_at": "2026-11-29T06:15:43.152Z"
     },
     {
       "id": "asg_1795932643128_12f801",
@@ -60430,11 +61275,12 @@
       "partner_phone": "+91 98450 10003",
       "assigned_at": "2026-11-29T06:10:43.128Z",
       "expires_at": "2026-11-29T06:15:43.128Z",
-      "status": "active",
+      "status": "expired",
       "response_time_seconds": null,
       "rejection_reason": null,
       "created_at": "2026-11-29T06:10:43.128Z",
-      "updated_at": "2026-11-29T06:10:43.128Z"
+      "updated_at": "2026-11-29T06:15:43.750Z",
+      "responded_at": "2026-11-29T06:15:43.152Z"
     },
     {
       "id": "asg_1795932643193_970eda",
@@ -60444,11 +61290,12 @@
       "partner_phone": "+91 98450 10004",
       "assigned_at": "2026-11-29T06:10:43.193Z",
       "expires_at": "2026-11-29T06:15:43.193Z",
-      "status": "active",
+      "status": "expired",
       "response_time_seconds": null,
       "rejection_reason": null,
       "created_at": "2026-11-29T06:10:43.193Z",
-      "updated_at": "2026-11-29T06:10:43.193Z"
+      "updated_at": "2026-11-29T06:15:48.152Z",
+      "responded_at": "2026-11-29T06:15:48.152Z"
     },
     {
       "id": "asg_1795932643257_f12cb6",
@@ -60458,11 +61305,12 @@
       "partner_phone": "+91 98450 10005",
       "assigned_at": "2026-11-29T06:10:43.257Z",
       "expires_at": "2026-11-29T06:15:43.257Z",
-      "status": "active",
+      "status": "expired",
       "response_time_seconds": null,
       "rejection_reason": null,
       "created_at": "2026-11-29T06:10:43.257Z",
-      "updated_at": "2026-11-29T06:10:43.257Z"
+      "updated_at": "2026-11-29T06:15:48.217Z",
+      "responded_at": "2026-11-29T06:15:48.152Z"
     },
     {
       "id": "asg_1795932647845_f57b96",
@@ -60472,11 +61320,12 @@
       "partner_phone": "+91 98450 10006",
       "assigned_at": "2026-11-29T06:10:47.845Z",
       "expires_at": "2026-11-29T06:15:47.845Z",
-      "status": "active",
+      "status": "expired",
       "response_time_seconds": null,
       "rejection_reason": null,
       "created_at": "2026-11-29T06:10:47.845Z",
-      "updated_at": "2026-11-29T06:10:47.845Z"
+      "updated_at": "2026-11-29T06:15:48.283Z",
+      "responded_at": "2026-11-29T06:15:48.152Z"
     },
     {
       "id": "asg_1795932647909_55d7e2",
@@ -60486,11 +61335,762 @@
       "partner_phone": "+91 98450 10007",
       "assigned_at": "2026-11-29T06:10:47.909Z",
       "expires_at": "2026-11-29T06:15:47.909Z",
-      "status": "active",
+      "status": "expired",
       "response_time_seconds": null,
       "rejection_reason": null,
       "created_at": "2026-11-29T06:10:47.909Z",
-      "updated_at": "2026-11-29T06:10:47.909Z"
+      "updated_at": "2026-11-29T06:15:48.349Z",
+      "responded_at": "2026-11-29T06:15:48.152Z"
+    },
+    {
+      "id": "asg_1795932933174_44b979",
+      "lead_id": "lead_1795928423427_6bb5e32d",
+      "partner_id": "b-plumb-08",
+      "partner_name": "Plumber 8 - AquaFlow Pro 8",
+      "partner_phone": "+91 98450 10008",
+      "assigned_at": "2026-11-29T06:15:33.174Z",
+      "expires_at": "2026-11-29T06:20:33.174Z",
+      "status": "expired",
+      "response_time_seconds": null,
+      "rejection_reason": null,
+      "created_at": "2026-11-29T06:15:33.174Z",
+      "updated_at": "2026-11-29T06:20:33.452Z",
+      "responded_at": "2026-11-29T06:20:33.451Z"
+    },
+    {
+      "id": "asg_1795932933249_b7f246",
+      "lead_id": "lead_1795928423473_f685a3ce",
+      "partner_id": "b-plumb-09",
+      "partner_name": "Plumber 9 - AquaFlow Pro 9",
+      "partner_phone": "+91 98450 10009",
+      "assigned_at": "2026-11-29T06:15:33.249Z",
+      "expires_at": "2026-11-29T06:20:33.249Z",
+      "status": "expired",
+      "response_time_seconds": null,
+      "rejection_reason": null,
+      "created_at": "2026-11-29T06:15:33.249Z",
+      "updated_at": "2026-11-29T06:20:33.513Z",
+      "responded_at": "2026-11-29T06:20:33.451Z"
+    },
+    {
+      "id": "asg_1795932933330_ce86e3",
+      "lead_id": "lead_1795928423513_65101cf4",
+      "partner_id": "b-plumb-10",
+      "partner_name": "Plumber 10 - AquaFlow Pro 10",
+      "partner_phone": "+91 98450 10010",
+      "assigned_at": "2026-11-29T06:15:33.330Z",
+      "expires_at": "2026-11-29T06:20:33.330Z",
+      "status": "expired",
+      "response_time_seconds": null,
+      "rejection_reason": null,
+      "created_at": "2026-11-29T06:15:33.330Z",
+      "updated_at": "2026-11-29T06:20:33.576Z",
+      "responded_at": "2026-11-29T06:20:33.451Z"
+    },
+    {
+      "id": "asg_1795932933398_c4693a",
+      "lead_id": "lead_1795928423554_9b0aaac0",
+      "partner_id": "b-plumb-01",
+      "partner_name": "Plumber 1 - AquaFlow Pro 1",
+      "partner_phone": "+91 98450 10001",
+      "assigned_at": "2026-11-29T06:15:33.398Z",
+      "expires_at": "2026-11-29T06:20:33.398Z",
+      "status": "expired",
+      "response_time_seconds": null,
+      "rejection_reason": null,
+      "created_at": "2026-11-29T06:15:33.398Z",
+      "updated_at": "2026-11-29T06:20:33.637Z",
+      "responded_at": "2026-11-29T06:20:33.451Z"
+    },
+    {
+      "id": "asg_1795932938178_748b9d",
+      "lead_id": "lead_1795928423592_01699b37",
+      "partner_id": "b-plumb-02",
+      "partner_name": "Plumber 2 - AquaFlow Pro 2",
+      "partner_phone": "+91 98450 10002",
+      "assigned_at": "2026-11-29T06:15:38.178Z",
+      "expires_at": "2026-11-29T06:20:38.178Z",
+      "status": "expired",
+      "response_time_seconds": null,
+      "rejection_reason": null,
+      "created_at": "2026-11-29T06:15:38.178Z",
+      "updated_at": "2026-11-29T06:20:38.467Z",
+      "responded_at": "2026-11-29T06:20:38.466Z"
+    },
+    {
+      "id": "asg_1795932938240_5b2fe6",
+      "lead_id": "lead_1795928423631_930268d1",
+      "partner_id": "b-plumb-03",
+      "partner_name": "Plumber 3 - AquaFlow Pro 3",
+      "partner_phone": "+91 98450 10003",
+      "assigned_at": "2026-11-29T06:15:38.240Z",
+      "expires_at": "2026-11-29T06:20:38.240Z",
+      "status": "expired",
+      "response_time_seconds": null,
+      "rejection_reason": null,
+      "created_at": "2026-11-29T06:15:38.240Z",
+      "updated_at": "2026-11-29T06:20:38.526Z",
+      "responded_at": "2026-11-29T06:20:38.466Z"
+    },
+    {
+      "id": "asg_1795932938302_7c0652",
+      "lead_id": "lead_1795928423670_db0c3de7",
+      "partner_id": "b-plumb-04",
+      "partner_name": "Plumber 4 - AquaFlow Pro 4",
+      "partner_phone": "+91 98450 10004",
+      "assigned_at": "2026-11-29T06:15:38.302Z",
+      "expires_at": "2026-11-29T06:20:38.302Z",
+      "status": "expired",
+      "response_time_seconds": null,
+      "rejection_reason": null,
+      "created_at": "2026-11-29T06:15:38.302Z",
+      "updated_at": "2026-11-29T06:20:38.586Z",
+      "responded_at": "2026-11-29T06:20:38.466Z"
+    },
+    {
+      "id": "asg_1795932938369_959256",
+      "lead_id": "lead_1795928423708_4eef23bb",
+      "partner_id": "b-plumb-05",
+      "partner_name": "Plumber 5 - AquaFlow Pro 5",
+      "partner_phone": "+91 98450 10005",
+      "assigned_at": "2026-11-29T06:15:38.369Z",
+      "expires_at": "2026-11-29T06:20:38.369Z",
+      "status": "expired",
+      "response_time_seconds": null,
+      "rejection_reason": null,
+      "created_at": "2026-11-29T06:15:38.369Z",
+      "updated_at": "2026-11-29T06:20:38.644Z",
+      "responded_at": "2026-11-29T06:20:38.466Z"
+    },
+    {
+      "id": "asg_1795932938434_10f6c2",
+      "lead_id": "lead_1795928423749_4f94233c",
+      "partner_id": "b-plumb-06",
+      "partner_name": "Plumber 6 - AquaFlow Pro 6",
+      "partner_phone": "+91 98450 10006",
+      "assigned_at": "2026-11-29T06:15:38.434Z",
+      "expires_at": "2026-11-29T06:20:38.434Z",
+      "status": "expired",
+      "response_time_seconds": null,
+      "rejection_reason": null,
+      "created_at": "2026-11-29T06:15:38.434Z",
+      "updated_at": "2026-11-29T06:20:38.704Z",
+      "responded_at": "2026-11-29T06:20:38.466Z"
+    },
+    {
+      "id": "asg_1795932938499_ca5ff7",
+      "lead_id": "lead_1795928423788_79247da9",
+      "partner_id": "b-plumb-07",
+      "partner_name": "Plumber 7 - AquaFlow Pro 7",
+      "partner_phone": "+91 98450 10007",
+      "assigned_at": "2026-11-29T06:15:38.499Z",
+      "expires_at": "2026-11-29T06:20:38.499Z",
+      "status": "expired",
+      "response_time_seconds": null,
+      "rejection_reason": null,
+      "created_at": "2026-11-29T06:15:38.499Z",
+      "updated_at": "2026-11-29T06:20:43.467Z",
+      "responded_at": "2026-11-29T06:20:43.467Z"
+    },
+    {
+      "id": "asg_1795932938566_5ca29c",
+      "lead_id": "lead_1795928423826_4187a4ee",
+      "partner_id": "b-plumb-08",
+      "partner_name": "Plumber 8 - AquaFlow Pro 8",
+      "partner_phone": "+91 98450 10008",
+      "assigned_at": "2026-11-29T06:15:38.566Z",
+      "expires_at": "2026-11-29T06:20:38.566Z",
+      "status": "expired",
+      "response_time_seconds": null,
+      "rejection_reason": null,
+      "created_at": "2026-11-29T06:15:38.566Z",
+      "updated_at": "2026-11-29T06:20:43.535Z",
+      "responded_at": "2026-11-29T06:20:43.467Z"
+    },
+    {
+      "id": "asg_1795932943179_81f751",
+      "lead_id": "lead_1795928423865_889d3070",
+      "partner_id": "b-plumb-09",
+      "partner_name": "Plumber 9 - AquaFlow Pro 9",
+      "partner_phone": "+91 98450 10009",
+      "assigned_at": "2026-11-29T06:15:43.179Z",
+      "expires_at": "2026-11-29T06:20:43.179Z",
+      "status": "expired",
+      "response_time_seconds": null,
+      "rejection_reason": null,
+      "created_at": "2026-11-29T06:15:43.179Z",
+      "updated_at": "2026-11-29T06:20:43.597Z",
+      "responded_at": "2026-11-29T06:20:43.467Z"
+    },
+    {
+      "id": "asg_1795932943243_7d9aca",
+      "lead_id": "lead_1795928423905_12b7b8ba",
+      "partner_id": "b-plumb-10",
+      "partner_name": "Plumber 10 - AquaFlow Pro 10",
+      "partner_phone": "+91 98450 10010",
+      "assigned_at": "2026-11-29T06:15:43.243Z",
+      "expires_at": "2026-11-29T06:20:43.243Z",
+      "status": "expired",
+      "response_time_seconds": null,
+      "rejection_reason": null,
+      "created_at": "2026-11-29T06:15:43.243Z",
+      "updated_at": "2026-11-29T06:20:43.657Z",
+      "responded_at": "2026-11-29T06:20:43.467Z"
+    },
+    {
+      "id": "asg_1795932943303_9ddf86",
+      "lead_id": "lead_1795928423944_36793235",
+      "partner_id": "b-plumb-01",
+      "partner_name": "Plumber 1 - AquaFlow Pro 1",
+      "partner_phone": "+91 98450 10001",
+      "assigned_at": "2026-11-29T06:15:43.303Z",
+      "expires_at": "2026-11-29T06:20:43.303Z",
+      "status": "expired",
+      "response_time_seconds": null,
+      "rejection_reason": null,
+      "created_at": "2026-11-29T06:15:43.303Z",
+      "updated_at": "2026-11-29T06:20:43.717Z",
+      "responded_at": "2026-11-29T06:20:43.467Z"
+    },
+    {
+      "id": "asg_1795932943370_b087b2",
+      "lead_id": "lead_1795928423982_b11e66b5",
+      "partner_id": "b-plumb-02",
+      "partner_name": "Plumber 2 - AquaFlow Pro 2",
+      "partner_phone": "+91 98450 10002",
+      "assigned_at": "2026-11-29T06:15:43.370Z",
+      "expires_at": "2026-11-29T06:20:43.370Z",
+      "status": "expired",
+      "response_time_seconds": null,
+      "rejection_reason": null,
+      "created_at": "2026-11-29T06:15:43.370Z",
+      "updated_at": "2026-11-29T06:20:43.777Z",
+      "responded_at": "2026-11-29T06:20:43.467Z"
+    },
+    {
+      "id": "asg_1795932943435_e5a888",
+      "lead_id": "lead_1795928424021_315b7384",
+      "partner_id": "b-plumb-03",
+      "partner_name": "Plumber 3 - AquaFlow Pro 3",
+      "partner_phone": "+91 98450 10003",
+      "assigned_at": "2026-11-29T06:15:43.435Z",
+      "expires_at": "2026-11-29T06:20:43.435Z",
+      "status": "expired",
+      "response_time_seconds": null,
+      "rejection_reason": null,
+      "created_at": "2026-11-29T06:15:43.435Z",
+      "updated_at": "2026-11-29T06:20:43.839Z",
+      "responded_at": "2026-11-29T06:20:43.467Z"
+    },
+    {
+      "id": "asg_1795932943500_55c366",
+      "lead_id": "lead_1795928424059_cc243657",
+      "partner_id": "b-plumb-04",
+      "partner_name": "Plumber 4 - AquaFlow Pro 4",
+      "partner_phone": "+91 98450 10004",
+      "assigned_at": "2026-11-29T06:15:43.500Z",
+      "expires_at": "2026-11-29T06:20:43.500Z",
+      "status": "expired",
+      "response_time_seconds": null,
+      "rejection_reason": null,
+      "created_at": "2026-11-29T06:15:43.500Z",
+      "updated_at": "2026-11-29T06:20:48.468Z",
+      "responded_at": "2026-11-29T06:20:48.468Z"
+    },
+    {
+      "id": "asg_1795932943569_76c493",
+      "lead_id": "lead_1795928424102_0844440b",
+      "partner_id": "b-plumb-05",
+      "partner_name": "Plumber 5 - AquaFlow Pro 5",
+      "partner_phone": "+91 98450 10005",
+      "assigned_at": "2026-11-29T06:15:43.569Z",
+      "expires_at": "2026-11-29T06:20:43.569Z",
+      "status": "expired",
+      "response_time_seconds": null,
+      "rejection_reason": null,
+      "created_at": "2026-11-29T06:15:43.569Z",
+      "updated_at": "2026-11-29T06:20:48.528Z",
+      "responded_at": "2026-11-29T06:20:48.468Z"
+    },
+    {
+      "id": "asg_1795932943638_668b9e",
+      "lead_id": "lead_1795928424140_8703d621",
+      "partner_id": "b-plumb-06",
+      "partner_name": "Plumber 6 - AquaFlow Pro 6",
+      "partner_phone": "+91 98450 10006",
+      "assigned_at": "2026-11-29T06:15:43.638Z",
+      "expires_at": "2026-11-29T06:20:43.638Z",
+      "status": "expired",
+      "response_time_seconds": null,
+      "rejection_reason": null,
+      "created_at": "2026-11-29T06:15:43.638Z",
+      "updated_at": "2026-11-29T06:20:48.588Z",
+      "responded_at": "2026-11-29T06:20:48.468Z"
+    },
+    {
+      "id": "asg_1795932943707_75a95a",
+      "lead_id": "lead_1795928424179_ba316d28",
+      "partner_id": "b-plumb-07",
+      "partner_name": "Plumber 7 - AquaFlow Pro 7",
+      "partner_phone": "+91 98450 10007",
+      "assigned_at": "2026-11-29T06:15:43.707Z",
+      "expires_at": "2026-11-29T06:20:43.707Z",
+      "status": "expired",
+      "response_time_seconds": null,
+      "rejection_reason": null,
+      "created_at": "2026-11-29T06:15:43.707Z",
+      "updated_at": "2026-11-29T06:20:48.649Z",
+      "responded_at": "2026-11-29T06:20:48.468Z"
+    },
+    {
+      "id": "asg_1795932943787_d08d8c",
+      "lead_id": "lead_1795928424365_8f0bc8ad",
+      "partner_id": "b-plumb-08",
+      "partner_name": "Plumber 8 - AquaFlow Pro 8",
+      "partner_phone": "+91 98450 10008",
+      "assigned_at": "2026-11-29T06:15:43.787Z",
+      "expires_at": "2026-11-29T06:20:43.787Z",
+      "status": "expired",
+      "response_time_seconds": null,
+      "rejection_reason": null,
+      "created_at": "2026-11-29T06:15:43.788Z",
+      "updated_at": "2026-11-29T06:20:48.709Z",
+      "responded_at": "2026-11-29T06:20:48.468Z"
+    },
+    {
+      "id": "asg_1795932948179_4c815b",
+      "lead_id": "lead_1795928424380_adab3bdb",
+      "partner_id": "b-plumb-09",
+      "partner_name": "Plumber 9 - AquaFlow Pro 9",
+      "partner_phone": "+91 98450 10009",
+      "assigned_at": "2026-11-29T06:15:48.179Z",
+      "expires_at": "2026-11-29T06:20:48.179Z",
+      "status": "expired",
+      "response_time_seconds": null,
+      "rejection_reason": null,
+      "created_at": "2026-11-29T06:15:48.179Z",
+      "updated_at": "2026-11-29T06:20:48.771Z",
+      "responded_at": "2026-11-29T06:20:48.468Z"
+    },
+    {
+      "id": "asg_1795932948244_1433ad",
+      "lead_id": "lead_1795928424388_856d01c8",
+      "partner_id": "b-plumb-10",
+      "partner_name": "Plumber 10 - AquaFlow Pro 10",
+      "partner_phone": "+91 98450 10010",
+      "assigned_at": "2026-11-29T06:15:48.244Z",
+      "expires_at": "2026-11-29T06:20:48.244Z",
+      "status": "expired",
+      "response_time_seconds": null,
+      "rejection_reason": null,
+      "created_at": "2026-11-29T06:15:48.244Z",
+      "updated_at": "2026-11-29T06:20:48.834Z",
+      "responded_at": "2026-11-29T06:20:48.468Z"
+    },
+    {
+      "id": "asg_1795932948309_9ac7b7",
+      "lead_id": "lead_1795928424395_1d6c150c",
+      "partner_id": "b-plumb-01",
+      "partner_name": "Plumber 1 - AquaFlow Pro 1",
+      "partner_phone": "+91 98450 10001",
+      "assigned_at": "2026-11-29T06:15:48.309Z",
+      "expires_at": "2026-11-29T06:20:48.309Z",
+      "status": "expired",
+      "response_time_seconds": null,
+      "rejection_reason": null,
+      "created_at": "2026-11-29T06:15:48.309Z",
+      "updated_at": "2026-11-29T06:20:48.892Z",
+      "responded_at": "2026-11-29T06:20:48.468Z"
+    },
+    {
+      "id": "asg_1795932948375_882ce3",
+      "lead_id": "lead_1795928424403_ccb3a404",
+      "partner_id": "b-plumb-02",
+      "partner_name": "Plumber 2 - AquaFlow Pro 2",
+      "partner_phone": "+91 98450 10002",
+      "assigned_at": "2026-11-29T06:15:48.375Z",
+      "expires_at": "2026-11-29T06:20:48.375Z",
+      "status": "expired",
+      "response_time_seconds": null,
+      "rejection_reason": null,
+      "created_at": "2026-11-29T06:15:48.375Z",
+      "updated_at": "2026-11-29T06:20:48.953Z",
+      "responded_at": "2026-11-29T06:20:48.468Z"
+    },
+    {
+      "id": "asg_1795933233476_8c56d6",
+      "lead_id": "lead_1795928423427_6bb5e32d",
+      "partner_id": "b-plumb-06",
+      "partner_name": "Plumber 6 - AquaFlow Pro 6",
+      "partner_phone": "+91 98450 10006",
+      "assigned_at": "2026-11-29T06:20:33.476Z",
+      "expires_at": "2026-11-29T06:25:33.476Z",
+      "status": "expired",
+      "response_time_seconds": null,
+      "rejection_reason": null,
+      "created_at": "2026-11-29T06:20:33.477Z",
+      "updated_at": "2026-11-29T06:25:33.774Z",
+      "responded_at": "2026-11-29T06:25:33.774Z"
+    },
+    {
+      "id": "asg_1795933233537_6c59b0",
+      "lead_id": "lead_1795928423473_f685a3ce",
+      "partner_id": "b-plumb-07",
+      "partner_name": "Plumber 7 - AquaFlow Pro 7",
+      "partner_phone": "+91 98450 10007",
+      "assigned_at": "2026-11-29T06:20:33.537Z",
+      "expires_at": "2026-11-29T06:25:33.537Z",
+      "status": "expired",
+      "response_time_seconds": null,
+      "rejection_reason": null,
+      "created_at": "2026-11-29T06:20:33.537Z",
+      "updated_at": "2026-11-29T06:25:33.802Z",
+      "responded_at": "2026-11-29T06:25:33.774Z"
+    },
+    {
+      "id": "asg_1795933233600_b50ea2",
+      "lead_id": "lead_1795928423513_65101cf4",
+      "partner_id": "b-plumb-08",
+      "partner_name": "Plumber 8 - AquaFlow Pro 8",
+      "partner_phone": "+91 98450 10008",
+      "assigned_at": "2026-11-29T06:20:33.600Z",
+      "expires_at": "2026-11-29T06:25:33.600Z",
+      "status": "expired",
+      "response_time_seconds": null,
+      "rejection_reason": null,
+      "created_at": "2026-11-29T06:20:33.600Z",
+      "updated_at": "2026-11-29T06:25:33.828Z",
+      "responded_at": "2026-11-29T06:25:33.774Z"
+    },
+    {
+      "id": "asg_1795933233662_9e5e99",
+      "lead_id": "lead_1795928423554_9b0aaac0",
+      "partner_id": "b-plumb-09",
+      "partner_name": "Plumber 9 - AquaFlow Pro 9",
+      "partner_phone": "+91 98450 10009",
+      "assigned_at": "2026-11-29T06:20:33.662Z",
+      "expires_at": "2026-11-29T06:25:33.662Z",
+      "status": "expired",
+      "response_time_seconds": null,
+      "rejection_reason": null,
+      "created_at": "2026-11-29T06:20:33.662Z",
+      "updated_at": "2026-11-29T06:25:33.854Z",
+      "responded_at": "2026-11-29T06:25:33.774Z"
+    },
+    {
+      "id": "asg_1795933238490_5144d9",
+      "lead_id": "lead_1795928423592_01699b37",
+      "partner_id": "b-plumb-10",
+      "partner_name": "Plumber 10 - AquaFlow Pro 10",
+      "partner_phone": "+91 98450 10010",
+      "assigned_at": "2026-11-29T06:20:38.490Z",
+      "expires_at": "2026-11-29T06:25:38.490Z",
+      "status": "expired",
+      "response_time_seconds": null,
+      "rejection_reason": null,
+      "created_at": "2026-11-29T06:20:38.490Z",
+      "updated_at": "2026-11-29T06:25:38.775Z",
+      "responded_at": "2026-11-29T06:25:38.774Z"
+    },
+    {
+      "id": "asg_1795933238550_c0c451",
+      "lead_id": "lead_1795928423631_930268d1",
+      "partner_id": "b-plumb-01",
+      "partner_name": "Plumber 1 - AquaFlow Pro 1",
+      "partner_phone": "+91 98450 10001",
+      "assigned_at": "2026-11-29T06:20:38.550Z",
+      "expires_at": "2026-11-29T06:25:38.550Z",
+      "status": "expired",
+      "response_time_seconds": null,
+      "rejection_reason": null,
+      "created_at": "2026-11-29T06:20:38.550Z",
+      "updated_at": "2026-11-29T06:25:38.799Z",
+      "responded_at": "2026-11-29T06:25:38.774Z"
+    },
+    {
+      "id": "asg_1795933238606_b8e3d5",
+      "lead_id": "lead_1795928423670_db0c3de7",
+      "partner_id": "b-plumb-02",
+      "partner_name": "Plumber 2 - AquaFlow Pro 2",
+      "partner_phone": "+91 98450 10002",
+      "assigned_at": "2026-11-29T06:20:38.606Z",
+      "expires_at": "2026-11-29T06:25:38.606Z",
+      "status": "expired",
+      "response_time_seconds": null,
+      "rejection_reason": null,
+      "created_at": "2026-11-29T06:20:38.606Z",
+      "updated_at": "2026-11-29T06:25:38.821Z",
+      "responded_at": "2026-11-29T06:25:38.774Z"
+    },
+    {
+      "id": "asg_1795933238668_ec9337",
+      "lead_id": "lead_1795928423708_4eef23bb",
+      "partner_id": "b-plumb-03",
+      "partner_name": "Plumber 3 - AquaFlow Pro 3",
+      "partner_phone": "+91 98450 10003",
+      "assigned_at": "2026-11-29T06:20:38.668Z",
+      "expires_at": "2026-11-29T06:25:38.668Z",
+      "status": "expired",
+      "response_time_seconds": null,
+      "rejection_reason": null,
+      "created_at": "2026-11-29T06:20:38.668Z",
+      "updated_at": "2026-11-29T06:25:38.846Z",
+      "responded_at": "2026-11-29T06:25:38.774Z"
+    },
+    {
+      "id": "asg_1795933238729_39331e",
+      "lead_id": "lead_1795928423749_4f94233c",
+      "partner_id": "b-plumb-04",
+      "partner_name": "Plumber 4 - AquaFlow Pro 4",
+      "partner_phone": "+91 98450 10004",
+      "assigned_at": "2026-11-29T06:20:38.729Z",
+      "expires_at": "2026-11-29T06:25:38.729Z",
+      "status": "expired",
+      "response_time_seconds": null,
+      "rejection_reason": null,
+      "created_at": "2026-11-29T06:20:38.729Z",
+      "updated_at": "2026-11-29T06:25:38.871Z",
+      "responded_at": "2026-11-29T06:25:38.774Z"
+    },
+    {
+      "id": "asg_1795933243497_696884",
+      "lead_id": "lead_1795928423788_79247da9",
+      "partner_id": "b-plumb-05",
+      "partner_name": "Plumber 5 - AquaFlow Pro 5",
+      "partner_phone": "+91 98450 10005",
+      "assigned_at": "2026-11-29T06:20:43.497Z",
+      "expires_at": "2026-11-29T06:25:43.497Z",
+      "status": "expired",
+      "response_time_seconds": null,
+      "rejection_reason": null,
+      "created_at": "2026-11-29T06:20:43.497Z",
+      "updated_at": "2026-11-29T06:25:43.790Z",
+      "responded_at": "2026-11-29T06:25:43.789Z"
+    },
+    {
+      "id": "asg_1795933243559_3ba624",
+      "lead_id": "lead_1795928423826_4187a4ee",
+      "partner_id": "b-plumb-06",
+      "partner_name": "Plumber 6 - AquaFlow Pro 6",
+      "partner_phone": "+91 98450 10006",
+      "assigned_at": "2026-11-29T06:20:43.559Z",
+      "expires_at": "2026-11-29T06:25:43.559Z",
+      "status": "expired",
+      "response_time_seconds": null,
+      "rejection_reason": null,
+      "created_at": "2026-11-29T06:20:43.559Z",
+      "updated_at": "2026-11-29T06:25:43.818Z",
+      "responded_at": "2026-11-29T06:25:43.789Z"
+    },
+    {
+      "id": "asg_1795933243621_d91e10",
+      "lead_id": "lead_1795928423865_889d3070",
+      "partner_id": "b-plumb-07",
+      "partner_name": "Plumber 7 - AquaFlow Pro 7",
+      "partner_phone": "+91 98450 10007",
+      "assigned_at": "2026-11-29T06:20:43.621Z",
+      "expires_at": "2026-11-29T06:25:43.621Z",
+      "status": "expired",
+      "response_time_seconds": null,
+      "rejection_reason": null,
+      "created_at": "2026-11-29T06:20:43.621Z",
+      "updated_at": "2026-11-29T06:25:43.843Z",
+      "responded_at": "2026-11-29T06:25:43.789Z"
+    },
+    {
+      "id": "asg_1795933243681_b90b93",
+      "lead_id": "lead_1795928423905_12b7b8ba",
+      "partner_id": "b-plumb-08",
+      "partner_name": "Plumber 8 - AquaFlow Pro 8",
+      "partner_phone": "+91 98450 10008",
+      "assigned_at": "2026-11-29T06:20:43.681Z",
+      "expires_at": "2026-11-29T06:25:43.681Z",
+      "status": "expired",
+      "response_time_seconds": null,
+      "rejection_reason": null,
+      "created_at": "2026-11-29T06:20:43.681Z",
+      "updated_at": "2026-11-29T06:25:43.870Z",
+      "responded_at": "2026-11-29T06:25:43.789Z"
+    },
+    {
+      "id": "asg_1795933243742_8c07b8",
+      "lead_id": "lead_1795928423944_36793235",
+      "partner_id": "b-plumb-09",
+      "partner_name": "Plumber 9 - AquaFlow Pro 9",
+      "partner_phone": "+91 98450 10009",
+      "assigned_at": "2026-11-29T06:20:43.742Z",
+      "expires_at": "2026-11-29T06:25:43.742Z",
+      "status": "expired",
+      "response_time_seconds": null,
+      "rejection_reason": null,
+      "created_at": "2026-11-29T06:20:43.742Z",
+      "updated_at": "2026-11-29T06:25:43.893Z",
+      "responded_at": "2026-11-29T06:25:43.789Z"
+    },
+    {
+      "id": "asg_1795933243801_db18df",
+      "lead_id": "lead_1795928423982_b11e66b5",
+      "partner_id": "b-plumb-10",
+      "partner_name": "Plumber 10 - AquaFlow Pro 10",
+      "partner_phone": "+91 98450 10010",
+      "assigned_at": "2026-11-29T06:20:43.801Z",
+      "expires_at": "2026-11-29T06:25:43.801Z",
+      "status": "expired",
+      "response_time_seconds": null,
+      "rejection_reason": null,
+      "created_at": "2026-11-29T06:20:43.801Z",
+      "updated_at": "2026-11-29T06:25:48.790Z",
+      "responded_at": "2026-11-29T06:25:48.790Z"
+    },
+    {
+      "id": "asg_1795933243864_9c35a8",
+      "lead_id": "lead_1795928424021_315b7384",
+      "partner_id": "b-plumb-01",
+      "partner_name": "Plumber 1 - AquaFlow Pro 1",
+      "partner_phone": "+91 98450 10001",
+      "assigned_at": "2026-11-29T06:20:43.864Z",
+      "expires_at": "2026-11-29T06:25:43.864Z",
+      "status": "expired",
+      "response_time_seconds": null,
+      "rejection_reason": null,
+      "created_at": "2026-11-29T06:20:43.865Z",
+      "updated_at": "2026-11-29T06:25:48.815Z",
+      "responded_at": "2026-11-29T06:25:48.790Z"
+    },
+    {
+      "id": "asg_1795933248491_0302e8",
+      "lead_id": "lead_1795928424059_cc243657",
+      "partner_id": "b-plumb-02",
+      "partner_name": "Plumber 2 - AquaFlow Pro 2",
+      "partner_phone": "+91 98450 10002",
+      "assigned_at": "2026-11-29T06:20:48.491Z",
+      "expires_at": "2026-11-29T06:25:48.491Z",
+      "status": "expired",
+      "response_time_seconds": null,
+      "rejection_reason": null,
+      "created_at": "2026-11-29T06:20:48.491Z",
+      "updated_at": "2026-11-29T06:25:48.840Z",
+      "responded_at": "2026-11-29T06:25:48.790Z"
+    },
+    {
+      "id": "asg_1795933248553_ced533",
+      "lead_id": "lead_1795928424102_0844440b",
+      "partner_id": "b-plumb-03",
+      "partner_name": "Plumber 3 - AquaFlow Pro 3",
+      "partner_phone": "+91 98450 10003",
+      "assigned_at": "2026-11-29T06:20:48.553Z",
+      "expires_at": "2026-11-29T06:25:48.553Z",
+      "status": "expired",
+      "response_time_seconds": null,
+      "rejection_reason": null,
+      "created_at": "2026-11-29T06:20:48.553Z",
+      "updated_at": "2026-11-29T06:25:48.867Z",
+      "responded_at": "2026-11-29T06:25:48.790Z"
+    },
+    {
+      "id": "asg_1795933248612_e2932b",
+      "lead_id": "lead_1795928424140_8703d621",
+      "partner_id": "b-plumb-04",
+      "partner_name": "Plumber 4 - AquaFlow Pro 4",
+      "partner_phone": "+91 98450 10004",
+      "assigned_at": "2026-11-29T06:20:48.612Z",
+      "expires_at": "2026-11-29T06:25:48.612Z",
+      "status": "expired",
+      "response_time_seconds": null,
+      "rejection_reason": null,
+      "created_at": "2026-11-29T06:20:48.612Z",
+      "updated_at": "2026-11-29T06:25:48.894Z",
+      "responded_at": "2026-11-29T06:25:48.790Z"
+    },
+    {
+      "id": "asg_1795933248672_5fbe72",
+      "lead_id": "lead_1795928424179_ba316d28",
+      "partner_id": "b-plumb-05",
+      "partner_name": "Plumber 5 - AquaFlow Pro 5",
+      "partner_phone": "+91 98450 10005",
+      "assigned_at": "2026-11-29T06:20:48.672Z",
+      "expires_at": "2026-11-29T06:25:48.672Z",
+      "status": "expired",
+      "response_time_seconds": null,
+      "rejection_reason": null,
+      "created_at": "2026-11-29T06:20:48.672Z",
+      "updated_at": "2026-11-29T06:25:48.919Z",
+      "responded_at": "2026-11-29T06:25:48.790Z"
+    },
+    {
+      "id": "asg_1795933248733_a58ab2",
+      "lead_id": "lead_1795928424365_8f0bc8ad",
+      "partner_id": "b-plumb-01",
+      "partner_name": "Plumber 1 - AquaFlow Pro 1",
+      "partner_phone": "+91 98450 10001",
+      "assigned_at": "2026-11-29T06:20:48.733Z",
+      "expires_at": "2026-11-29T06:25:48.733Z",
+      "status": "expired",
+      "response_time_seconds": null,
+      "rejection_reason": null,
+      "created_at": "2026-11-29T06:20:48.733Z",
+      "updated_at": "2026-11-29T06:25:48.943Z",
+      "responded_at": "2026-11-29T06:25:48.790Z"
+    },
+    {
+      "id": "asg_1795933248797_52b8c6",
+      "lead_id": "lead_1795928424380_adab3bdb",
+      "partner_id": "b-plumb-02",
+      "partner_name": "Plumber 2 - AquaFlow Pro 2",
+      "partner_phone": "+91 98450 10002",
+      "assigned_at": "2026-11-29T06:20:48.797Z",
+      "expires_at": "2026-11-29T06:25:48.797Z",
+      "status": "expired",
+      "response_time_seconds": null,
+      "rejection_reason": null,
+      "created_at": "2026-11-29T06:20:48.797Z",
+      "updated_at": "2026-11-29T06:25:53.792Z",
+      "responded_at": "2026-11-29T06:25:53.791Z"
+    },
+    {
+      "id": "asg_1795933248856_8072a4",
+      "lead_id": "lead_1795928424388_856d01c8",
+      "partner_id": "b-plumb-03",
+      "partner_name": "Plumber 3 - AquaFlow Pro 3",
+      "partner_phone": "+91 98450 10003",
+      "assigned_at": "2026-11-29T06:20:48.856Z",
+      "expires_at": "2026-11-29T06:25:48.856Z",
+      "status": "expired",
+      "response_time_seconds": null,
+      "rejection_reason": null,
+      "created_at": "2026-11-29T06:20:48.856Z",
+      "updated_at": "2026-11-29T06:25:53.818Z",
+      "responded_at": "2026-11-29T06:25:53.791Z"
+    },
+    {
+      "id": "asg_1795933248916_e78e23",
+      "lead_id": "lead_1795928424395_1d6c150c",
+      "partner_id": "b-plumb-04",
+      "partner_name": "Plumber 4 - AquaFlow Pro 4",
+      "partner_phone": "+91 98450 10004",
+      "assigned_at": "2026-11-29T06:20:48.916Z",
+      "expires_at": "2026-11-29T06:25:48.916Z",
+      "status": "expired",
+      "response_time_seconds": null,
+      "rejection_reason": null,
+      "created_at": "2026-11-29T06:20:48.916Z",
+      "updated_at": "2026-11-29T06:25:53.842Z",
+      "responded_at": "2026-11-29T06:25:53.791Z"
+    },
+    {
+      "id": "asg_1795933248978_99942c",
+      "lead_id": "lead_1795928424403_ccb3a404",
+      "partner_id": "b-plumb-05",
+      "partner_name": "Plumber 5 - AquaFlow Pro 5",
+      "partner_phone": "+91 98450 10005",
+      "assigned_at": "2026-11-29T06:20:48.978Z",
+      "expires_at": "2026-11-29T06:25:48.978Z",
+      "status": "expired",
+      "response_time_seconds": null,
+      "rejection_reason": null,
+      "created_at": "2026-11-29T06:20:48.978Z",
+      "updated_at": "2026-11-29T06:25:53.867Z",
+      "responded_at": "2026-11-29T06:25:53.791Z"
     }
   ],
   "partner_rotation_state": [
@@ -60510,10 +62110,10 @@
       "rotation_key": "plumbing_test_bengaluru",
       "category_id": "plumbing_test",
       "city": "Bengaluru",
-      "last_partner_id": "b-plumb-07",
-      "rotation_index": 6,
-      "total_leads_distributed": 203,
-      "updated_at": "2026-11-29T06:10:47.898Z",
+      "last_partner_id": "b-plumb-05",
+      "rotation_index": 4,
+      "total_leads_distributed": 253,
+      "updated_at": "2026-11-29T06:20:48.965Z",
       "created_at": "2026-11-29T05:00:23.436Z"
     }
   ]

@@ -2779,6 +2779,21 @@ h3 {
   min-height: 580px;
 }
 
+#interactiveMapCanvas {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 580px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 1 1 auto !important;
+}
+
+#leafletMapHost {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 450px !important;
+}
+
 .map-viewport-wrapper {
   position: relative;
   width: 100%;
