@@ -429,11 +429,14 @@
     }
 
     const emptyHtml = `
-      <li style="padding: 1.25rem 0.75rem; text-align: center; color: var(--text-muted); font-size: 0.85rem;">
-        <div>No locations found for "<strong>${escapeHtml(filter)}</strong>"</div>
-        <button class="action-btn action-btn-outline" style="font-size: 0.75rem; margin-top: 0.5rem; padding: 0.3rem 0.6rem;" onclick="window.LocalCare.filterLocationByState('ALL')">
-          Reset to All India
-        </button>
+      <li class="city-item" style="padding: 1rem 0.85rem; background: var(--primary-lightest); border-radius: var(--radius-md); border: 1.5px dashed var(--primary); cursor: pointer;" onclick="window.LocalCare && window.LocalCare.searchAndDiscoverAnyVillage ? window.LocalCare.searchAndDiscoverAnyVillage('${escapeHtml(filter).replace(/'/g, "\\'")}') : null">
+        <div style="font-weight: 800; color: var(--primary); font-size: 0.92rem; display: flex; align-items: center; gap: 0.4rem;">
+          <span>🏡 Discover "<strong>${escapeHtml(filter)}</strong>" on Live Map</span>
+          <span style="font-size: 0.7rem; background: var(--primary); color: #fff; padding: 0.1rem 0.45rem; border-radius: 999px;">Whole India</span>
+        </div>
+        <div style="font-size: 0.78rem; color: var(--text-secondary); margin-top: 0.25rem;">
+          Click to fly to this Indian village/locality, discover real map restaurants & nearest doorstep technicians.
+        </div>
       </li>
     `;
 
@@ -1171,6 +1174,9 @@
         // Auto filter locality if detected
         if (state.parsedAI.locality) {
           state.filterLocality = state.parsedAI.locality;
+          if (window.MapEngine && typeof window.MapEngine.searchVillage === 'function') {
+            window.MapEngine.searchVillage(`${state.parsedAI.locality}, ${state.selectedCity}`);
+          }
         }
 
         // Auto filter budget ceiling
@@ -4435,6 +4441,26 @@
       }
       showToast(`Showing all areas of ${state.selectedCity}`, 'info');
     },
+    searchAndDiscoverAnyVillage: (villageQuery) => {
+      if (!villageQuery || !villageQuery.trim()) return;
+      const cleanName = villageQuery.trim();
+
+      if (DOM.locationDropdown) DOM.locationDropdown.classList.remove('active');
+      const omniDrop = document.getElementById('omniboxCityDropdown');
+      if (omniDrop) omniDrop.style.display = 'none';
+
+      setViewMode('split');
+
+      state.selectedCity = cleanName.charAt(0).toUpperCase() + cleanName.slice(1);
+      state.filterLocality = cleanName;
+      localStorage.setItem('localcare_city', state.selectedCity);
+
+      if (window.MapEngine && typeof window.MapEngine.searchVillage === 'function') {
+        window.MapEngine.searchVillage(cleanName);
+      }
+
+      showToast(`🏡 Flying to ${cleanName} and discovering local verified services...`, 'info', 3000);
+    },
     filterB2B: (active) => {
       state.filterB2B = active;
       renderListings(true);
@@ -4475,6 +4501,7 @@
       DOM.omniboxInput.value = area;
       executeSearch(area);
     },
+    executeSearch,
     clearSearch: () => {
       DOM.omniboxInput.value = '';
       executeSearch('');
