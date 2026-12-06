@@ -11341,22 +11341,33 @@ dialog.emergency-dialog::backdrop {
   left: -100px;
   right: -100px;
   overflow: hidden;
+<<<<<<< Updated upstream
   pointer-events: auto;
+=======
+  pointer-events: none;
+>>>>>>> Stashed changes
   z-index: 1;
   display: flex;
   flex-direction: column;
   justify-content: space-around;
   gap: 18px;
+<<<<<<< Updated upstream
   opacity: 0.94;
   filter: brightness(1.02) contrast(1.08) saturate(1.15);
+=======
+  opacity: 0.52;
+>>>>>>> Stashed changes
   transform: rotate(-2.5deg) scale(1.06);
   transform-origin: center center;
 }
 
+<<<<<<< Updated upstream
 .welcome-bg-slider:hover .slider-track {
   animation-play-state: paused;
 }
 
+=======
+>>>>>>> Stashed changes
 .slider-track {
   display: flex;
   gap: 18px;
@@ -11397,6 +11408,7 @@ dialog.emergency-dialog::backdrop {
 
 .worker-photo-card {
   position: relative;
+<<<<<<< Updated upstream
   width: 220px;
   height: 140px;
   border-radius: 18px;
@@ -11436,6 +11448,17 @@ dialog.emergency-dialog::backdrop {
 
 .worker-photo-card:hover .worker-card-action-overlay {
   opacity: 1;
+=======
+  width: 215px;
+  height: 135px;
+  border-radius: 18px;
+  overflow: hidden;
+  flex-shrink: 0;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  background: #cbd5e1;
+  transform: translateZ(0);
+>>>>>>> Stashed changes
 }
 
 .worker-img {
@@ -11450,7 +11473,11 @@ dialog.emergency-dialog::backdrop {
   bottom: 8px;
   left: 8px;
   right: 8px;
+<<<<<<< Updated upstream
   background: rgba(15, 23, 42, 0.88);
+=======
+  background: rgba(15, 23, 42, 0.85);
+>>>>>>> Stashed changes
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   padding: 5px 9px;
@@ -11459,7 +11486,11 @@ dialog.emergency-dialog::backdrop {
   justify-content: space-between;
   align-items: center;
   gap: 6px;
+<<<<<<< Updated upstream
   border: 1px solid rgba(255, 255, 255, 0.22);
+=======
+  border: 1px solid rgba(255, 255, 255, 0.18);
+>>>>>>> Stashed changes
 }
 
 .worker-role-title {
@@ -11479,12 +11510,17 @@ dialog.emergency-dialog::backdrop {
   white-space: nowrap;
 }
 
+<<<<<<< Updated upstream
 /* Subtle vignette overlay that leaves background photos completely sharp & visible */
+=======
+/* Vignette overlay for pristine readability */
+>>>>>>> Stashed changes
 .welcome-bg-overlay {
   position: absolute;
   inset: 0;
   z-index: 2;
   pointer-events: none;
+<<<<<<< Updated upstream
   background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0.15) 50%, rgba(255, 248, 242, 0.30) 100%);
 }
 
@@ -11515,6 +11551,20 @@ dialog.emergency-dialog::backdrop {
   background: rgba(15, 23, 42, 0.88);
   border-color: rgba(255, 255, 255, 0.15);
   box-shadow: 0 25px 70px rgba(0, 0, 0, 0.55);
+=======
+  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.90) 20%, rgba(255, 255, 255, 0.80) 60%, rgba(255, 248, 242, 0.95) 100%);
+  backdrop-filter: blur(1.5px);
+  -webkit-backdrop-filter: blur(1.5px);
+}
+
+[data-theme="dark"] .welcome-bg-overlay {
+  background: radial-gradient(ellipse at center, rgba(15, 23, 42, 0.92) 20%, rgba(15, 23, 42, 0.84) 60%, rgba(11, 17, 32, 0.96) 100%);
+}
+
+[data-theme="dark"] .worker-photo-card {
+  border-color: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+>>>>>>> Stashed changes
 }
 
 .welcome-badge-strip {
@@ -11873,6 +11923,7 @@ dialog.emergency-dialog::backdrop {
     grid-template-columns: 1fr;
   }
 }
+<<<<<<< Updated upstream
 
 /* ─── Dedicated Auth (Login & Registration) Page ─── */
 .auth-page-section {
@@ -16179,3 +16230,5 @@ dialog.emergency-dialog::backdrop {
 
 
 
+=======
+>>>>>>> Stashed changes

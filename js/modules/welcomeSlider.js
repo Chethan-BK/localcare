@@ -133,6 +133,7 @@ window.WelcomeSlider = (function () {
     { title: 'Emergency Locksmith & Safe Cracker', cat: 'Security', badge: '24/7 Car & Vault', img: 'https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&w=400&q=80' }
   ];
 
+<<<<<<< Updated upstream
   const RECENT_ACTIVITIES = [
     { user: 'Rajesh K.', action: 'booked', target: 'AC Deep Clean & Gas Refill', city: 'Koramangala, Bengaluru', time: 'Just now' },
     { user: 'Dr. Sneha V.', action: 'confirmed', target: 'Pediatric Tele-Consult', city: 'Indiranagar, Bengaluru', time: '2 mins ago' },
@@ -151,19 +152,28 @@ window.WelcomeSlider = (function () {
   function createCardHtml(worker) {
     return `
       <div class="worker-photo-card" onclick="window.WelcomeSlider.handleCardClick('${worker.cat}', '${worker.title}')" title="Click to explore verified ${worker.title}">
+=======
+  function createCardHtml(worker) {
+    return `
+      <div class="worker-photo-card">
+>>>>>>> Stashed changes
         <img src="${worker.img}" alt="${worker.title}" loading="lazy" class="worker-img"
              onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=400&q=80';" />
         <div class="worker-card-badge">
           <span class="worker-role-title">${worker.title}</span>
           <span class="worker-badge-pill">${worker.badge}</span>
         </div>
+<<<<<<< Updated upstream
         <div class="worker-card-action-overlay">
           <span>⚡ View Verified Pros</span>
         </div>
+=======
+>>>>>>> Stashed changes
       </div>
     `;
   }
 
+<<<<<<< Updated upstream
   function handleCardClick(category, title) {
     if (window.SoundFX && typeof window.SoundFX.play === 'function') {
       try { window.SoundFX.play('click'); } catch (e) {}
@@ -229,6 +239,8 @@ window.WelcomeSlider = (function () {
     tickerTimer = setInterval(renderNextActivity, 5500);
   }
 
+=======
+>>>>>>> Stashed changes
   function init() {
     const row1 = document.getElementById('sliderRow1');
     const row2 = document.getElementById('sliderRow2');
@@ -250,8 +262,11 @@ window.WelcomeSlider = (function () {
     row1.innerHTML = r1Html + r1Html;
     row2.innerHTML = r2Html + r2Html;
     row3.innerHTML = r3Html + r3Html;
+<<<<<<< Updated upstream
 
     startLiveActivityTicker();
+=======
+>>>>>>> Stashed changes
   }
 
   if (document.readyState === 'loading') {
@@ -260,9 +275,13 @@ window.WelcomeSlider = (function () {
     init();
   }
 
+<<<<<<< Updated upstream
   return {
     init,
     handleCardClick,
     workersCount: WORKERS.length
   };
+=======
+  return { init, workersCount: WORKERS.length };
+>>>>>>> Stashed changes
 })();

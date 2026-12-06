@@ -235,6 +235,7 @@ window.UserDashboard = (function () {
     if (pageHistory) pageHistory.textContent = allHistory.length;
     const badgeHistory = document.getElementById('pageDashHistoryBadge');
     if (badgeHistory) badgeHistory.textContent = allHistory.length;
+<<<<<<< Updated upstream
 
     const pageProfile = document.getElementById('pageStatProfile');
     if (pageProfile) {
@@ -245,6 +246,8 @@ window.UserDashboard = (function () {
       }
       pageProfile.innerHTML = `<span style="color:#d97706; font-weight:800;">Gold VIP</span> <small style="font-size:0.72rem; opacity:0.85; font-weight:600;">(${coins} Coins)</small>`;
     }
+=======
+>>>>>>> Stashed changes
   }
 
   function renderActiveTabContent() {
@@ -258,8 +261,11 @@ window.UserDashboard = (function () {
     panels.forEach(panel => {
       if (currentTab === 'bookings') {
         renderBookingsTab(panel);
+<<<<<<< Updated upstream
       } else if (currentTab === 'rewards') {
         renderRewardsTab(panel);
+=======
+>>>>>>> Stashed changes
       } else if (currentTab === 'quotes') {
         renderQuotesTab(panel);
       } else if (currentTab === 'saved') {
@@ -873,6 +879,7 @@ window.UserDashboard = (function () {
         saveBtn.textContent = 'Save Profile Changes';
       }
     }
+<<<<<<< Updated upstream
   }
 
   /* ==========================================================================
@@ -1236,6 +1243,8 @@ window.UserDashboard = (function () {
     if (window.UserHistory && typeof window.UserHistory.recordActivity === 'function') {
       window.UserHistory.recordActivity('enquiry', `WhatsApp inquiry for booking ${bk.id} (${bk.serviceName})`, { bookingId: bk.id });
     }
+=======
+>>>>>>> Stashed changes
   }
 
   function trackBooking(bookingId) {
@@ -1255,7 +1264,10 @@ window.UserDashboard = (function () {
     openHistory: () => openTab('history'),
     openBookings: () => openTab('bookings'),
     openSaved: () => openTab('saved'),
+<<<<<<< Updated upstream
     openRewards: () => openTab('rewards'),
+=======
+>>>>>>> Stashed changes
     setHistoryFilter,
     deleteHistoryItem,
     clearCurrentHistory,
@@ -1263,10 +1275,14 @@ window.UserDashboard = (function () {
     trackBooking,
     updateHeaderProfile,
     renderActiveTabContent,
+<<<<<<< Updated upstream
     updateOverviewStats,
     openInvoiceModal,
     contactProWhatsApp,
     spinWheel,
     copyVoucher
+=======
+    updateOverviewStats
+>>>>>>> Stashed changes
   };
 })();

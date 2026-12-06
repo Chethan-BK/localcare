@@ -488,11 +488,14 @@
     state.villageCoordinates = null;
     localStorage.setItem('localcare_city', cityName);
 
+<<<<<<< Updated upstream
     // Close both dropdowns
     if (DOM.locationDropdown) DOM.locationDropdown.classList.remove('active');
     const omniDrop = document.getElementById('omniboxCityDropdown');
     if (omniDrop) omniDrop.style.display = 'none';
 
+=======
+>>>>>>> Stashed changes
     if (window.UserHistory) {
       window.UserHistory.recordActivity('location', `Selected Location: ${cityName}`, { city: cityName, coords });
     }
@@ -938,6 +941,7 @@
       const catTitle = catObj ? catObj.title : catId.toUpperCase();
       window.UserHistory.recordActivity('category', `Browsed Category: ${catTitle}`, { categoryId: catId, categoryTitle: catTitle });
     }
+<<<<<<< Updated upstream
   }
 
   function openCategoryHub(catId) {
@@ -1046,6 +1050,8 @@
 
     dialog.showModal();
     if (window.SoundFX) window.SoundFX.playClick();
+=======
+>>>>>>> Stashed changes
   }
 
   /* ==========================================================================
@@ -4663,6 +4669,7 @@
     openPayStudio,
     simulateUpiApp,
     completePaymentSimulation,
+<<<<<<< Updated upstream
     celebrate: (msg) => (window.CelebrationEngine ? window.CelebrationEngine.celebrate(msg) : null),
     setLanguage: (lang) => (window.I18nEngine ? window.I18nEngine.setLanguage(lang) : null),
     toggleLangMenu: (e) => (window.I18nEngine ? window.I18nEngine.toggleMenu(e) : null),
@@ -4684,6 +4691,8 @@
     openEscrowVault: (data) => (window.EscrowVault ? window.EscrowVault.openVault(data) : null),
     openArMeasure: (mode) => (window.ArMeasure ? window.ArMeasure.openMeasureTool(mode) : null),
     triggerUpiVoice: (amount, merchant) => (window.UpiSoundbox ? window.UpiSoundbox.announce(amount, merchant) : null),
+=======
+>>>>>>> Stashed changes
     showView,
     navigateToWelcome: () => showView('welcome'),
     navigateToExplore: () => showView('explore')
@@ -4691,14 +4700,20 @@
 
   function showView(viewName = 'welcome', tabName = 'bookings') {
     const welcome = document.getElementById('welcomeSection');
+<<<<<<< Updated upstream
     const authPage = document.getElementById('authPageSection');
+=======
+>>>>>>> Stashed changes
     const dashboard = document.getElementById('dashboardViewSection');
     const explore = document.getElementById('exploreContainer');
 
     if (!viewName) viewName = 'welcome';
 
     if (welcome) welcome.style.display = viewName === 'welcome' ? 'flex' : 'none';
+<<<<<<< Updated upstream
     if (authPage) authPage.style.display = (viewName === 'login' || viewName === 'signup' || viewName === 'auth') ? 'flex' : 'none';
+=======
+>>>>>>> Stashed changes
     if (dashboard) dashboard.style.display = viewName === 'dashboard' ? 'block' : 'none';
     if (explore) explore.style.display = viewName === 'explore' ? 'block' : 'none';
 
@@ -4707,11 +4722,14 @@
     if (viewName === 'welcome') {
       document.getElementById('navHomeLink')?.classList.add('active');
       window.scrollTo({ top: 0, behavior: 'smooth' });
+<<<<<<< Updated upstream
     } else if (viewName === 'login' || viewName === 'signup' || viewName === 'auth') {
       if (window.AuthService && typeof window.AuthService.setPageMode === 'function') {
         window.AuthService.setPageMode(viewName === 'signup' ? 'signup' : 'login');
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
+=======
+>>>>>>> Stashed changes
     } else if (viewName === 'dashboard') {
       const activeNavId = tabName === 'profile' ? 'navProfileLink'
         : tabName === 'history' ? 'navHistoryLink'
@@ -4726,11 +4744,14 @@
     } else if (viewName === 'explore') {
       document.getElementById('navExploreLink')?.classList.add('active');
       window.scrollTo({ top: 0, behavior: 'smooth' });
+<<<<<<< Updated upstream
       if (window.MapEngine && typeof window.MapEngine.invalidateSize === 'function') {
         [50, 150, 350, 750].forEach(delay => {
           setTimeout(() => window.MapEngine.invalidateSize(), delay);
         });
       }
+=======
+>>>>>>> Stashed changes
     }
 
     try {
@@ -4862,10 +4883,13 @@
 
       if (hash === 'dashboard' && isAuth) {
         showView('dashboard');
+<<<<<<< Updated upstream
       } else if (hash === 'login') {
         showView('login');
       } else if (hash === 'signup') {
         showView('signup');
+=======
+>>>>>>> Stashed changes
       } else if (hash === 'explore') {
         showView('explore');
       } else if (hash === 'profile' && isAuth) {

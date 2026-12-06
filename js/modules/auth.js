@@ -276,6 +276,7 @@ window.AuthService = (function () {
 
     const signupForm = document.getElementById('authSignupForm');
     signupForm?.addEventListener('submit', handleSignup);
+<<<<<<< Updated upstream
 
     const pageLoginForm = document.getElementById('pageLoginForm');
     pageLoginForm?.addEventListener('submit', handleLogin);
@@ -302,6 +303,10 @@ window.AuthService = (function () {
     }
   }
 
+=======
+  }
+
+>>>>>>> Stashed changes
   function setMode(mode) {
     currentAuthMode = mode;
     const isLogin = mode === 'login';
@@ -329,19 +334,25 @@ window.AuthService = (function () {
   }
 
   function openLogin() {
+<<<<<<< Updated upstream
     if (window.LocalCare && typeof window.LocalCare.showView === 'function') {
       window.LocalCare.showView('login');
       return;
     }
+=======
+>>>>>>> Stashed changes
     setMode('login');
     document.getElementById('authDialog')?.showModal();
   }
 
   function openSignup() {
+<<<<<<< Updated upstream
     if (window.LocalCare && typeof window.LocalCare.showView === 'function') {
       window.LocalCare.showView('signup');
       return;
     }
+=======
+>>>>>>> Stashed changes
     setMode('signup');
     document.getElementById('authDialog')?.showModal();
   }
@@ -363,6 +374,7 @@ window.AuthService = (function () {
   }
 
   function showAlert(message, type = 'error') {
+<<<<<<< Updated upstream
     const banners = [
       document.getElementById('authAlertBanner'),
       document.getElementById('pageAuthAlertBanner')
@@ -394,12 +406,37 @@ window.AuthService = (function () {
       banner.style.display = 'none';
       banner.textContent = '';
     });
+=======
+    const banner = document.getElementById('authAlertBanner');
+    if (!banner) return;
+    banner.style.display = 'block';
+    if (type === 'error') {
+      banner.style.background = 'rgba(239, 68, 68, 0.12)';
+      banner.style.color = '#dc2626';
+      banner.style.border = '1px solid rgba(239, 68, 68, 0.3)';
+      banner.innerHTML = `⚠️ ${message}`;
+    } else {
+      banner.style.background = 'rgba(16, 185, 129, 0.12)';
+      banner.style.color = '#059669';
+      banner.style.border = '1px solid rgba(16, 185, 129, 0.3)';
+      banner.innerHTML = `✅ ${message}`;
+    }
+  }
+
+  function clearAlert() {
+    const banner = document.getElementById('authAlertBanner');
+    if (banner) {
+      banner.style.display = 'none';
+      banner.textContent = '';
+    }
+>>>>>>> Stashed changes
   }
 
   async function handleLogin(e) {
     e.preventDefault();
     clearAlert();
 
+<<<<<<< Updated upstream
     const isPage = e?.target?.id === 'pageLoginForm';
     const identifier = (isPage
       ? document.getElementById('pageLoginIdentifier')?.value
@@ -413,6 +450,11 @@ window.AuthService = (function () {
     const submitBtn = isPage
       ? document.getElementById('pageLoginSubmitBtn')
       : document.getElementById('loginSubmitBtn');
+=======
+    const identifier = document.getElementById('loginIdentifier')?.value.trim();
+    const password = document.getElementById('loginPassword')?.value;
+    const submitBtn = document.getElementById('loginSubmitBtn');
+>>>>>>> Stashed changes
 
     if (!identifier || !password) {
       showAlert('Please enter both email/phone and password');
@@ -489,6 +531,7 @@ window.AuthService = (function () {
     e.preventDefault();
     clearAlert();
 
+<<<<<<< Updated upstream
     const isPage = e?.target?.id === 'pageSignupForm';
     const fullName = (isPage ? document.getElementById('pageSignupFullName') : document.getElementById('signupFullName'))?.value?.trim();
     const email = (isPage ? document.getElementById('pageSignupEmail') : document.getElementById('signupEmail'))?.value?.trim();
@@ -500,6 +543,18 @@ window.AuthService = (function () {
     const city = (isPage ? document.getElementById('pageSignupCity') : document.getElementById('signupCity'))?.value?.trim();
     const pincode = (isPage ? document.getElementById('pageSignupPincode') : document.getElementById('signupPincode'))?.value?.trim();
     const submitBtn = isPage ? document.getElementById('pageSignupSubmitBtn') : document.getElementById('signupSubmitBtn');
+=======
+    const fullName = document.getElementById('signupFullName')?.value.trim();
+    const email = document.getElementById('signupEmail')?.value.trim();
+    const mobile = document.getElementById('signupMobile')?.value.trim();
+    const password = document.getElementById('signupPassword')?.value;
+    const address = document.getElementById('signupAddress')?.value.trim();
+    const state = document.getElementById('signupState')?.value;
+    const district = document.getElementById('signupDistrict')?.value.trim();
+    const city = document.getElementById('signupCity')?.value.trim();
+    const pincode = document.getElementById('signupPincode')?.value.trim();
+    const submitBtn = document.getElementById('signupSubmitBtn');
+>>>>>>> Stashed changes
 
     if (!fullName || !email || !mobile || !password || !address || !state || !district || !city || !pincode) {
       showAlert('Please fill in all required fields.');
@@ -633,7 +688,10 @@ window.AuthService = (function () {
     openSignup,
     openAuthModal,
     setMode,
+<<<<<<< Updated upstream
     setPageMode,
+=======
+>>>>>>> Stashed changes
     togglePasswordVisibility,
     logout,
     getToken,

@@ -33,10 +33,14 @@ class RelationalDatabase {
       transactions: new Map(),
       ai_interaction_logs: new Map(),
       admin_activity_logs: new Map(),
+<<<<<<< Updated upstream
       user_history: new Map(),
       leads: new Map(),
       lead_assignments: new Map(),
       partner_rotation_state: new Map()
+=======
+      user_history: new Map()
+>>>>>>> Stashed changes
     };
 
     // Indices for O(1) lookups
@@ -222,11 +226,14 @@ class RelationalDatabase {
         throw new Error(`Foreign Key Violation: User ID ${row.user_id} does not exist.`);
       }
     }
+<<<<<<< Updated upstream
     if (tableName === 'lead_assignments' && row.lead_id) {
       if (!this.tables.leads.has(row.lead_id)) {
         throw new Error(`Foreign Key Violation: Lead ${row.lead_id} does not exist.`);
       }
     }
+=======
+>>>>>>> Stashed changes
 
     table.set(row.id, row);
     this.rebuildIndices();

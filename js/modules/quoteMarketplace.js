@@ -187,6 +187,15 @@ window.QuoteMarketplace = (function () {
         });
       }
 
+      if (window.UserHistory) {
+        window.UserHistory.recordActivity('enquiry', `Broadcast Quote Request: ${desc.slice(0, 45)}...`, {
+          category: cat,
+          locality: locality,
+          budget: budget,
+          urgency: urgency
+        });
+      }
+
       setTimeout(() => {
         document.getElementById('qmBroadcastingSection').style.display = 'none';
         showIncomingBids(cat, locality, budget, urgency, desc);

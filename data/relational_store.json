@@ -734,6 +734,7 @@
       "is_verified": false,
       "created_at": "2026-11-25T14:31:44.251Z",
       "updated_at": "2026-11-25T14:31:44.251Z"
+<<<<<<< Updated upstream
     },
     {
       "id": "usr_b38d3d34-07f8-41ec-9de4-cce7e5e63056",
@@ -1130,6 +1131,8 @@
       "is_verified": false,
       "created_at": "2026-11-28T16:30:49.165Z",
       "updated_at": "2026-11-28T16:30:49.165Z"
+=======
+>>>>>>> Stashed changes
     }
   ],
   "customer_profiles": [
@@ -1142,10 +1145,17 @@
       "locality": "Koramangala 4th Block",
       "address": "House #42, 7th Cross, Koramangala 4th Block, Bengaluru",
       "account_status": "Active (VIP)",
+<<<<<<< Updated upstream
       "ltv_spend": 83501,
       "bookings_count": 153,
       "created_at": "2026-11-01T10:53:03.259Z",
       "updated_at": "2026-11-28T12:01:04.057Z",
+=======
+      "ltv_spend": 81305,
+      "bookings_count": 149,
+      "created_at": "2026-11-01T10:53:03.259Z",
+      "updated_at": "2026-11-25T12:04:33.258Z",
+>>>>>>> Stashed changes
       "state": "Karnataka",
       "district": "Bengaluru Urban",
       "pincode": "560034"
@@ -2448,6 +2458,7 @@
       "bookings_count": 0,
       "created_at": "2026-11-25T14:31:44.251Z",
       "updated_at": "2026-11-25T14:31:44.251Z"
+<<<<<<< Updated upstream
     },
     {
       "id": "CUST-9786",
@@ -3096,6 +3107,8 @@
       "bookings_count": 0,
       "created_at": "2026-11-28T16:30:49.165Z",
       "updated_at": "2026-11-28T16:30:49.165Z"
+=======
+>>>>>>> Stashed changes
     }
   ],
   "business_owners": [
@@ -11688,6 +11701,7 @@
       "created_at": "2026-11-25T10:31:38.960Z",
       "updated_at": "2026-11-25T10:31:38.988Z",
       "police_verified": true
+<<<<<<< Updated upstream
     },
     {
       "id": "b-plumb-01",
@@ -11886,6 +11900,8 @@
       "is_active": true,
       "created_at": "2026-11-29T04:57:08.654Z",
       "updated_at": "2026-11-29T04:57:08.654Z"
+=======
+>>>>>>> Stashed changes
     }
   ],
   "services": [
@@ -32415,6 +32431,7 @@
       "otp": "2460",
       "created_at": "2026-11-25T10:31:39.080Z",
       "updated_at": "2026-11-25T10:31:39.080Z"
+<<<<<<< Updated upstream
     },
     {
       "id": "LC-BK-2142",
@@ -32491,6 +32508,8 @@
       "payment_method": "UPI",
       "created_at": "2026-11-28T12:01:04.057Z",
       "updated_at": "2026-11-28T12:01:04.057Z"
+=======
+>>>>>>> Stashed changes
     }
   ],
   "payments": [
@@ -34713,6 +34732,7 @@
       "merchant_vpa": "localcare.merchant@icici",
       "created_at": "2026-11-25T10:31:39.018Z",
       "updated_at": "2026-11-25T10:31:39.018Z"
+<<<<<<< Updated upstream
     },
     {
       "id": "pay_1320563b-d61e-4758-99ab-1f2c756dcd18",
@@ -34773,6 +34793,8 @@
       "merchant_vpa": "localcare.merchant@icici",
       "created_at": "2026-11-28T12:01:04.090Z",
       "updated_at": "2026-11-28T12:01:04.099Z"
+=======
+>>>>>>> Stashed changes
     }
   ],
   "reviews": [
@@ -39821,6 +39843,7 @@
       "type": "booking",
       "created_at": "2026-11-25T10:31:39.011Z",
       "updated_at": "2026-11-25T10:31:39.011Z"
+<<<<<<< Updated upstream
     },
     {
       "id": "notif_86ef8e94-3c16-4fae-a70e-7f3ca783eab0",
@@ -46327,6 +46350,8 @@
       "is_read": false,
       "created_at": "2026-11-30T12:32:36.701Z",
       "updated_at": "2026-11-30T12:32:36.701Z"
+=======
+>>>>>>> Stashed changes
     }
   ],
   "subscriptions": [],
@@ -46880,6 +46905,7 @@
       "reference_id": "pay_real_txn_999",
       "created_at": "2026-11-25T10:31:38.800Z",
       "updated_at": "2026-11-25T10:31:38.800Z"
+<<<<<<< Updated upstream
     },
     {
       "id": "txn_05073124-80c3-4562-a314-80d1c4ebc42d",
@@ -46900,6 +46926,8 @@
       "reference_id": "pay_real_txn_999",
       "created_at": "2026-11-28T12:01:04.099Z",
       "updated_at": "2026-11-28T12:01:04.099Z"
+=======
+>>>>>>> Stashed changes
     }
   ],
   "ai_interaction_logs": [
@@ -50802,6 +50830,7 @@
       "fallback_used": true,
       "created_at": "2026-11-25T10:31:39.180Z",
       "updated_at": "2026-11-25T10:31:39.180Z"
+<<<<<<< Updated upstream
     },
     {
       "id": "ai_bf07dc00-06bc-4259-b9ab-50456e2ad12b",
@@ -50826,6 +50855,8 @@
       "fallback_used": true,
       "created_at": "2026-11-28T12:01:04.122Z",
       "updated_at": "2026-11-28T12:01:04.122Z"
+=======
+>>>>>>> Stashed changes
     }
   ],
   "admin_activity_logs": [
@@ -55558,6 +55589,7 @@
       "ip_address": "127.0.0.1",
       "created_at": "2026-11-25T14:31:44.329Z",
       "updated_at": "2026-11-25T14:31:44.329Z"
+<<<<<<< Updated upstream
     },
     {
       "id": "aud_c32b820e-fa2b-415f-9e5f-f2fb4edcfc99",
@@ -56581,6 +56613,8 @@
       "ip_address": "127.0.0.1",
       "created_at": "2026-11-28T16:30:49.221Z",
       "updated_at": "2026-11-28T16:30:49.221Z"
+=======
+>>>>>>> Stashed changes
     }
   ],
   "user_history": [
@@ -56594,6 +56628,7 @@
       },
       "created_at": "2026-11-25T14:01:46.033Z",
       "updated_at": "2026-11-25T14:01:46.033Z"
+<<<<<<< Updated upstream
     }
   ],
   "leads": [
@@ -59138,6 +59173,8 @@
       "total_leads_distributed": 28,
       "updated_at": "2026-11-30T12:32:36.677Z",
       "created_at": "2026-11-30T12:32:35.438Z"
+=======
+>>>>>>> Stashed changes
     }
   ]
 }
